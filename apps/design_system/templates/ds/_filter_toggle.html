@@ -1,0 +1,10 @@
+{% comment %}
+Phones: filters stay folded away until asked for. Needs `filters: false` in the Alpine scope around it;
+the filters carry class="max-sm:hidden" :class="{ 'max-sm:hidden': !filters }". `on` is an Alpine
+expression that is true while a filter is set, so a filtered list never looks like the whole list.
+{% endcomment %}
+<button type="button" class="btn-icon relative sm:hidden" @click="filters = !filters" :aria-expanded="filters"
+        :aria-label="({{ on|default:'false' }}) ? 'Filters, some are on' : 'Filters'" aria-label="Filters">
+    {% include "studio/shell/_icon.html" with name="filter" %}
+    <span class="notice-dot" x-show="{{ on|default:'false' }}" x-cloak aria-hidden="true"></span>
+</button>

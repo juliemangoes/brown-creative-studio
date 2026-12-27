@@ -1,0 +1,13 @@
+{% load i18n %}{# Phones and tablets: every section of the portal, and the language. #}
+<div class="relative xl:hidden" x-data="{ open: false }" @keydown.escape="open = false; $refs.menu.focus()">
+    <button type="button" x-ref="menu" class="btn-icon" @click="open = !open" :aria-expanded="open" aria-controls="portal-menu" aria-label="{% translate 'Menu' %}">
+        {% include "studio/shell/_icon.html" with name="menu" %}
+    </button>
+    <nav id="portal-menu" x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute left-0 top-full mt-2 w-64 z-50" aria-label="{% translate 'Portal' %}">
+        {% include "client_portal/_nav.html" with where="menu" %}
+        <div class="sm:hidden border-t border-hairline mt-2 pt-2">
+            {% include "studio/_language_choice.html" with class="p-2" %}
+            <a href="{% url 'accounts:logout' %}" class="sidebar-nav-item">{% translate "Log out" %}</a>
+        </div>
+    </nav>
+</div>

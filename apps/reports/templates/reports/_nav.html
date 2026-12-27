@@ -1,8 +1,15 @@
-<header class="flex flex-wrap items-end justify-between gap-4 mb-4">
-    <div class="min-w-0"><h1 class="page-title">{{ title }}</h1></div>
-    {% if action %}{{ action }}{% endif %}
+<header class="flex flex-wrap items-end justify-between gap-3 mb-4">
+    <h1 class="page-title min-w-0">{{ title }}</h1>
+    {% if nav == "dashboard" %}
+    <form method="get" class="flex flex-wrap items-center gap-2">
+        <label for="f-platform" class="sr-only">Platform</label><select id="f-platform" name="platform" class="select select-pill" onchange="this.form.submit()">{% for key, label in platforms %}<option value="{{ key }}"{% if key == platform %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <label for="f-range" class="sr-only">Period</label><select id="f-range" name="range" class="select select-pill" onchange="this.form.submit()">{% for key, label in ranges %}<option value="{{ key }}"{% if key == range %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <input type="hidden" name="rank" value="{{ rank_by }}">
+        <noscript><button type="submit" class="btn btn-secondary">Show</button></noscript>
+    </form>
+    {% endif %}
 </header>
-<nav class="segmented mb-6" aria-label="Results">
+<nav class="segmented mb-4" aria-label="Results">
     <a href="{% url 'reports:dashboard' workspace_id=workspace.id %}" class="segment"{% if nav == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
     <a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="segment"{% if nav == 'goals' %} aria-current="page"{% endif %}>Goals</a>
     <a href="{% url 'reports:list' workspace_id=workspace.id %}" class="segment"{% if nav == 'reports' %} aria-current="page"{% endif %}>Reports</a>

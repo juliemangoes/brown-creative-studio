@@ -10,7 +10,7 @@
 
 /* ═══════════════════════════════════════════════════════════════
    BROWN CREATIVE STUDIO DESIGN TOKENS
-   Layer 1 → Brand tokens    (the brown scale and type families)
+   Layer 1 → Brand tokens    (type families)
    Layer 2 → Semantic tokens (canvas, surface, text, accent, status),
              defined for light and dark at this layer only
    Layer 3 → Component tokens and Tailwind utilities read Layer 2
@@ -22,84 +22,76 @@
    apps/design_system/tests/test_guards.py rejects it in templates.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Font: Instrument Sans, self-hosted (SIL Open Font License, see static/fonts/instrument-sans) ── */
+/* ── Fonts, self-hosted (SIL Open Font License, see static/fonts) ──
+   One family, Hanken Grotesk: light for titles and figures, medium for labels. ── */
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: "Hanken Grotesk";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../../fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
+  src: url("../../fonts/hanken-grotesk/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1CD-1D4, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2C7, U+2DD, U+2F5-2F6, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E44-1E45, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB, U+20B1, U+20B3-20B4, U+20B8, U+20BD;
 }
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: "Hanken Grotesk";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../../fonts/instrument-sans/instrument-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("../../fonts/instrument-sans/instrument-sans-latin-wght-italic.woff2") format("woff2-variations");
-  unicode-range: U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
+  src: url("../../fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
 
 /* ── Layer 1: brand tokens ─────────────────────────────────────── */
 :root {
-  /* Brown scale built around the light-theme accent (#6F4A32 = 600). */
-  --brand-50:  #F7F1EB;
-  --brand-100: #F1E6DB;
-  --brand-200: #D6BFA9;
-  --brand-300: #C3A184;
-  --brand-400: #A47D5D;
-  --brand-500: #8A6145;
-  --brand-600: #6F4A32;
-  --brand-700: #5B3C28;
-  --brand-800: #452D1F;
-  --brand-900: #2F1F15;
-
-  --brand-font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --brand-font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-display: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --brand-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* ── Layer 2: semantic tokens (light) ──────────────────────────── */
-/* Neutral greys and ink. Colour is spent on three things only: status, the
-   studio's brown (--brand), and the client's own work. Every text pair meets
-   WCAG AA on canvas, surface and sunken; control-border and accent meet 3:1.
-   Verified by apps/design_system/tests/test_tokens.py, which parses this file. */
+/* Browns throughout: a tan page, white cards, espresso type and buttons, walnut
+   charts. Orange is the one accent: the next thing to do, today, counts. Status
+   keeps its own green, amber and red. Every text pair meets WCAG AA on canvas, surface
+   and sunken; control-border and accent meet 3:1. Verified by
+   apps/design_system/tests/test_tokens.py, which parses this file. */
 :root {
   color-scheme: light;
 
-  --canvas: #F5F5F5;           /* behind the page; signed-out pages */
-  --surface: #FFFFFF;          /* the page, menus, dialogs */
-  --sunken: #F1F1F1;           /* wells, hover, quiet buttons */
-  --hairline: #E4E4E4;         /* rules between rows */
-  --hairline-strong: #CDCDCD;  /* outlines a label already identifies */
-  --control-border: #848484;   /* inputs and other outlines that identify a control */
-  --text-primary: #0D0D0D;
-  --text-secondary: #595959;
-  --brand: #6F4A32;            /* the studio's brown: monogram, today, progress, chart lines */
-  --accent: #0D0D0D;           /* ink: primary actions, focus, the current item */
+  --canvas: #E8DFD5;           /* the page */
+  --surface: #FFFFFF;          /* cards, menus, dialogs, the navigation pill */
+  --sunken: #F6F1EB;           /* rows and wells inside a card, quiet chips, hover */
+  --hairline: #EBE2D9;         /* rules between rows */
+  --hairline-strong: #D3C4B5;  /* outlines a label already identifies */
+  --control-border: #8E7765;   /* inputs and other outlines that identify a control */
+  --text-primary: #2B1B11;
+  --text-secondary: #67513F;
+  --brand: #7A4A2A;            /* walnut: today, progress, the chart colour as text */
+  --accent: #3D2515;           /* espresso: primary actions, focus, the current item */
   --on-accent: #FFFFFF;
-  --success: #146C43;          /* approved, published, paid */
-  --warning: #875200;          /* due soon, needs attention */
-  --danger: #BF2A1D;           /* failed, overdue, destructive */
-  --info: #1D5BB5;             /* scheduled, in progress */
-  --accent-hover: #333333;
-  --accent-soft: #EBEBEB;
-  --accent-line: #B8B8B8;
-  --success-soft: #E5F3EB;
-  --warning-soft: #FCF0D6;
-  --danger-soft: #FCEBE8;
-  --info-soft: #E7EFFB;
-  --scrim: #0A0A0A;            /* behind dialogs and over media (use with /opacity) */
+  --highlight: #F58A2E;        /* orange: the one thing to do or look at next */
+  --on-highlight: #2B1B11;
+  --success: #34682F;          /* approved, published, paid */
+  --warning: #8A4B00;          /* due soon, needs attention */
+  --danger: #B02A14;           /* failed, overdue, destructive */
+  --info: #6B4226;             /* scheduled, in progress */
+  --accent-hover: #583822;
+  --accent-soft: #F1E6DB;
+  --accent-line: #C9AF98;
+  --success-soft: #E0EDD9;
+  --warning-soft: #FFE5C2;
+  --danger-soft: #FBE0D8;
+  --info-soft: #E2CAB3;
+  --chart: #8C5A38;            /* bars and lines */
+  --chart-now: #F07A1F;        /* the bar for today or this month */
+  --chart-good: #7E9A5B;       /* a meter that is on track */
+  --chart-poor: #D9583B;       /* a meter that is behind */
+  --sky-high: #D79A66;         /* the glow behind "up next" cards */
+  --sky-mid: #E9CFB5;
+  --sky-low: #F8F0E7;
+  --sky-dusk: #F6B27A;
+  --scrim: #140B06;            /* behind dialogs and over media (use with /opacity) */
   --on-scrim: #FFFFFF;         /* text and icons over media */
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23595959' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2367513F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* ── Layer 2: semantic tokens (dark) ───────────────────────────── */
@@ -108,95 +100,87 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --canvas: #0A0A0A;
-    --surface: #121212;
-    --sunken: #1D1D1D;
-    --hairline: #2A2A2A;
-    --hairline-strong: #404040;
-    --control-border: #7A7A7A;
-    --text-primary: #F4F4F4;
-    --text-secondary: #A6A6A6;
-    --brand: #D2A77F;
-    --accent: #F4F4F4;
-    --on-accent: #0D0D0D;
-    --success: #63CB93;
-    --warning: #E3B04C;
-    --danger: #FF8E7F;
-    --info: #86B6FF;
-    --accent-hover: #D0D0D0;
-    --accent-soft: #2B2B2B;
-    --accent-line: #5A5A5A;
-    --success-soft: #14301F;
-    --warning-soft: #352709;
-    --danger-soft: #3E1914;
-    --info-soft: #14263F;
+    --canvas: #15100C;
+    --surface: #211812;
+    --sunken: #2E231B;
+    --hairline: #372A21;
+    --hairline-strong: #55443A;
+    --control-border: #93806F;
+    --text-primary: #F7EFE7;
+    --text-secondary: #BFAB9A;
+    --brand: #DDA67B;
+    --accent: #F5E8DA;
+    --on-accent: #26180E;
+    --highlight: #FF9A47;
+    --on-highlight: #26180E;
+    --success: #9CC98A;
+    --warning: #F0B45C;
+    --danger: #FF9A85;
+    --info: #DFB593;
+    --accent-hover: #DDC9B5;
+    --accent-soft: #3A2A1F;
+    --accent-line: #7A6250;
+    --success-soft: #26371F;
+    --warning-soft: #45300F;
+    --danger-soft: #4A2219;
+    --info-soft: #43301F;
+    --chart: #BD8458;
+    --chart-now: #FF8B33;
+    --chart-good: #8FAE69;
+    --chart-poor: #E9745A;
+    --sky-high: #8A4F24;
+    --sky-mid: #5A351B;
+    --sky-low: #2C1D13;
+    --sky-dusk: #7A4117;
     --scrim: #000000;
     --on-scrim: #FFFFFF;
-    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A6A6A6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23BFAB9A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0A0A0A;
-  --surface: #121212;
-  --sunken: #1D1D1D;
-  --hairline: #2A2A2A;
-  --hairline-strong: #404040;
-  --control-border: #7A7A7A;
-  --text-primary: #F4F4F4;
-  --text-secondary: #A6A6A6;
-  --brand: #D2A77F;
-  --accent: #F4F4F4;
-  --on-accent: #0D0D0D;
-  --success: #63CB93;
-  --warning: #E3B04C;
-  --danger: #FF8E7F;
-  --info: #86B6FF;
-  --accent-hover: #D0D0D0;
-  --accent-soft: #2B2B2B;
-  --accent-line: #5A5A5A;
-  --success-soft: #14301F;
-  --warning-soft: #352709;
-  --danger-soft: #3E1914;
-  --info-soft: #14263F;
+  --canvas: #15100C;
+  --surface: #211812;
+  --sunken: #2E231B;
+  --hairline: #372A21;
+  --hairline-strong: #55443A;
+  --control-border: #93806F;
+  --text-primary: #F7EFE7;
+  --text-secondary: #BFAB9A;
+  --brand: #DDA67B;
+  --accent: #F5E8DA;
+  --on-accent: #26180E;
+  --highlight: #FF9A47;
+  --on-highlight: #26180E;
+  --success: #9CC98A;
+  --warning: #F0B45C;
+  --danger: #FF9A85;
+  --info: #DFB593;
+  --accent-hover: #DDC9B5;
+  --accent-soft: #3A2A1F;
+  --accent-line: #7A6250;
+  --success-soft: #26371F;
+  --warning-soft: #45300F;
+  --danger-soft: #4A2219;
+  --info-soft: #43301F;
+  --chart: #BD8458;
+  --chart-now: #FF8B33;
+  --chart-good: #8FAE69;
+  --chart-poor: #E9745A;
+  --sky-high: #8A4F24;
+  --sky-mid: #5A351B;
+  --sky-low: #2C1D13;
+  --sky-dusk: #7A4117;
   --scrim: #000000;
   --on-scrim: #FFFFFF;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A6A6A6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
-}
-/* The rail is black in both themes, so everything inside it reads the dark tokens. */
-.rail {
-  color-scheme: dark;
-  --canvas: #0A0A0A;
-  --surface: #121212;
-  --sunken: #1D1D1D;
-  --hairline: #2A2A2A;
-  --hairline-strong: #404040;
-  --control-border: #7A7A7A;
-  --text-primary: #F4F4F4;
-  --text-secondary: #A6A6A6;
-  --brand: #D2A77F;
-  --accent: #F4F4F4;
-  --on-accent: #0D0D0D;
-  --success: #63CB93;
-  --warning: #E3B04C;
-  --danger: #FF8E7F;
-  --info: #86B6FF;
-  --accent-hover: #D0D0D0;
-  --accent-soft: #2B2B2B;
-  --accent-line: #5A5A5A;
-  --success-soft: #14301F;
-  --warning-soft: #352709;
-  --danger-soft: #3E1914;
-  --info-soft: #14263F;
-  --scrim: #000000;
-  --on-scrim: #FFFFFF;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23BFAB9A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* ── Upstream token names, kept as aliases ─────────────────────── */
 /* BrightBean's templates reference these ~1,000 times. Pointing them at
-   the semantic tokens moves every one to the brown theme and dark mode
+   the semantic tokens moves every one to this theme and dark mode
    without touching the templates. New code uses the semantic names. */
-:root, .rail {
+:root {
   --primary: var(--accent);
   --primary-hover: var(--accent-hover);
   --primary-soft: var(--accent-soft);
@@ -241,7 +225,7 @@
   --error-soft:  var(--danger-soft);  /* referenced by upstream templates but never defined there */
   --info-500:    var(--info);    --info-50:    var(--info-soft);    --info-700:    var(--info);
 
-  /* Upstream's decorative accent palette: one accent in this design. */
+  /* Upstream's decorative accent palette, mapped onto this one. */
   --accent-teal: var(--accent);    --accent-teal-soft: var(--accent-soft);
   --accent-sky: var(--info);       --accent-sky-soft: var(--info-soft);
   --accent-rose: var(--danger);    --accent-rose-soft: var(--danger-soft);
@@ -249,9 +233,9 @@
   --accent-indigo: var(--accent);  --accent-indigo-soft: var(--accent-soft);
   --accent-emerald: var(--success); --accent-emerald-soft: var(--success-soft);
 
-  /* Elevation: only things that float cast a shadow. Sections are ruled, not raised. */
-  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.22);
-  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.08), 0 32px 80px -12px rgb(0 0 0 / 0.38);
+  /* Elevation: only things that float cast a shadow. Cards are white on tan, no outline. */
+  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.04), 0 18px 48px -12px rgb(43 27 17 / 0.24);
+  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.04), 0 32px 80px -16px rgb(43 27 17 / 0.36);
   --shadow-card: 0 0 #0000;
   --shadow-raised: 0 0 #0000;
   --shadow-control: 0 0 #0000;
@@ -262,9 +246,9 @@
   --shadow-xl: var(--shadow-dialog);
   --shadow-primary: var(--shadow-control);
 
-  /* 6 px on controls, 10 px on things that float. Sections have no corners. */
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  /* 20 px on cards and dialogs, 12 px on fields and pictures, pills for buttons, tabs and chips. */
+  --radius-control: 12px;
+  --radius-panel: 20px;
   --radius-sm:   var(--radius-control);
   --radius-md:   var(--radius-control);
   --radius-lg:   var(--radius-control);
@@ -294,8 +278,8 @@
   --shadow-*: initial;
   --font-*: initial;
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale: 12, 13, 14, 16, 20, 24, 32, 44 px. */
@@ -308,11 +292,16 @@
   --text-32: 2rem;      --text-32--line-height: 2.375rem;
   --text-44: 2.75rem;   --text-44--line-height: 3.125rem;
 
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --radius-control: 12px;
+  --radius-panel: 20px;
 
-  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.22);
-  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.08), 0 32px 80px -12px rgb(0 0 0 / 0.38);
+  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.04), 0 18px 48px -12px rgb(43 27 17 / 0.24);
+  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.04), 0 32px 80px -16px rgb(43 27 17 / 0.36);
+
+  /* One step lighter than usual: emphasis stays quiet. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
 
   --default-transition-duration: 160ms;
 }
@@ -342,6 +331,9 @@
   --color-info-soft: var(--info-soft);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-chart: var(--chart);
 }
 
 /* dark: follows the same rule as the tokens (system unless chosen). */
@@ -372,7 +364,7 @@
     text-rendering: optimizeLegibility;
   }
   /* Headings without a weight class read as headings. */
-  h1, h2, h3 { font-weight: 600; letter-spacing: -0.012em; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; }
   /* Tailwind 4 defaults borders to currentColor; quiet hairlines instead. */
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     border-color: var(--hairline);
@@ -386,7 +378,7 @@
     color: var(--text-primary);
   }
   /* Tabular figures wherever numbers line up. */
-  table, .tabular-nums, [data-numeric] {
+  table, [data-numeric] {
     font-variant-numeric: tabular-nums;
   }
   input::placeholder, textarea::placeholder {
@@ -405,89 +397,134 @@
 
 /* Sign-in and other signed-out pages: plain canvas. */
 .auth-bg {
-  background-color: var(--surface);
+  background-color: var(--canvas);
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SIDEBAR - uses CSS variables that Tailwind can't express
+   THE SHELL
+   Desktop: one bar across the top with the sections in a white pill.
+   Smaller screens: the same sections in a drawer.
    ═══════════════════════════════════════════════════════════════ */
-.rail { background: var(--canvas); color: var(--text-primary); }
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem var(--gutter) 0.5rem;
+  flex-shrink: 0;
+}
+.topbar-start, .topbar-end { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.topbar-end { justify-content: flex-end; }
+.topbar .segment { min-height: 2rem; font-size: 0.875rem; }
+.topbar .btn-icon, .topbar-search { background: var(--surface); }
+.topbar .btn-icon { width: 2.5rem; height: 2.5rem; color: var(--text-primary); }
+.topbar .btn-icon:hover, .topbar-search:hover { background: var(--sunken); }
+.topbar-search {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem 0 0.875rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.topbar > .topbar-nav { display: none; }
+@media (min-width: 1280px) {
+  .topbar { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); padding-top: 1.125rem; padding-bottom: 0.75rem; }
+  .topbar > .topbar-nav { display: flex; }
+}
+@media (min-width: 1600px) {
+  .topbar-search { display: inline-flex; }
+  .topbar .topbar-search-icon { display: none; }
+}
+.nav-pill { display: flex; align-items: center; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px; background: var(--surface); }
+.nav-pill > ul { display: contents; }
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.nav-item:hover { background: var(--sunken); color: var(--text-primary); }
+.nav-item.active { background: var(--accent); color: var(--on-accent); }
+
+.logo-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: var(--highlight);
+  font-size: 1.125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* Phones: menu, client and New on the bare page. Everything else is in the drawer. */
+.notice-dot { position: absolute; top: 0.4375rem; right: 0.4375rem; width: 0.5625rem; height: 0.5625rem; border-radius: 9999px; background: var(--highlight); box-shadow: 0 0 0 2px var(--canvas); }
+@media (max-width: 639px) {
+  .topbar { padding-top: 0.625rem; padding-bottom: 0.25rem; }
+  .topbar > .topbar-start > .logo-mark, .topbar .topbar-wide { display: none; }
+  .topbar .topbar-start { gap: 0.25rem; margin-left: -0.625rem; }
+  .topbar .topbar-start .btn-icon, .topbar .topbar-start > div > button[aria-haspopup="listbox"] { background: transparent; }
+}
+[data-theme="dark"] .logo-mark { background: var(--highlight); color: var(--on-highlight); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-mark { background: var(--highlight); color: var(--on-highlight); }
+}
+
+.notice-count { position: absolute; top: -0.125rem; right: -0.125rem; min-width: 1.125rem; padding: 0 0.25rem; border-radius: 9999px; background: var(--highlight); color: var(--on-highlight); font-size: 0.6875rem; line-height: 1.125rem; font-weight: 500; text-align: center; }
+.app-footer { flex-shrink: 0; padding: 0.25rem var(--gutter) 0.375rem; text-align: right; font-size: 0.75rem; line-height: 1rem; color: var(--text-secondary); }
+
+/* The drawer, and the settings list beside a settings page. */
+.drawer { background: var(--surface); color: var(--text-primary); border-radius: 0 var(--radius-panel) var(--radius-panel) 0; }
 .sidebar-nav-item {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 32px;
-  padding: 5px 8px;
-  border-radius: var(--radius-control);
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 9999px;
   font-size: 0.875rem;
-  font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
   text-decoration: none;
 }
 .sidebar-nav-item svg { flex-shrink: 0; }
-.sidebar-nav-item:hover { color: var(--text-primary); }
+.sidebar-nav-item:hover { background: var(--sunken); color: var(--text-primary); }
 .sidebar-nav-item.active,
-.sidebar-nav-item[aria-current="page"] { background: var(--sunken); color: var(--text-primary); }
-.sidebar-nav-item.active svg,
-.sidebar-nav-item[aria-current="page"] svg { color: var(--brand); }
-.sidebar-nav-item.is-unavailable, .sidebar-nav-item.is-unavailable:hover { color: var(--control-border); }
-.sidebar-section-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  padding: 18px 8px 4px;
-}
+.sidebar-nav-item[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.sidebar-section-label { font-size: 0.8125rem; color: var(--text-secondary); padding: 1rem 0.875rem 0.375rem; }
 .sidebar-badge {
   margin-left: auto;
   min-width: 1.25rem;
+  padding: 0 0.375rem;
+  border-radius: 9999px;
   text-align: center;
   font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--brand);
+  line-height: 1.25rem;
+  font-weight: 500;
+  background: var(--highlight);
+  color: var(--on-highlight);
 }
-.sidebar-logo-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-control);
-  background: var(--brand);
-  color: var(--canvas);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-img.sidebar-logo-mark {
-  background: transparent;
-}
+@media (max-width: 1279px) { .sidebar-nav-item { min-height: 2.75rem; } }
 
-/* Sidebar collapsed state - desktop only */
-@media (min-width: 1024px) {
-  .sidebar-collapsed .sidebar-nav-item {
-    justify-content: center;
-    padding: 8px;
-    gap: 0;
-  }
-  .sidebar-collapsed .sidebar-nav-label,
-  .sidebar-collapsed .sidebar-section-label,
-  .sidebar-collapsed .sidebar-section-label-wrap,
-  .sidebar-collapsed .sidebar-badge {
-    display: none;
-  }
-}
-
-/* Mobile: larger touch targets for sidebar nav */
-@media (max-width: 1023px) {
-  .sidebar-nav-item {
-    min-height: 44px;
-    padding: 10px 12px;
-  }
-}
+/* Fixed-width figures only where they line up: in tables. */
+.tabular-nums { font-variant-numeric: normal; }
+table .tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* Focus ring utility */
 .focus-ring:focus {
@@ -587,7 +624,7 @@ img.sidebar-logo-mark {
   font-size: 0.875rem;
   line-height: 1.375rem;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-control);
+  border-radius: 9999px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease;
@@ -608,7 +645,7 @@ img.sidebar-logo-mark {
   font-size: 0.875rem;
   line-height: 1.375rem;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-control);
+  border-radius: 9999px;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   background: var(--sunken);
@@ -646,7 +683,7 @@ img.sidebar-logo-mark {
   font-weight: 500;
   font-size: 0.875rem;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-control);
+  border-radius: 9999px;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease;
   background: var(--surface);
@@ -837,16 +874,28 @@ span.flatpickr-weekday { font-size: 0.75rem; font-weight: 500; color: var(--text
    THE PAGE
    <main> is the only scroll container. A page that manages its own
    height (composer, inbox, media, calendar) sets
-   {% block page_mode %}page-fill{% endblock %}.
+   {% block page_mode %}page-fill{% endblock %} and becomes one card.
    ═══════════════════════════════════════════════════════════════ */
 :root { --gutter: 1rem; }
 @media (min-width: 640px) { :root { --gutter: 1.5rem; } }
-@media (min-width: 1024px) { :root { --gutter: 2.5rem; } }
-.page { flex: 1 0 auto; display: flex; flex-direction: column; padding: 1.25rem var(--gutter) 3rem; }
-@media (min-width: 640px) { .page { padding-top: 1.75rem; } }
-@media (min-width: 1024px) { .page { padding-top: 2.25rem; padding-bottom: 4rem; } }
-.page.page-fill { flex: 1 1 0; min-height: 0; padding: 0; }
-/* Header or toolbar inside a full-height page: the page's own left edge. */
+@media (min-width: 1440px) { :root { --gutter: 2rem; } }
+.app-main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; }
+.page { flex: 1 0 auto; min-width: 0; display: flex; flex-direction: column; width: 100%; max-width: 96rem; margin-inline: auto; padding: 0.75rem var(--gutter) 2.5rem; }
+.page.page-fill { flex: 1 1 0; min-height: 0; max-width: none; padding: 0.25rem 0 0; }
+@media (min-width: 1024px) { .page.page-fill { padding-bottom: 0.5rem; } }
+/* Header or toolbar inside a full-height page. */
 .gutter { padding-inline: var(--gutter); }
-.page-fill > .gutter:first-child { padding-top: 1.25rem; }
-@media (min-width: 1024px) { .page-fill > .gutter:first-child { padding-top: 1.75rem; } }
+
+/* Settings: the list of settings pages beside the page itself. */
+.subnav { display: flex; flex-shrink: 0; gap: 0.25rem; padding: 0.25rem var(--gutter) 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.subnav .sidebar-nav-item { flex-shrink: 0; background: var(--surface); }
+.subnav .sidebar-nav-item[aria-current="page"] { background: var(--accent); }
+.subnav .sidebar-section-label, .subnav svg { display: none; }
+@media (min-width: 1024px) {
+  .app-main:has(> .subnav) { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-content: start; align-items: start; width: 100%; max-width: 96rem; margin-inline: auto; }
+  .subnav { position: sticky; top: 0.75rem; display: block; margin: 0.75rem 0 2.5rem var(--gutter); padding: 0.75rem; overflow: visible; background: var(--surface); border-radius: var(--radius-panel); }
+  .subnav .sidebar-nav-item:not([aria-current="page"]) { background: transparent; }
+  .subnav .sidebar-nav-item:not([aria-current="page"]):hover { background: var(--sunken); }
+  .subnav .sidebar-section-label, .subnav svg { display: block; }
+  .subnav .sidebar-section-label:first-child { padding-top: 0.375rem; }
+}

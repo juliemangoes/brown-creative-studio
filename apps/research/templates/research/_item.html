@@ -1,38 +1,36 @@
-<li class="py-5 space-y-3" id="item-{{ item.id }}">
-    <div class="flex flex-wrap items-start justify-between gap-2">
-        <h3 class="text-16 font-semibold min-w-0">{{ item.title }}</h3>
-        <div class="flex flex-wrap gap-1">
-            {% if item.is_hypothesis %}<span class="status status-warning">Hypothesis</span>{% else %}<span class="status status-{% if item.confidence == 'high' %}success{% elif item.confidence == 'medium' %}info{% else %}neutral{% endif %}">{{ item.get_confidence_display }} confidence</span>{% endif %}
-            {% if item.status == "used" %}<span class="status status-accent">Turned into content</span>{% elif item.status == "dismissed" %}<span class="status status-neutral">Dismissed</span>{% endif %}
-        </div>
+<li class="panel panel-body flex flex-col gap-2.5" id="item-{{ item.id }}">
+    <div class="flex flex-wrap gap-1">
+        {% if item.is_hypothesis %}<span class="status status-warning">Hypothesis</span>{% else %}<span class="status status-{% if item.confidence == 'high' %}success{% elif item.confidence == 'medium' %}info{% else %}neutral{% endif %}">{{ item.get_confidence_display }} confidence</span>{% endif %}
+        {% if item.status == "used" %}<span class="status status-accent">Turned into content</span>{% elif item.status == "dismissed" %}<span class="status status-neutral">Dismissed</span>{% endif %}
     </div>
-    <p class="text-14 max-w-2xl">{{ item.observed }}</p>
-    {% if item.evidence %}
-    <div><p class="meta">Evidence{% if item.sample_size is not None %}, sample of {{ item.sample_size }}{% endif %}</p>
-        <ul class="text-14 space-y-1 mt-1">{% for e in item.evidence %}<li>{% if e.url %}<a href="{{ e.url }}" class="link" target="_blank" rel="noopener noreferrer">{{ e.label|truncatechars:70 }}<span class="sr-only"> (opens in a new tab)</span></a>{% else %}{{ e.label|truncatechars:70 }}{% endif %} <span class="meta ml-1">{{ e.source }}, {{ e.date }}</span></li>{% endfor %}</ul></div>
-    {% else %}
-    <p class="text-14 text-ink-muted">No evidence yet. Try it once and compare.</p>
+    <h3 class="text-16 font-medium">{{ item.title }}</h3>
+    <p class="text-14">{{ item.observed }}</p>
+    {% if item.suggested_hook and item.suggested_hook not in item.observed and item.suggested_hook not in item.title %}<p class="text-14 text-ink-muted">Try “{{ item.suggested_hook }}”</p>{% endif %}
+    {% if item.evidence or item.why_fits or item.expires_on or item.suggested_format %}
+    <details><summary class="meta cursor-pointer w-fit">{% if item.evidence %}Evidence{% if item.sample_size is not None %}, sample of {{ item.sample_size }}{% endif %}{% else %}Details{% endif %}<span class="sr-only"> for {{ item.title }}</span></summary>
+        <div class="text-13 space-y-2 mt-2">
+            {% if item.evidence %}<ul class="space-y-1">{% for e in item.evidence %}<li>{% if e.url %}<a href="{{ e.url }}" class="link" target="_blank" rel="noopener noreferrer">{{ e.label|truncatechars:70 }}<span class="sr-only"> (opens in a new tab)</span></a>{% else %}{{ e.label|truncatechars:70 }}{% endif %} <span class="meta">{{ e.source }}, {{ e.date }}</span></li>{% endfor %}</ul>{% endif %}
+            {% if item.why_fits %}<p>{{ item.why_fits }}{% if item.ai_drafted %} <span class="tag">AI draft</span>{% endif %}</p>{% endif %}
+            {% if item.suggested_format %}<p class="meta">Format: {{ item.suggested_format }}</p>{% endif %}
+            {% if item.expires_on %}<p class="meta">May stop working by {{ item.expires_on|date:"j M Y" }}</p>{% endif %}
+        </div>
+    </details>
     {% endif %}
-    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-14">
-        {% if item.why_fits %}<div class="sm:col-span-2"><dt class="meta">Why it fits{% if item.ai_drafted %} <span class="tag">AI draft</span>{% endif %}</dt><dd>{{ item.why_fits }}</dd></div>{% endif %}
-        {% if item.suggested_format %}<div><dt class="meta">Format to try</dt><dd>{{ item.suggested_format }}</dd></div>{% endif %}
-        {% if item.suggested_hook %}<div><dt class="meta">Hook to try</dt><dd>“{{ item.suggested_hook }}”</dd></div>{% endif %}
-        {% if item.expires_on %}<div><dt class="meta">May stop working by</dt><dd>{{ item.expires_on|date:"j M Y" }}</dd></div>{% endif %}
-    </dl>
     {% for w in item.warnings %}<p class="text-14 text-danger">{{ w }}</p>{% endfor %}
     {% if item.outcome %}
     <p class="text-14"><span class="status status-{% if item.outcome == 'above' %}success{% elif item.outcome == 'below' %}warning{% else %}neutral{% endif %}">Result: {% if item.outcome == 'above' %}above the usual{% elif item.outcome == 'below' %}below the usual{% else %}about the usual{% endif %}</span> <span class="meta">{{ item.outcome_detail.engagement }} engagement per post against a usual {{ item.outcome_detail.usual }} ({{ item.outcome_detail.compared_with }} earlier posts)</span></p>
     {% elif item.post %}<p class="meta">Result checked a week after it is published.{% if item.outcome_detail.reason %} {{ item.outcome_detail.reason }}{% endif %}</p>{% endif %}
     {% if item.post %}<p class="text-14"><a href="{% url 'planning:post' workspace_id=workspace.id post_id=item.post_id %}" class="link">Open the planned post</a></p>{% elif item.idea %}<p class="text-14 meta">In the idea bank: {{ item.idea.title }}</p>{% endif %}
     {% if can_manage and item.status == "new" %}
-    <div class="flex flex-wrap items-end gap-2">
-        <form method="post" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='plan' %}" class="flex flex-wrap items-end gap-2">{% csrf_token %}
-            <div class="field"><label for="date-{{ item.id }}" class="label">Plan for</label><input id="date-{{ item.id }}" type="date" name="target_date" value="{{ plan_date|date:'Y-m-d' }}" class="input"></div>
-            <label class="flex items-center gap-2 text-14 pb-2"><input type="checkbox" name="draft_caption" value="1" class="checkbox"> Draft a caption with AI</label>
-            <button type="submit" class="btn btn-primary btn-sm mb-1">Plan a post</button>
+    <div class="flex flex-wrap items-center gap-1 pt-1 mt-auto" x-data="{ plan: false }">
+        <button type="button" class="btn btn-secondary btn-sm" x-show="!plan" @click="plan = true; $nextTick(() => $refs.date.focus())">Plan a post<span class="sr-only">: {{ item.title }}</span></button>
+        <form method="post" x-show="plan" x-cloak action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='plan' %}" class="w-full space-y-3 pb-2">{% csrf_token %}
+            <div class="field"><label for="date-{{ item.id }}" class="label">Plan for</label><input id="date-{{ item.id }}" x-ref="date" type="date" name="target_date" value="{{ plan_date|date:'Y-m-d' }}" class="input"></div>
+            <label class="flex items-center gap-2 text-14"><input type="checkbox" name="draft_caption" value="1" class="checkbox"> Draft a caption with AI</label>
+            <div class="flex gap-1"><button type="submit" class="btn btn-primary btn-sm">Plan a post</button><button type="button" class="btn btn-quiet btn-sm" @click="plan = false">Cancel</button></div>
         </form>
-        <form method="post" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='idea' %}">{% csrf_token %}<button type="submit" class="btn btn-secondary btn-sm mb-1">Save as an idea</button></form>
-        <form method="post" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='dismiss' %}">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm mb-1">Dismiss<span class="sr-only"> {{ item.title }}</span></button></form>
+        <form method="post" x-show="!plan" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='idea' %}">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm">Save idea<span class="sr-only">: {{ item.title }}</span></button></form>
+        <form method="post" x-show="!plan" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='dismiss' %}">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm">Dismiss<span class="sr-only"> {{ item.title }}</span></button></form>
     </div>
     {% endif %}
 </li>

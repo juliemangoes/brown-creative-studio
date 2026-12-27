@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Activity · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     {% include "clients/_header.html" %}
 
     <section class="panel" aria-labelledby="activity-title">
@@ -22,6 +22,5 @@
         <div class="panel-body">{% include "ds/_state.html" with kind="empty" title="No activity yet" body="Approvals, publishing, stage changes and permission changes for this client are recorded here." %}</div>
         {% endif %}
     </section>
-    <p class="meta mt-3">The last 100 entries. The audit log can't be edited or deleted from the app.</p>
 </div>
 {% endblock %}

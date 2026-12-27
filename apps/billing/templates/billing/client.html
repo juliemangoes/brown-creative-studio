@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Billing · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
 
     {% if pending %}
@@ -14,7 +14,7 @@
         <h2 class="section-title">Invoices</h2>
         {% if can_manage %}<div class="flex gap-2"><button type="button" class="btn btn-secondary" @click="panel = 'proposal'">New proposal</button><button type="button" class="btn btn-primary" @click="panel = 'invoice'">New invoice</button></div>{% endif %}
     </div>
-    <section class="panel mb-8 overflow-x-auto" aria-label="Invoices">
+    <section class="panel mb-3 overflow-x-auto" aria-label="Invoices">
         {% if invoices %}
         <table class="table min-w-[640px]">
             <thead><tr><th>Number</th><th>For</th><th>Issued</th><th>Due</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th></tr></thead>
@@ -37,7 +37,7 @@
         {% endif %}
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <section class="panel" aria-labelledby="proposals-title">
             <div class="panel-header"><h2 id="proposals-title" class="section-title">Proposals</h2></div>
             <ul class="divide-y divide-hairline">
@@ -72,9 +72,8 @@
                 <div class="field"><label class="label" for="inv-purpose">For</label><select id="inv-purpose" name="purpose" class="select">{% for v, l in purposes %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
                 <div class="field"><label class="label" for="inv-title">Title (optional)</label><input id="inv-title" name="title" class="input" placeholder="December extras"></div>
                 <div class="field"><label class="label" for="inv-currency">Currency</label><select id="inv-currency" name="currency" class="select">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select></div>
-                <div class="field"><label class="label" for="inv-rate">Exchange rate</label><input id="inv-rate" name="exchange_rate" class="input" inputmode="decimal" placeholder="Only for another currency"><p class="help">How many of the studio's currency one unit is worth, on the day you issue it.</p></div>
+                <div class="field"><label class="label" for="inv-rate">Exchange rate</label><input id="inv-rate" name="exchange_rate" class="input" inputmode="decimal" placeholder="Only for another currency"><p class="help">Studio currency per unit, on the issue date.</p></div>
                 <div class="field"><label class="label" for="inv-notes">Note to the client</label><textarea id="inv-notes" name="notes" class="textarea" rows="2"></textarea></div>
-                <p class="help">You add lines on the next page; nothing is sent until you choose Send.</p>
             </div>
             <div class="side-panel-footer"><button type="button" class="btn btn-quiet" @click="panel = null">Cancel</button><button type="submit" class="btn btn-primary">Create draft</button></div>
         </form>

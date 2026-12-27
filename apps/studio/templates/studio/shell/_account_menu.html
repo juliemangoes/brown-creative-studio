@@ -1,0 +1,17 @@
+{% load ds %}{# Your picture, top right: settings, team, theme, language and signing out. #}
+<div class="relative" x-data="{ open: false }" @keydown.escape="open = false; $refs.account.focus()">
+    <button type="button" x-ref="account" @click="open = !open" :aria-expanded="open" aria-haspopup="true" aria-label="Your account" class="block rounded-full cursor-pointer">
+        {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" class="avatar w-10 h-10">{% else %}<span class="avatar w-10 h-10" data-tone="{% tone user.email %}" aria-hidden="true">{{ user.name|default:user.email|make_list|first|upper }}</span>{% endif %}
+    </button>
+    <div x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute right-0 top-full mt-2 w-72 max-h-[80vh] overflow-y-auto z-50">
+        <div class="px-3 pt-2 pb-3">
+            <p class="text-16 font-medium truncate">{{ user.name|default:user.email }}</p>
+            <p class="meta truncate">{% if user.name %}{{ user.email }}{% else %}{{ request.org.name|default:SITE_NAME }}{% endif %}</p>
+        </div>
+        <a href="{% url 'accounts:settings' %}" class="menu-item">{% include "studio/shell/_icon.html" with name="settings" %}Your settings</a>
+        <a href="{% url 'members:list' %}" class="menu-item">{% include "studio/shell/_icon.html" with name="clients" %}Manage team</a>
+        {% include "studio/shell/_theme_choice.html" %}
+        <div class="menu-separator"></div>
+        <a href="{% url 'accounts:logout' %}" class="menu-item">{% include "studio/shell/_icon.html" with name="logout" %}Log out</a>
+    </div>
+</div>

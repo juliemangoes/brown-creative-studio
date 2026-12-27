@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Messages · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     {% include "clients/_header.html" %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <section class="panel min-w-0" aria-labelledby="threads-title">
             <div class="panel-header"><h2 id="threads-title" class="section-title">Conversations</h2></div>
             <ul class="divide-y divide-hairline">
@@ -11,7 +11,7 @@
                 <li><a href="{% url 'conversations:thread' workspace_id=workspace.id conversation_id=c.id %}" class="block py-3 hover:bg-sunken{% if current.id == c.id %} bg-sunken{% endif %}"{% if current.id == c.id %} aria-current="page"{% endif %}>
                     <div class="flex items-center justify-between gap-2"><span class="font-medium truncate">{{ c.subject }}</span>{% if c.pk in unread %}<span class="status status-accent">New</span>{% elif c.is_closed %}<span class="status status-neutral">Closed</span>{% endif %}</div>
                     <p class="meta">{% if c.about != "general" %}{{ c.get_about_display }}: {{ c.about_label }}, {% endif %}{{ c.last_message_at|timesince }} ago</p></a></li>
-                {% empty %}<li class="py-3 text-14 text-ink-muted">No messages yet. Clients write from the portal, about a post, invoice or shoot.</li>{% endfor %}
+                {% empty %}<li class="py-3 text-14 text-ink-muted">No messages yet.</li>{% endfor %}
             </ul>
             <form method="post" action="{% url 'conversations:start' workspace_id=workspace.id %}" class="panel-body border-t border-hairline space-y-2">{% csrf_token %}
                 <p class="font-medium">Write to the client</p>
@@ -34,7 +34,7 @@
                 </ol>
                 <form method="post" action="{% url 'conversations:reply' workspace_id=workspace.id conversation_id=current.id %}" class="panel-body border-t border-hairline space-y-2">{% csrf_token %}
                     <label class="label" for="reply-body">Reply</label><textarea id="reply-body" name="body" class="textarea" rows="3" required></textarea>
-                    <p class="help">The client sees everything in this conversation. Team notes belong in internal comments.</p>
+                    <p class="help">The client sees this.</p>
                     <button type="submit" class="btn btn-primary">Send reply</button>
                 </form>
             </article>

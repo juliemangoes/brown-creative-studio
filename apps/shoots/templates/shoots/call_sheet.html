@@ -4,7 +4,7 @@
 <article class="space-y-6 pb-10">
     <header>
         <p class="meta">{{ shoot.workspace.name }}</p>
-        <h1 class="display-title">{{ shoot.title }}</h1>
+        <h1 class="page-title">{{ shoot.title }}</h1>
         <p class="text-16 mt-1">{{ shoot.date|date:"l j F Y" }}, {% blocktranslate with t=shoot.call_time|time:"H:i" %}call {{ t }}{% endblocktranslate %}{% if shoot.wrap_time %}, {% blocktranslate with t=shoot.wrap_time|time:"H:i" %}wrap {{ t }}{% endblocktranslate %}{% endif %}</p>
         <p class="mt-2"><a href="{% if public %}{% url 'shoots_public:call_sheet_pdf' token=shoot.share_token %}{% else %}?format=pdf{% endif %}" class="btn btn-secondary btn-sm">{% translate "Download PDF" %}</a></p>
     </header>

@@ -5,7 +5,7 @@
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
         <div>
-            <h2 class="text-20 font-semibold text-ink">Social accounts</h2>
+            <h2 class="page-title">Social accounts</h2>
             <p class="text-14 text-ink-muted mt-1">Manage connected social media accounts for this workspace.</p>
         </div>
         <a href="{% url 'social_accounts:connect' workspace_id=workspace_id %}"
@@ -35,7 +35,7 @@
     <!-- Empty state -->
     <div class="text-center py-16 px-6">
         <h3 class="text-16 font-semibold text-ink mb-2">No accounts connected yet</h3>
-        <p class="text-14 text-ink-muted max-w-sm mx-auto mb-6">Connect your social media accounts to start publishing content, tracking engagement, and managing your inbox.</p>
+        <p class="text-14 text-ink-muted max-w-sm mx-auto mb-6">Connect one to start publishing.</p>
         <a href="{% url 'social_accounts:connect' workspace_id=workspace_id %}"
            class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>

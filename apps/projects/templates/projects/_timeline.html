@@ -18,7 +18,6 @@
         {% endfor %}
     </div>
 </div>
-<p class="meta mt-2">Bars run from each task's start to its due date. ◆ marks a milestone the client sees.</p>
 {% else %}
 {% include "ds/_state.html" with kind="empty" title="Nothing dated in these weeks" body="Tasks with start or due dates appear here as bars. Try earlier or later weeks, or change the filters." %}
 {% endif %}

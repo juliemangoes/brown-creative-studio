@@ -4,7 +4,7 @@
   <form method="post" action="{% url 'intelligence:portal' org_id=organization.id %}" class="mt-2">
     {% csrf_token %}
     <button type="submit"
-            class="px-3 py-1 text-12 font-semibold text-on-accent bg-warning rounded-control hover:bg-warning cursor-pointer">
+            class="px-3 py-1 text-12 font-semibold text-on-accent bg-warning rounded-full hover:bg-warning cursor-pointer">
       Manage billing →
     </button>
   </form>

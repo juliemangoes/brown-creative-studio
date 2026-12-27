@@ -2,9 +2,9 @@
 {% load i18n ds %}
 {% block title %}{% translate "Brand Hub" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-10">
+<div class="space-y-3">
     <header>
-        <h1 class="display-title">{% translate "Brand Hub" %}</h1>
+        <h1 class="page-title">{% translate "Brand Hub" %}</h1>
     </header>
 
     {% if awaiting and can_approve %}
@@ -63,7 +63,7 @@
 
     <section aria-labelledby="identity-title">
         <h2 id="identity-title" class="section-title mb-3">{% translate "Identity" %}</h2>
-        <div class="panel panel-body space-y-8">
+        <div class="panel panel-body space-y-3">
             {% if logos %}
             <div>
                 <h3 class="text-14 font-medium text-ink-muted mb-3">{% translate "Logos" %}</h3>

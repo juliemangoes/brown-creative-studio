@@ -96,7 +96,7 @@ def dashboard(request, workspace_id):
     rank_by = request.GET.get("rank", "engagement")
     if rank_by not in catalog.RANK_METRICS:
         rank_by = "engagement"
-    from apps.reports.presentation import chart, figure_view
+    from apps.reports.presentation import arrange, chart, figure_view
 
     figs = [figure_view(f.as_dict()) for f in figures.overview(ws, platform, period)]
     posts = figures.published(ws, period, platform)
@@ -113,12 +113,14 @@ def dashboard(request, workspace_id):
             "period": period,
             "previous": period.previous(),
             "figures": figs,
+            **arrange(figs),
             "chart": chart(views["series"]) if views and views["available"] else {},
             "break_notes": _breaks(platform, period, present),
             "rank_by": rank_by,
             "rank_choices": [(k, catalog.METRICS[k].label) for k in catalog.RANK_METRICS],
             "top": figures.rank(posts, rank_by, 8),
-            "breakdowns": figures.breakdowns(posts, rank_by),
+            # One group is nothing to compare.
+            "breakdowns": [b for b in figures.breakdowns(posts, rank_by) if len(b["rows"]) > 1],
             "post_count": len(posts),
             "goals": figures.goals_progress(ws),
             "can_manage": _can(request, "manage_reports"),
@@ -157,7 +159,7 @@ class GoalForm(forms.ModelForm):
         self.fields["platform"] = forms.ChoiceField(
             choices=[("all", "All platforms")] + [(p, catalog.PLATFORM_LABELS[p]) for p in present], label="Platform"
         )
-        self.fields["target"].help_text = "For engagement rate, a percentage (for example 4.5)."
+        self.fields["target"].help_text = "Engagement rate: a percentage, e.g. 4.5"
         _style(self)
 
     def clean(self):

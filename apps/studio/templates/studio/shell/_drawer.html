@@ -1,0 +1,31 @@
+{% load ds %}{# Smaller screens: every section, in the groups of apps/studio/navigation.py. #}
+<div class="flex items-center gap-2.5 px-5 pt-4 pb-2">
+    <span class="logo-mark" aria-hidden="true">{{ SITE_NAME|make_list|first }}</span>
+    <span class="wordmark flex-1 min-w-0 truncate">{{ SITE_NAME }}</span>
+    <button type="button" class="btn-icon" @click="mobileMenuOpen = false" aria-label="Close navigation">{% include "studio/shell/_icon.html" with name="close" %}</button>
+</div>
+<div class="sm:hidden px-3 pb-1">
+    <button type="button" class="sidebar-nav-item w-full" @click="mobileMenuOpen = false; $nextTick(() => $dispatch('studio:command-open'))">{% include "studio/shell/_icon.html" with name="search" %}<span>Search</span></button>
+    <a href="{% url 'notifications:list' %}" class="sidebar-nav-item">{% include "studio/shell/_icon.html" with name="bell" %}<span>Notifications</span>{% if unread_notification_count %}<span class="sidebar-badge">{{ unread_notification_count }}<span class="sr-only"> unread</span></span>{% endif %}</a>
+</div>
+<nav class="flex-1 overflow-y-auto px-3 pb-4" aria-label="All sections">
+    {% for group in shell_groups %}
+    {% if group.label %}<p class="sidebar-section-label" id="drawer-{{ group.label|lower }}">{{ group.label }}</p>{% endif %}
+    <ul{% if group.label %} aria-labelledby="drawer-{{ group.label|lower }}"{% endif %}>{% for item in group.items %}
+        <li>{% if item.url %}<a href="{{ item.url }}" class="sidebar-nav-item"{% if item.active %} aria-current="page"{% endif %}>{% include "studio/shell/_icon.html" with name=item.icon %}<span>{{ item.label }}</span>{% if item.key == "inbox" and sidebar_unread_inbox_count %}<span class="sidebar-badge">{{ sidebar_unread_inbox_count }}<span class="sr-only"> unread</span></span>{% endif %}</a>{% else %}<span class="sidebar-nav-item opacity-50 cursor-not-allowed" aria-disabled="true">{% include "studio/shell/_icon.html" with name=item.icon %}<span>{{ item.label }}</span></span>{% endif %}</li>{% endfor %}
+    </ul>
+    {% endfor %}
+</nav>
+<div class="sm:hidden border-t border-hairline px-3 py-3" x-data="{ account: false }">
+    <button type="button" class="sidebar-nav-item w-full" @click="account = !account" :aria-expanded="account">
+        {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" class="avatar w-8 h-8">{% else %}<span class="avatar w-8 h-8" data-tone="{% tone user.email %}" aria-hidden="true">{{ user.name|default:user.email|make_list|first|upper }}</span>{% endif %}
+        <span class="flex-1 min-w-0 truncate text-left">{{ user.name|default:user.email }}</span>
+        {% include "studio/shell/_icon.html" with name="chevron" %}
+    </button>
+    <div x-show="account" x-cloak>
+        <a href="{% url 'accounts:settings' %}" class="sidebar-nav-item">Your settings</a>
+        <a href="{% url 'members:list' %}" class="sidebar-nav-item">Manage team</a>
+        {% include "studio/shell/_theme_choice.html" with prefix="drawer" %}
+        <a href="{% url 'accounts:logout' %}" class="sidebar-nav-item">Log out</a>
+    </div>
+</div>

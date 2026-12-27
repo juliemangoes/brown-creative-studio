@@ -1,0 +1,39 @@
+{% load ds %}{# The calendar on phones (apps/planning/agenda.py): pick a day, read on from there. Wider screens show the grid instead. #}
+<div class="sm:hidden" x-data="{ day: '{{ agenda.start|date:'Y-m-d' }}' }">
+    {% if agenda.days|length > 1 %}<div class="mini-cal" role="group" aria-label="{{ period_label }}">
+        {% for d in agenda.days|slice:":7" %}<span class="mini-cal-head" aria-hidden="true">{{ d.date|date:"D"|slice:":1" }}</span>{% endfor %}
+        {% for d in agenda.days %}
+        <button type="button" class="mini-day" @click="day = '{{ d.date|date:'Y-m-d' }}'"
+                :aria-pressed="day === '{{ d.date|date:'Y-m-d' }}'" aria-pressed="{% if d.date == agenda.start %}true{% else %}false{% endif %}"
+                {% if d.is_today %}data-today="true"{% endif %}{% if d.outside %} data-outside="true"{% endif %}
+                aria-label="{{ d.date|date:'l j F' }}{% if d.is_today %}, today{% endif %}, {{ d.rows|length }} post{{ d.rows|length|pluralize }}">
+            <span class="mini-num">{{ d.date.day }}</span>
+            <span class="mini-dots" aria-hidden="true">{% for tone in d.dots %}<i data-tone="{{ tone }}"></i>{% endfor %}</span>
+        </button>
+        {% endfor %}
+    </div>{% endif %}
+    <div class="agenda px-4 pb-6">
+        {% for d in agenda.days %}{% if not d.outside or d.rows %}
+        <section{% if d.date < agenda.start or not d.rows and not d.events and not d.holidays and d.date != agenda.start %} x-cloak{% endif %}
+                 x-show="{% if d.rows or d.events or d.holidays %}'{{ d.date|date:'Y-m-d' }}' >= day{% else %}'{{ d.date|date:'Y-m-d' }}' === day{% endif %}">
+            <h3 class="agenda-day">{% if d.is_today %}Today{% else %}{{ d.date|date:"l" }}{% endif %} <span>{{ d.date|date:"j F" }}</span></h3>
+            {% for h in d.holidays %}<p class="meta pb-2">{{ h.name }}</p>{% endfor %}
+            {% for event in d.events %}<p class="meta pb-2">{{ event.title }}</p>{% endfor %}
+            {% if d.rows %}
+            <ul class="slots">
+                {% for row in d.rows %}
+                <li><a class="slot" href="{% url 'composer:compose_edit' workspace_id=workspace.id post_id=row.post.id %}">
+                    <time class="text-14 font-medium tabular-nums">{{ row.time }}</time>
+                    <span class="slot-bar" data-status="{{ row.tone }}" aria-hidden="true"></span>
+                    <span class="min-w-0"><span class="slot-title block">{{ row.post.title|default:row.post.caption_snippet|default:"Untitled post"|truncatechars:60 }}</span><span class="meta">{{ row.platforms|join:", " }}</span></span>
+                    <span class="slot-end">{% for s in row.statuses %}{% status "post" s %}{% endfor %}</span>
+                </a></li>
+                {% endfor %}
+            </ul>
+            {% elif not d.is_past %}
+            <a class="btn btn-secondary btn-sm mb-3" href="{% url 'composer:compose' workspace_id=workspace.id %}?scheduled_date={{ d.date|date:'Y-m-d' }}&scheduled_time=09:00">{% include "studio/shell/_icon.html" with name="plus" %}Add a post</a>
+            {% else %}<p class="meta pb-3">No posts.</p>{% endif %}
+        </section>
+        {% endif %}{% endfor %}
+    </div>
+</div>

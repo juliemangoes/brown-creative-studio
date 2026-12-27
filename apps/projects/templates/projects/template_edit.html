@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ template.name|default:"New template" }} · Templates · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-5xl">
+<div class="w-full">
     <p class="meta mb-1"><a href="{% url 'projects:templates' %}" class="link">← Templates</a></p>
     <h1 class="page-title mb-6">{{ template.name|default:"New template" }}</h1>
     {{ tasks_json|json_script:"template-tasks" }}
@@ -15,7 +15,7 @@
         </div>
         <section class="panel" aria-labelledby="tasks-title">
             <div class="panel-header"><h2 id="tasks-title" class="section-title">Tasks</h2><span class="meta">Days count from the project's start date.</span></div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Template tasks">
                 <table class="table">
                     <thead><tr><th scope="col">Task</th><th scope="col">Starts on day</th><th scope="col">Takes (days)</th><th scope="col">Milestone</th><th scope="col">Assign to owner</th><th scope="col">Waits on</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
                     <tbody>

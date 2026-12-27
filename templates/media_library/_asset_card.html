@@ -43,7 +43,7 @@
 
     <!-- Star button -->
     <button @click.stop aria-label="{% if asset.is_starred %}Remove star from{% else %}Star{% endif %} {{ asset.original_filename }}"
-            class="absolute bottom-2 right-2 w-7 h-7 rounded-control flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            class="absolute bottom-2 right-2 w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
             style="background: var(--surface);"
             hx-post="{% url 'media_library:asset_star' workspace_id=workspace.id asset_id=asset.id %}"
             hx-swap="outerHTML"

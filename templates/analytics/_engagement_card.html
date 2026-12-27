@@ -3,13 +3,13 @@
     <p class="stat-label">Engagement rate</p>
     <p class="stat-value">{{ engagement.rate.value|fmt_metric:"percent" }}</p>
     <p>{% include "analytics/_delta_chip.html" with delta=engagement.rate.delta %}</p>
-    <p class="a-calc-note mt-1">Calculated by {{ SITE_NAME }}. {% if engagement.formula %}{{ engagement.formula }}. Not reported by {{ platform_name }}.{% else %}Not enough data to calculate yet.{% endif %}</p>
+    <p class="mt-2">{% if engagement.formula %}<span class="tag">Calculated</span>{% else %}<span class="a-calc-note">Not enough data yet</span>{% endif %}</p>
 </div>
 {% for p in engagement.parts %}
 <div class="figure">
     <p class="stat-label">{{ p.label }}</p>
     <p class="stat-value">{{ p.derived.value|fmt_metric:p.derived.kind }}</p>
     <p>{% include "analytics/_delta_chip.html" with delta=p.derived.delta %}</p>
-    {% if p.derived.estimated %}<p class="a-calc-note mt-1">Estimated by {{ SITE_NAME }}</p>{% endif %}
+    {% if p.derived.estimated %}<p class="mt-2"><span class="tag">Estimated</span></p>{% endif %}
 </div>
 {% endfor %}

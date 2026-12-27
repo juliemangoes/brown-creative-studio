@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Brand files · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
     {% include "brand/_tabs.html" %}
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <p class="text-14 text-ink-muted max-w-2xl">Private. Only files marked for the client appear in their Brand Hub.</p>
+        <p class="text-14 text-ink-muted max-w-2xl"></p>
         {% if upload_form %}<button type="button" class="btn btn-primary" @click="panel = 'upload'">Add files</button>{% endif %}
     </div>
 
@@ -28,7 +28,7 @@
     <section class="panel" aria-labelledby="files-title">
         <div class="panel-header"><h2 id="files-title" class="section-title">All files</h2></div>
         {% if other_assets or logos %}
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Files">
             <table class="table">
                 <thead><tr><th scope="col">File</th><th scope="col">Type</th><th scope="col">From</th><th scope="col">Malware scan</th><th scope="col">Client sees it</th>{% if can_manage_brand %}<th scope="col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                 <tbody>
@@ -51,7 +51,7 @@
                 <div class="side-panel-header"><div><p class="meta">{{ workspace.name }}</p><h2 id="upload-title" class="text-20 font-semibold">Add brand files</h2></div>
                     <button type="button" class="btn-icon" @click="panel = null" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
                 <div class="side-panel-body space-y-4">
-                    <p class="meta">SVG, PNG, JPG, PDF, EPS, AI, fonts (TTF, OTF, WOFF) and ZIP, up to 50 MB each. Every file is checked for malware before it's stored.</p>
+                    <p class="meta">Images, PDF, EPS, AI, fonts or ZIP, up to 50 MB each.</p>
                     {% include "projects/_fields.html" with form=upload_form %}
                 </div>
                 <div class="side-panel-footer"><button type="button" class="btn btn-quiet" @click="panel = null">Cancel</button><button type="submit" class="btn btn-primary">Upload</button></div>

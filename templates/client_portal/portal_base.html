@@ -1,4 +1,4 @@
-{% load static i18n %}
+{% load static i18n ds %}
 <!DOCTYPE html>
 {% get_current_language as LANG %}<html lang="{{ LANG }}">
 <head>
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="portal min-h-screen flex flex-col bg-surface text-ink">
+<body class="portal min-h-screen flex flex-col bg-canvas text-ink">
     {% csrf_token %}
     <script nonce="{{ request.csp_nonce }}">
         document.body.addEventListener('htmx:configRequest', function(event) {
@@ -22,36 +22,27 @@
         });
     </script>
 
-    <header class="portal-bar">
-        <div class="portal-wrap flex items-center justify-between gap-4 py-4">
-            <a href="{% url 'client_portal:dashboard' %}" class="flex items-center gap-3 min-w-0">
-                {% if workspace.icon %}<img src="{{ workspace.icon.url }}" alt="" class="w-8 h-8 rounded-control object-cover flex-shrink-0">{% endif %}
-                <span class="text-20 font-semibold tracking-tight truncate">{{ workspace.name }}</span>
+    <header class="topbar portal-wrap">
+        <div class="topbar-start">
+            {% include "client_portal/_menu_button.html" %}
+            <a href="{% url 'client_portal:dashboard' %}" class="flex items-center gap-2.5 min-w-0">
+                {% if workspace.icon %}<img src="{{ workspace.icon.url }}" alt="" class="client-mark w-9 h-9 object-cover">{% else %}<span class="client-mark w-9 h-9" data-tone="{% tone workspace.name %}" aria-hidden="true">{{ workspace.name|make_list|first|upper }}</span>{% endif %}
+                <span class="text-16 font-medium truncate">{{ workspace.name }}</span>
             </a>
-            <div class="flex items-center gap-5 flex-shrink-0 text-14">
-                {% include "studio/_language_choice.html" with class="hidden sm:block" %}
-                <a href="{% url 'accounts:logout' %}" class="link">{% translate "Log out" %}</a>
-            </div>
+        </div>
+        <nav class="topbar-nav nav-pill" aria-label="{% translate 'Portal' %}">{% include "client_portal/_nav.html" with where="bar" %}</nav>
+        <div class="topbar-end">
+            {% include "studio/_language_choice.html" with class="hidden sm:block" %}
+            <a href="{% url 'accounts:logout' %}" class="btn btn-secondary max-sm:hidden">{% translate "Log out" %}</a>
         </div>
     </header>
 
-    <div class="portal-wrap portal-grid flex-1">
-        {# One list of sections: a column on wide screens, a menu that opens on a phone. #}
-        <nav class="hidden lg:block" aria-label="{% translate 'Portal' %}">{% include "client_portal/_nav.html" %}</nav>
-        <details class="portal-menu lg:hidden">
-            <summary>{% translate "Menu" %}</summary>
-            <nav aria-label="{% translate 'Portal' %}">{% include "client_portal/_nav.html" %}
-                {% include "studio/_language_choice.html" with class="sm:hidden mt-4" %}
-            </nav>
-        </details>
-
-        <main id="main" class="min-w-0 w-full max-w-3xl pb-16">
-            {% if messages %}
-            <ul class="mb-8 space-y-2" aria-live="polite">{% for message in messages %}<li class="{% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</li>{% endfor %}</ul>
-            {% endif %}
-            {% block content %}{% endblock %}
-        </main>
-    </div>
+    <main id="main" class="portal-wrap portal-main flex-1">
+        {% if messages %}
+        <ul class="space-y-2" aria-live="polite">{% for message in messages %}<li class="{% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</li>{% endfor %}</ul>
+        {% endif %}
+        <div class="min-w-0">{% block content %}{% endblock %}</div>
+    </main>
 
     {% include "about/_public_footer.html" %}
 

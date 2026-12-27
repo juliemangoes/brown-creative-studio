@@ -11,14 +11,14 @@
             </p>
         </div>
         <button @click="showInviteModal = true"
-                class="btn-opacity px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer transition-colors"
+                class="btn-opacity px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer transition-colors"
                 style="background: var(--primary); color: var(--on-accent);">
             Invite client
         </button>
     </div>
 
     <!-- Active Clients -->
-    <div style="background: var(--surface-0); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden;" class="mb-8">
+    <div style="background: var(--surface-0); border-radius: var(--radius-xl); overflow: hidden;" class="mb-8">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--border);">
             <h3 class="text-14 font-semibold" style="color: var(--text-primary);">Clients ({{ clients_data|length }})</h3>
         </div>

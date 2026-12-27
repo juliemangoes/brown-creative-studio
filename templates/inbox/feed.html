@@ -34,13 +34,13 @@
         cursor: pointer; transition: background var(--dur-fast) ease;
         position: relative;
     }
-    .inbox-row:hover { background: var(--surface-1); }
+    .inbox-row:hover { background: var(--sunken); }
     .inbox-row.is-active { background: var(--sunken); }
     .inbox-row.is-unread .inbox-row-sender { font-weight: 700; color: var(--text-primary); }
     .inbox-row.is-unread .inbox-row-preview { color: var(--text-primary); }
     .inbox-row.is-unread::before {
         content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
-        width: 6px; height: 6px; background: var(--brand);
+        width: 6px; height: 6px; border-radius: 50%; background: var(--chart-now);
     }
 
     /* Badges */
@@ -54,11 +54,6 @@
     .badge-status-resolved { background: var(--success-50); color: var(--success-700); }
     .badge-status-archived { background: var(--surface-2); color: var(--text-ghost); }
     .badge-sla-overdue { background: var(--error-50); color: var(--error-700); }
-
-    /* View tabs */
-    .inbox-tab { font-size: 0.875rem; font-weight: 500; padding: 6px 10px; border-radius: var(--radius-control); color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
-    .inbox-tab:hover { color: var(--text-primary); }
-    .inbox-tab.active { background: var(--sunken); color: var(--text-primary); }
 
     /* Filter controls */
     .filter-select {
@@ -108,10 +103,10 @@
 <div class="inbox-shell" x-data="inboxController()">
 
     <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-2 gutter pt-7 pb-4 border-b border-hairline flex-shrink-0">
+    <div class="flex flex-wrap items-center justify-between gap-2 gutter pt-2 pb-4 flex-shrink-0">
         <div class="flex items-center gap-3 sm:gap-4">
             <h1 class="page-title">Inbox</h1>
-            <div class="flex items-center gap-0.5">
+            <div class="segmented">
                 <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
                    class="inbox-tab {% if current_view == 'all' %}active{% endif %}"
                    hx-get="{% url 'inbox:feed' workspace_id=workspace.id %}?view=all"
@@ -151,7 +146,7 @@
     </div>
 
     <!-- Split Layout -->
-    <div class="inbox-split">
+    <div class="inbox-split card-fill">
 
         <!-- Left: Message List -->
         <div class="inbox-list-pane" :data-mobile-hidden="activePanel === 'detail' ? '' : undefined">

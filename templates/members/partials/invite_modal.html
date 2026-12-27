@@ -74,10 +74,6 @@
                         </div>
                         {% endfor %}
                     </div>
-
-                    <p class="text-12 mt-2" style="color: var(--text-tertiary);">
-                        Tip: For external clients who only need portal access, use the Client Portal invite from workspace settings instead.
-                    </p>
                 </div>
 
                 <!-- Error container (populated by the global htmx:responseError handler in base.html) -->
@@ -86,12 +82,12 @@
                 <!-- Submit -->
                 <div class="flex justify-end gap-3">
                     <button type="button" @click="showInviteModal = false"
-                            class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer transition-colors"
+                            class="btn-neutral px-5 py-2 text-14 font-medium rounded-full cursor-pointer transition-colors"
                             style="background: var(--neutral-100); color: var(--text-primary);">
                         Cancel
                     </button>
                     <button type="submit"
-                            class="btn-opacity px-5 py-2 text-14 font-medium rounded-control cursor-pointer transition-colors"
+                            class="btn-opacity px-5 py-2 text-14 font-medium rounded-full cursor-pointer transition-colors"
                             style="background: var(--primary); color: var(--on-accent);">
                         Send invitation
                     </button>

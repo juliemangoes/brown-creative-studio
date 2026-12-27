@@ -99,9 +99,8 @@ def _own(workspace, today: date) -> tuple[list[dict], list[str]]:
                 "group": ResearchItem.Group.CLIENT,
                 "title": f"More “{best['group']}” ({label})",
                 "observed": (
-                    f"Posts with {label} “{best['group']}” averaged {best['average']:,.0f} engagement over "
-                    f"{best['posts']} posts, against {baseline['average']:,.0f} for “{baseline['group']}” "
-                    f"({baseline['posts']} posts), in the last {OWN_DAYS} days."
+                    f"{best['average']:,.0f} engagement per post over {best['posts']} posts. “{baseline['group']}”: "
+                    f"{baseline['average']:,.0f} over {baseline['posts']}. Last {OWN_DAYS} days."
                 ),
                 "evidence": [
                     {
@@ -151,8 +150,7 @@ def _niche(workspace, today: date) -> tuple[list[dict], list[str]]:
             {
                 "group": ResearchItem.Group.NICHE,
                 "title": f"{fmt.title()} keeps coming up in the niche",
-                "observed": f"{count} of the {len(saved)} examples saved from competitors and reference accounts in "
-                f"the last {NICHE_DAYS} days are {fmt}.",
+                "observed": f"{count} of the {len(saved)} examples saved in the last {NICHE_DAYS} days.",
                 "evidence": [_swipe_evidence(s) for s in examples],
                 "sample_size": len(saved),
                 "confidence": ResearchItem.Confidence.LOW if len(saved) < 10 else ResearchItem.Confidence.MEDIUM,

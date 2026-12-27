@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load billing %}
 {% block title %}{{ proposal.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
@@ -15,11 +15,11 @@
     </header>
     {% if proposal.decline_reason %}<div class="alert-error mb-6" role="status"><p class="font-semibold">Declined</p><p>{{ proposal.decline_reason }}</p></div>{% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             <section class="panel" aria-labelledby="lines-title">
                 <div class="panel-header"><h2 id="lines-title" class="section-title">Services</h2><span class="meta tabular-nums">{{ proposal.currency }} {{ proposal.one_off_total|floatformat:"2g" }} one-off{% if proposal.monthly_total %}, {{ proposal.monthly_total|floatformat:"2g" }} a month{% endif %}</span></div>
-                <div class="overflow-x-auto"><table class="table min-w-[520px]">
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Proposal items"><table class="table min-w-[520px]">
                     <thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th><th>Billed</th>{% if editable %}<th><span class="sr-only">Remove</span></th>{% endif %}</tr></thead>
                     <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num">{{ line.quantity|floatformat:"-2" }}</td><td class="num">{{ line.unit_price|floatformat:"2g" }}</td><td class="num">{{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}Monthly{% else %}Once{% endif %}</td>
                     {% if editable %}<td class="text-right"><form method="post" action="{% url 'billing:proposal_action' workspace_id=workspace.id proposal_id=proposal.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-quiet btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}</tr>
@@ -44,7 +44,7 @@
             {% endif %}
             {% if not editable %}<section class="panel panel-body"><h2 class="section-title mb-2">Introduction</h2><p class="whitespace-pre-line">{{ proposal.introduction }}</p></section>{% endif %}
         </div>
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             {% if editable %}
             <form method="post" class="panel panel-body space-y-3">{% csrf_token %}
                 <h2 class="section-title">Details</h2>

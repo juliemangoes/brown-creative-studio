@@ -12,7 +12,7 @@
                 <a href="{% url 'notifications:list' %}" class="text-ink-muted hover:text-ink-muted transition-colors duration-150">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </a>
-                <h2 class="text-20 font-semibold text-ink tracking-tight">Notification preferences</h2>
+                <h2 class="page-title">Notification preferences</h2>
             </div>
             <p class="text-14 text-ink-muted mt-1 ml-8">Choose which notifications you receive and how.</p>
         </div>
@@ -128,7 +128,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-13 font-semibold text-ink">Daily digest</p>
-                        <p class="text-12 text-ink-muted mt-0.5">Batch email notifications into a single daily summary instead of individual emails.</p>
+                        <p class="text-12 text-ink-muted mt-0.5">One summary email a day.</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input
@@ -147,7 +147,7 @@
         <div class="flex justify-end">
             <button
                 type="submit"
-                class="inline-flex items-center gap-2 px-6 py-2.5 text-13 font-semibold text-on-accent bg-accent rounded-control hover:bg-accent-hover transition-all duration-150"
+                class="inline-flex items-center gap-2 px-6 py-2.5 text-13 font-semibold text-on-accent bg-accent rounded-full hover:bg-accent-hover transition-all duration-150"
             >
                 Save preferences
             </button>

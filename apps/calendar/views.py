@@ -17,6 +17,7 @@ from apps.common.validators import is_valid_hex_color
 from apps.composer.models import ContentCategory, PlatformPost, Post
 from apps.members.decorators import can_edit_post, membership_permissions, require_permission, require_post_edit
 from apps.members.models import WorkspaceMembership
+from apps.planning.agenda import build_agenda
 from apps.social_accounts.models import SocialAccount
 from apps.workspaces.models import Workspace
 
@@ -865,6 +866,23 @@ def _month_view_data(request, workspace, target_date, context):
             )
         calendar_weeks.append(week_data)
 
+    # Brown Creative Studio (CHANGES.md): phones get a small month and a day list.
+    agenda = build_agenda(
+        [
+            {
+                "date": day["date"],
+                "outside": not day["is_current_month"],
+                "posts": posts_by_date.get(day["date"], []),
+                "events": day["events"],
+                "holidays": day["holidays"],
+            }
+            for week_data in calendar_weeks
+            for day in week_data
+        ],
+        today,
+        display_tz,
+    )
+
     # Navigation
     prev_month = (date(year, month, 1) - timedelta(days=1)).replace(day=1)
     next_month = (date(year, month, 28) + timedelta(days=4)).replace(day=1)
@@ -872,6 +890,7 @@ def _month_view_data(request, workspace, target_date, context):
     context.update(
         {
             "calendar_weeks": calendar_weeks,
+            "agenda": agenda,
             "period_label": date(year, month, 1).strftime("%B %Y"),
             "prev_date": prev_month.isoformat(),
             "next_date": next_month.isoformat(),
@@ -949,6 +968,11 @@ def _week_view_data(request, workspace, target_date, context):
     context.update(
         {
             "week_days": week_days,
+            "agenda": build_agenda(
+                [{"date": d, "posts": [pp for h in hours for pp in posts_by_slot.get((d, h), [])]} for d in week_days],
+                now.date(),
+                display_tz,
+            ),
             "hours": hours,
             "week_slots": week_slots,
             "today": now.date(),
@@ -1017,6 +1041,12 @@ def _day_view_data(request, workspace, target_date, context):
     context.update(
         {
             "day_slots": day_slots,
+            "has_open_slots": any(cell["slots"] for cell in day_slots),
+            "agenda": build_agenda(
+                [{"date": target_date, "posts": [pp for h in hours for pp in posts_by_hour.get(h, [])]}],
+                now.date(),
+                display_tz,
+            ),
             "hours": hours,
             "target_date": target_date,
             "is_today": target_date == now.date(),

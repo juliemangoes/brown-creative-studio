@@ -41,7 +41,7 @@ forever; we explicitly do NOT persist plaintext anywhere.
                         x-data="{ label: 'Copy' }"
                         @click="navigator.clipboard.writeText(document.getElementById('reveal-token').innerText); label = 'Copied'; setTimeout(() => label = 'Copy', 1500)"
                         x-text="label"
-                        class="px-2.5 py-1 text-12 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                        class="px-2.5 py-1 text-12 font-medium rounded-full cursor-pointer whitespace-nowrap"
                         style="background: var(--neutral-900, var(--text-primary)); color: var(--on-accent);">
                     Copy
                 </button>
@@ -49,7 +49,7 @@ forever; we explicitly do NOT persist plaintext anywhere.
 
             <div class="flex justify-end">
                 <button type="button" @click="showRevealModal = false"
-                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                         style="background: var(--neutral-100); color: var(--text-primary);">
                     I've saved it
                 </button>

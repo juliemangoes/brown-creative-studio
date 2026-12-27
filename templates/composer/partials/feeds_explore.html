@@ -8,7 +8,7 @@
         <button hx-get="{% url 'composer:feed_explore' workspace_id=workspace.id %}?category={{ cat.slug }}"
                 hx-target="#explore-feeds-content"
                 hx-swap="innerHTML"
-                class="px-3 py-1.5 text-12 font-semibold rounded-control border transition-all duration-150 cursor-pointer
+                class="px-3 py-1.5 text-12 font-semibold rounded-full border transition-all duration-150 cursor-pointer
                        {% if cat.slug == active_category %}
                        text-ink bg-success-soft border-success/30
                        {% else %}

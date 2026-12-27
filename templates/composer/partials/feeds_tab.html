@@ -10,27 +10,27 @@
             <button hx-get="{% url 'composer:feed_list' workspace_id=workspace.id %}?feed_id=all"
                     hx-target="#feeds-tab-content"
                     hx-swap="innerHTML"
-                    class="inline-flex items-center px-3 py-1.5 text-12 font-semibold rounded-control border transition-all duration-150 cursor-pointer {% if selected_feed_id == 'all' %}text-ink bg-success-soft border-success/30{% else %}text-ink-muted bg-surface border-hairline hover:bg-sunken{% endif %}">
+                    class="inline-flex items-center px-3 py-1.5 text-12 font-semibold rounded-full border transition-all duration-150 cursor-pointer {% if selected_feed_id == 'all' %}text-ink bg-success-soft border-success/30{% else %}text-ink-muted bg-surface border-hairline hover:bg-sunken{% endif %}">
                 All feeds
             </button>
             {% for feed in feeds %}
             <button hx-get="{% url 'composer:feed_list' workspace_id=workspace.id %}?feed_id={{ feed.id }}"
                     hx-target="#feeds-tab-content"
                     hx-swap="innerHTML"
-                    class="inline-flex items-center px-3 py-1.5 text-12 font-semibold rounded-control border transition-all duration-150 cursor-pointer {% if selected_feed_id == feed.id|stringformat:'s' %}text-ink bg-success-soft border-success/30{% else %}text-ink-muted bg-surface border-hairline hover:bg-sunken{% endif %}">
+                    class="inline-flex items-center px-3 py-1.5 text-12 font-semibold rounded-full border transition-all duration-150 cursor-pointer {% if selected_feed_id == feed.id|stringformat:'s' %}text-ink bg-success-soft border-success/30{% else %}text-ink-muted bg-surface border-hairline hover:bg-sunken{% endif %}">
                 {{ feed.name }}
             </button>
             {% endfor %}
         </div>
         <div class="flex items-center gap-2">
             <button @click="showAddModal = true; $nextTick(() => $refs.customUrlInput.focus())"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-on-accent rounded-control transition-all duration-150 cursor-pointer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-on-accent rounded-full transition-all duration-150 cursor-pointer"
                     style="background: var(--primary);">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                 Add feed
             </button>
             <button @click="$dispatch('open-explore')"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-ink-muted border border-hairline rounded-control hover:bg-sunken transition-all duration-150 cursor-pointer">
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-ink-muted border border-hairline rounded-full hover:bg-sunken transition-all duration-150 cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.24 7.76l-1.804 5.411a2.1 2.1 0 01-1.265 1.265L7.76 16.24l1.804-5.411a2.1 2.1 0 011.265-1.265L16.24 7.76z"/><circle cx="12" cy="12" r="10"/></svg>
                 Explore curated feeds
             </button>
@@ -132,7 +132,7 @@
                 Add feed
             </button>
             <button @click="$dispatch('open-explore')"
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 text-14 font-semibold text-ink-muted border border-hairline rounded-control hover:bg-sunken transition-all duration-150 cursor-pointer">
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 text-14 font-semibold text-ink-muted border border-hairline rounded-full hover:bg-sunken transition-all duration-150 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.24 7.76l-1.804 5.411a2.1 2.1 0 01-1.265 1.265L7.76 16.24l1.804-5.411a2.1 2.1 0 011.265-1.265L16.24 7.76z"/><circle cx="12" cy="12" r="10"/></svg>
                 Explore curated feeds
             </button>
@@ -155,8 +155,7 @@
 
         <h3 class="text-16 font-semibold text-ink mb-2">Add RSS Feed</h3>
         <p class="text-14 text-ink-muted mb-4">
-            RSS URLs are links to automatically get updates from a blog or news site.
-            The link is usually made up of the website's domain name, followed by "/feed" or "/rss".
+            Often the site address plus /feed or /rss.
         </p>
 
         {% if add_error %}

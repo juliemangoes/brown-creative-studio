@@ -264,8 +264,6 @@ def rewrite(text: str, path: str = "") -> Result:
     if hexed != text:
         changes.append(Change(path, 0, "hex colours in CSS", "token variables"))
         text = hexed
-    text, pill_changes = _rewrite_pills(text, path)
-    changes.extend(pill_changes)
     return Result(text=text, changes=changes)
 
 
@@ -377,30 +375,6 @@ def _rewrite_line(line: str, context: str, path: str, lineno: int, changes: list
         line = re.sub(r'(class="[^"\n]*?)[ \t]+"', r'\1"', line)
         changes.append(Change(path, lineno, original.strip(), line.strip(), "; ".join(notes)))
     return line
-
-
-_CLASS_ATTR_RE = re.compile(r'class="([^"]*)"')
-_PILL_PADDING_RE = re.compile(r"(?<![\w-])px-(?:2|2\.5|3|3\.5|4|5|6|8)(?![\w-])")
-
-
-def _rewrite_pills(text: str, path: str) -> tuple[str, list[Change]]:
-    """Pill-shaped buttons and labels (rounded-full with horizontal padding) become 6 px controls.
-
-    Avatars, dots and toggle tracks keep rounded-full: they have no px- padding.
-    """
-    changes: list[Change] = []
-
-    def fix(m: re.Match) -> str:
-        value = m.group(1)
-        if "rounded-full" in value and _PILL_PADDING_RE.search(value):
-            new_value = re.sub(r"(?<![\w-])((?:[\w-]+:)*)rounded-full(?![\w-])", r"\1rounded-control", value)
-            if new_value != value:
-                lineno = text.count("\n", 0, m.start()) + 1
-                changes.append(Change(path, lineno, "rounded-full (pill)", "rounded-control"))
-            return f'class="{new_value}"'
-        return m.group(0)
-
-    return _CLASS_ATTR_RE.sub(fix, text), changes
 
 
 # ── Hex colours in style="…" attributes and <style> blocks ────────────────────

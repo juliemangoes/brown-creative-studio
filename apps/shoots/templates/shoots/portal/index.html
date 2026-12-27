@@ -1,8 +1,8 @@
 {% extends "client_portal/portal_base.html" %}{% load i18n %}
 {% block title %}{% translate "Shoots" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-10">
-    <header><h1 class="display-title">{% translate "Shoots" %}</h1></header>
+<div class="space-y-3">
+    <header><h1 class="page-title">{% translate "Shoots" %}</h1></header>
     {% for shoot in upcoming %}
     <article id="shoot-{{ shoot.id }}" class="panel panel-body space-y-5" aria-labelledby="t-{{ shoot.id }}">
         <header>

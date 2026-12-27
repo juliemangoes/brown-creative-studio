@@ -1,8 +1,8 @@
 {% extends "layouts/workspace_settings.html" %}
 {% block title %}Settings - {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-2xl">
-    <h2 class="page-title mb-8">General</h2>
+<h2 class="page-title mb-3">General</h2>
+<div class="panel panel-body max-w-3xl">
 
     <!-- Workspace Name section -->
     <form method="POST" class="mb-10">
@@ -16,7 +16,7 @@
             </div>
             {% if can_edit_settings %}
             <button type="submit"
-                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
                 Save changes
             </button>
@@ -87,11 +87,11 @@
                 </h3>
                 <p class="text-14" style="color: var(--text-secondary); max-width: 480px;">
                     {% if workspace.is_archived %}
-                    This workspace is currently archived. Restoring it will make it visible in the sidebar and accessible to all members again.
+                    Archived. Restoring brings it back for everyone.
                     {% elif can_archive %}
-                    Archiving hides this workspace from the sidebar and prevents new posts. All existing data is preserved and the workspace can be restored at any time.
+                    Hides it and stops new posts. You can restore it.
                     {% else %}
-                    You cannot archive the last active workspace in the organization. Create another workspace first.
+                    The last active workspace can't be archived.
                     {% endif %}
                 </p>
             </div>
@@ -101,7 +101,7 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="unarchive_workspace">
                 <button type="submit"
-                        class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
+                        class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0"
                         style="background: var(--neutral-100); color: var(--text-primary);">
                     Restore workspace
                 </button>
@@ -131,12 +131,12 @@
                         </div>
                         <div class="px-6 py-5">
                             <p class="text-14" style="color: var(--text-secondary);">
-                                Are you sure you want to archive <strong>{{ workspace.name }}</strong>? The workspace will be hidden from the sidebar and no new posts can be created. All existing data will be preserved.
+                                Are you sure you want to archive <strong>{{ workspace.name }}</strong>? The workspace will be hidden from the client list and no new posts can be created. All existing data will be preserved.
                             </p>
                         </div>
                         <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                             <button type="button" @click="showArchiveModal = false"
-                                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--neutral-100); color: var(--text-primary);">
                                 Cancel
                             </button>
@@ -144,7 +144,7 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="archive_workspace">
                                 <button type="submit"
-                                        class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                        class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-full cursor-pointer whitespace-nowrap"
                                         style="background: var(--warning); color: var(--on-accent);">
                                     Yes, archive this workspace
                                 </button>
@@ -164,9 +164,9 @@
                 <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary);">Delete this workspace</h3>
                 <p class="text-14" style="color: var(--text-secondary); max-width: 480px;">
                     {% if can_delete %}
-                    Permanently delete this workspace and all of its data. This includes all posts, connected social accounts, media assets, and workspace memberships. This action cannot be undone.
+                    Deletes its posts, accounts and media for good.
                     {% else %}
-                    You cannot delete the last active workspace in the organization. Create another workspace first.
+                    The last active workspace can't be deleted.
                     {% endif %}
                 </p>
             </div>
@@ -213,7 +213,7 @@
                     </div>
                     <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                         <button type="button" @click="showDeleteModal = false"
-                                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
+                                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
@@ -221,7 +221,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="action" value="delete_workspace">
                             <button type="submit"
-                                    class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                    class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-full cursor-pointer whitespace-nowrap"
                                     style="background: var(--error-500, var(--danger)); color: var(--on-accent);">
                                 Yes, delete this workspace
                             </button>

@@ -5,7 +5,7 @@
     <div class="state-actions"><a href="{% url 'inbox:feed' workspace_id=workspace.id %}" class="btn btn-secondary btn-sm">Clear filters</a></div>
     {% elif social_accounts %}
     <p class="state-title">Your inbox is empty</p>
-    <p class="state-body">Comments, mentions and messages from the connected accounts arrive here every 5 minutes.</p>
+    <p class="state-body">New messages arrive every 5 minutes.</p>
     {% else %}
     <p class="state-title">Your inbox is empty</p>
     <p class="state-body">Connect an account to receive its comments and messages here.</p>

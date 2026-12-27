@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ shoot.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div class="min-w-0">
             <p class="mb-2"><a href="{% url 'shoots:list' workspace_id=workspace.id %}" class="link">Shoots</a></p>
@@ -17,8 +17,8 @@
 
     {% if conflicts %}<div class="alert-error mb-6" role="alert"><p class="font-semibold">Booking conflicts</p><ul class="mt-1 space-y-0.5 list-disc pl-5">{% for c in conflicts %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             <section class="panel" aria-labelledby="shots-title">
                 <div class="panel-header"><h2 id="shots-title" class="section-title">Shot list</h2><span class="meta tabular-nums">{{ captured }} of {{ shots|length }} captured</span></div>
                 {% if shots %}
@@ -68,7 +68,7 @@
                     <form method="post" action="{% url 'shoots:upload' workspace_id=workspace.id shoot_id=shoot.id %}" enctype="multipart/form-data" class="space-y-2">{% csrf_token %}
                         <label class="label" for="shoot-files">Upload the selects</label>
                         <input id="shoot-files" type="file" name="files" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" class="block text-14" required>
-                        <p class="meta">Files go to the client's media library. Put the shot code in the file name (S03_tacos.jpg) and they match themselves; a matched file is attached to its post if the post has none.</p>
+                        <p class="meta">Name files by shot, like S03_tacos.jpg, to match them.</p>
                         <button type="submit" class="btn btn-secondary btn-sm">Upload and match</button>
                     </form>
                     {% if unmatched %}
@@ -81,11 +81,11 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             <section class="panel panel-body space-y-3" aria-labelledby="share-title">
                 <h2 id="share-title" class="section-title">Call sheet</h2>
                 {% if shoot.share_enabled %}
-                <p class="text-14">Anyone with this link can see the call sheet (no internal notes):</p>
+                <p class="text-14">Anyone with the link can see it.</p>
                 <input class="input text-13" readonly value="{{ share_url }}" aria-label="Call sheet link">
                 <p class="meta"><a href="{{ share_url }}pdf/" class="link">PDF</a>{% if shoot.prep_sent_at %}, sent to the client {{ shoot.prep_sent_at|date:"j M, H:i" }}{% endif %}</p>
                 {% else %}<p class="text-14 text-ink-muted">The share link is off.</p>{% endif %}

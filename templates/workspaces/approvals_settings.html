@@ -1,11 +1,8 @@
 {% extends "layouts/workspace_settings.html" %}
 {% block title %}Approvals - {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-2xl">
-    <h2 class="page-title mb-2">Approvals</h2>
-    <p class="text-14 mb-8" style="color: var(--text-secondary);">
-        Control whether posts need to be reviewed before they can be scheduled or published.
-    </p>
+<h2 class="page-title mb-3">Approvals</h2>
+<div class="panel panel-body max-w-3xl">
 
     <form method="POST" x-data="{ mode: '{{ workspace.approval_workflow_mode }}' }">
         {% csrf_token %}
@@ -35,13 +32,13 @@
                     </div>
                     <div class="text-12" style="color: var(--text-secondary);">
                         {% if value == 'none' %}
-                            Anyone with publishing rights can schedule or publish directly.
+                            No review.
                         {% elif value == 'optional' %}
-                            Creators can choose to submit a post for review, but it's not required.
+                            Review is up to the creator.
                         {% elif value == 'required_internal' %}
-                            Every post must be approved by a team member with review rights before it can go out.
+                            A teammate approves every post.
                         {% elif value == 'required_internal_and_client' %}
-                            Posts go through internal review, then are sent to the client portal for final sign-off.
+                            The studio, then the client.
                         {% endif %}
                     </div>
                 </div>
@@ -51,16 +48,12 @@
 
         {% if is_owner_or_manager %}
         <button type="submit"
-                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer whitespace-nowrap"
                 style="background: var(--neutral-100); color: var(--text-primary);">
             Save changes
         </button>
         {% endif %}
     </form>
 
-    <p class="text-12 mt-6" style="color: var(--text-tertiary);">
-        Reviewers are workspace members with the "Approve posts" permission.
-        Manage them on the <a href="{% url 'members:list' %}" class="underline" style="color: var(--text-secondary);">Members</a> page.
-    </p>
 </div>
 {% endblock %}

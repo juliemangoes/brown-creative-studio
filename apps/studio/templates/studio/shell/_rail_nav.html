@@ -1,7 +1,0 @@
-{# Rail sections from apps/studio/navigation.py, in its RAIL_GROUPS. A module appears once its app is installed. #}
-<div aria-label="Sections" role="group">
-{% for group in shell_groups %}
-{% if group.label %}<p class="sidebar-section-label" id="rail-{{ group.label|lower }}">{{ group.label }}</p>{% endif %}
-<ul{% if group.label %} aria-labelledby="rail-{{ group.label|lower }}"{% endif %}>{% for item in group.items %}<li>{% include "studio/shell/_rail_item.html" %}</li>{% endfor %}</ul>
-{% endfor %}
-</div>

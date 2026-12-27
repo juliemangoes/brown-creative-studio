@@ -5,10 +5,11 @@ Enhanced with: holidays, custom events, category colors, recurring badges.
 {% endcomment %}
 {% load planning %}
 
-<div class="bg-surface overflow-x-auto" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both">
+{% include "planning/_phone_calendar.html" %}
+<div class="overflow-x-auto max-sm:hidden" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both">
   <div class="min-w-[640px]">
     <!-- Day headers -->
-    <div class="grid grid-cols-7 border-b border-ink">
+    <div class="grid grid-cols-7 border-b border-hairline">
         {% for day_name in day_names %}
         <div class="px-2 py-2 text-13 font-medium text-ink-muted">
             {{ day_name }}

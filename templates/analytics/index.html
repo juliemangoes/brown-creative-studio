@@ -7,13 +7,13 @@
 <style>
     .analytics-shell { display: flex; flex-direction: column; flex: 1; }
     /* Ruled sections and plain figures, like the rest of the studio. */
-    .a-card { border-top: 1px solid var(--text-primary); }
+    .a-card { --raise: var(--sunken); padding: 1.125rem 1.375rem; background: var(--surface); border-radius: var(--radius-panel); }
     .a-mono { font-variant-numeric: tabular-nums; }
 
-    .a-pill-group { display: inline-flex; align-items: center; gap: 2px; }
-    .a-pill-group > a, .a-pill-group > button { padding: 6px 10px; font-size: 0.8125rem; font-weight: 500; border-radius: var(--radius-control); border: none; cursor: pointer; background: transparent; color: var(--text-secondary); text-decoration: none; }
+    .a-pill-group { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 9999px; background: var(--raise, var(--surface)); }
+    .a-pill-group > a, .a-pill-group > button { padding: 5px 12px; font-size: 0.8125rem; border-radius: 9999px; border: none; cursor: pointer; background: transparent; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
     .a-pill-group > a:hover, .a-pill-group > button:hover { color: var(--text-primary); }
-    .a-pill-group > a.active, .a-pill-group > button.active { background: var(--sunken); color: var(--text-primary); }
+    .a-pill-group > a.active, .a-pill-group > button.active { background: var(--accent); color: var(--on-accent); }
 
     .a-delta { font-variant-numeric: tabular-nums; font-weight: 500; font-size: 0.8125rem; }
     .a-delta.good { color: var(--success); }

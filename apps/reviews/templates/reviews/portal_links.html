@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Portal access · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     {% include "clients/_header.html" %}
     <div class="flex items-center justify-between gap-3 mb-4">
-        <p class="text-14 text-ink-muted max-w-2xl">Each sign-in link belongs to one person and works once. Revoke a link, or all of someone's links, if an email was forwarded or someone has left.</p>
+        <p class="text-14 text-ink-muted max-w-2xl">One person, one use.</p>
         <a href="{% url 'client_portal_admin:client_list' workspace_id=workspace.id %}" class="btn btn-secondary btn-sm">Invite or send a link</a>
     </div>
     <section class="panel">

@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}{{ project.name }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div class="min-w-0">
             <p class="mb-2"><a href="{% url 'projects:list' workspace_id=workspace.id %}" class="link">Projects</a></p>
@@ -17,7 +17,7 @@
         {% endif %}
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-6">
         <section class="panel panel-body lg:col-span-2" aria-labelledby="milestones-title">
             <div class="flex items-center justify-between mb-3"><h2 id="milestones-title" class="section-title">Milestones</h2><span class="meta">Shown to the client{% if not project.show_in_portal %} (hidden for this project){% endif %}</span></div>
             {% if milestones %}
@@ -30,11 +30,11 @@
                 </li>
                 {% endfor %}
             </ol>
-            {% else %}<p class="text-14 text-ink-muted">No milestones. Mark a task as a milestone to show it to the client.</p>{% endif %}
+            {% else %}<p class="text-14 text-ink-muted">No milestones yet.</p>{% endif %}
         </section>
         <section class="panel panel-body" aria-labelledby="progress-title">
             <h2 id="progress-title" class="section-title mb-3">Progress</h2>
-            <p class="text-32 font-semibold tabular-nums">{{ progress.percent }}%</p>
+            <p class="stat-value">{{ progress.percent }}%</p>
             <div class="meter mt-2" aria-hidden="true"><span style="width: {{ progress.percent }}%"></span></div>
             <p class="meta mt-2">{{ progress.done }} of {{ progress.total }} tasks done.</p>
             {% if project.client_summary %}<h3 class="text-13 font-medium text-ink-muted mt-4">For the client</h3><p class="text-14 mt-1 whitespace-pre-line">{{ project.client_summary }}</p>{% endif %}

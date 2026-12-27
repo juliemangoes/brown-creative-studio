@@ -1,0 +1,9 @@
+{% load i18n %}{# What each figure counts and where it came from, closed until asked for. `items`: figures, as _figure.html takes them. #}
+<details class="mt-3">
+    <summary class="meta cursor-pointer w-fit">{% translate "About these figures" %}</summary>
+    <dl class="panel panel-body mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-13">{% for f in items %}
+        <div><dt class="font-medium">{{ f.label }}</dt>
+            <dd class="mt-0.5">{% if not f.available %}<span class="font-medium">{{ f.missing }}</span> {% endif %}{{ f.definition }}{% for n in f.notes %} {{ n }}{% endfor %}
+                <span class="meta block mt-0.5">{% if f.sources %}{% translate "Source" %}: {{ f.sources|join:"; " }}. {% endif %}{% translate "Last updated" %}: {{ f.updated|default:_("not yet") }}</span></dd></div>{% endfor %}
+    </dl>
+</details>

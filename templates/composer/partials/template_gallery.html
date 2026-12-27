@@ -35,7 +35,7 @@ Uses Alpine.js for client-side category filtering.
         {% for cat in template_categories %}
         <button type="button"
                 @click="activeCategory = '{{ cat.slug }}'"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold rounded-control border whitespace-nowrap transition-all duration-150 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold rounded-full border whitespace-nowrap transition-all duration-150 cursor-pointer"
                 :class="activeCategory === '{{ cat.slug }}'
                     ? 'bg-ink-muted text-canvas border-ink-muted'
                     : 'bg-surface text-ink-muted border-hairline hover:border-control hover:text-ink'">

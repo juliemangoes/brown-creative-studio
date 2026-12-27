@@ -3,7 +3,7 @@
 {% block title %}Design system · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="max-w-5xl w-full space-y-12 pb-16" x-data="{ sidePanel: false, dialog: false }">
+<div class="space-y-8 pb-16" x-data="{ sidePanel: false, dialog: false }">
 
     {% include "ds/_page_header.html" with title="Design system" description="Every shared component in the current theme. Switch themes from the account menu or the command menu (Ctrl K) to check both." %}
 
@@ -25,7 +25,7 @@
 
     <section aria-labelledby="sg-type" class="space-y-4">
         <h2 id="sg-type" class="section-title">Type</h2>
-        <p class="meta">One family, Instrument Sans: hierarchy comes from size, weight and tight tracking on headings. Tabular figures in tables, metrics and invoices. Body is 14 px in the studio and 16 px in the portal.</p>
+        <p class="meta">One family, Hanken Grotesk: large light titles and figures, medium weight for card titles and labels. Tabular figures in tables. Body is 14 px in the studio and 16 px in the portal.</p>
         <div class="panel divide-y divide-hairline">
             <div class="py-5"><p class="display-title">Casa Maya, March report</p><p class="meta mt-1">52 px, report and portal headlines</p></div>
             <div class="py-5"><p class="page-title">Calendar</p><p class="meta mt-1">36 px, page title</p></div>
@@ -39,11 +39,12 @@
 
     <section aria-labelledby="sg-buttons" class="space-y-4">
         <h2 id="sg-buttons" class="section-title">Buttons</h2>
-        <p class="meta">One primary action per screen. Black for the main action, grey for the rest. 6 px radius on every control.</p>
+        <p class="meta">One primary action per screen. Espresso for the main action; the rest are white on the page and pale tan on a card. Orange is for one action on an “up next” card.</p>
         <div class="flex flex-wrap items-center gap-3">
             <button type="button" class="btn btn-primary">Send for approval</button>
             <button type="button" class="btn btn-secondary">Save draft</button>
             <button type="button" class="btn btn-quiet">Cancel</button>
+            <button type="button" class="btn btn-highlight">Open post</button>
             <button type="button" class="btn btn-danger">Delete post</button>
             <button type="button" class="btn btn-danger-quiet">Revoke link</button>
             <button type="button" class="btn btn-secondary btn-sm">Small</button>
@@ -100,7 +101,7 @@
             </div>
             <button type="button" class="btn btn-quiet btn-sm">Save this view</button>
         </div>
-        <div class="panel overflow-x-auto">
+        <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Example table">
             <table class="table">
                 <caption class="sr-only">Upcoming posts</caption>
                 <thead><tr><th scope="col">Post</th><th scope="col">Client</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col" class="num">Reach</th></tr></thead>
@@ -115,9 +116,10 @@
 
     <section aria-labelledby="sg-surfaces" class="space-y-4">
         <h2 id="sg-surfaces" class="section-title">Sections, menus, side panel, dialog, toast</h2>
-        <p class="meta">A section is an ink rule and a heading, not a box. Only menus, dialogs and side panels are boxes, because they float. Details open in a side panel so people keep their place.</p>
+        <p class="meta">A section is a white card on the tan page, 12 px from its neighbours, with no outline or shadow. A glowing card marks the one thing that comes next. Details open in a side panel so people keep their place.</p>
         <div class="grid sm:grid-cols-2 gap-4">
-            <div class="panel"><div class="panel-header"><h3 class="section-title">Section</h3><span class="meta">Optional detail</span></div><div class="panel-body text-14 text-ink-muted">Content sits on the page, on the same left edge as the heading.</div></div>
+            <div class="panel"><div class="panel-header"><h3 class="section-title">Card</h3><span class="meta">Optional detail</span></div><div class="panel-body text-14 text-ink-muted">Content sits on the card, on the same left edge as the heading.</div></div>
+            <div class="sky"><span class="chip">Up next</span><p class="mt-6 text-20 font-medium">Friday marimba night</p><p class="mt-4"><button type="button" class="btn btn-highlight">Open post</button></p></div>
             <div class="well text-14 text-ink-muted">A well: sunken background for grouped controls.</div>
             <div class="menu" role="menu" aria-label="Example menu">
                 <button type="button" class="menu-item" role="menuitem">Duplicate</button>
@@ -166,8 +168,8 @@
                 <li class="step"><span class="step-marker" aria-hidden="true">4</span><div><p class="step-title">Connect accounts</p></div></li>
             </ol></div>
             <div class="panel panel-body space-y-4" aria-label="Comments">
-                <div class="flex gap-3"><span class="avatar" aria-hidden="true">AL</span><div><p class="text-14"><span class="font-medium">Ana López</span> <span class="meta">client, 2 h ago</span></p><p class="text-14 mt-0.5">Can we use the terrace photo instead?</p></div></div>
-                <div class="flex gap-3"><span class="avatar" aria-hidden="true">JB</span><div><p class="text-14"><span class="font-medium">Julian</span> <span class="meta">studio, 1 h ago</span> <span class="tag">Internal</span></p><p class="text-14 mt-0.5">Terrace shot is in Thursday's shoot; swap after.</p></div></div>
+                <div class="flex gap-3"><span class="avatar" data-tone="1" aria-hidden="true">AL</span><div><p class="text-14"><span class="font-medium">Ana López</span> <span class="meta">client, 2 h ago</span></p><p class="text-14 mt-0.5">Can we use the terrace photo instead?</p></div></div>
+                <div class="flex gap-3"><span class="avatar" data-tone="2" aria-hidden="true">JB</span><div><p class="text-14"><span class="font-medium">Julian</span> <span class="meta">studio, 1 h ago</span> <span class="tag">Internal</span></p><p class="text-14 mt-0.5">Terrace shot is in Thursday's shoot; swap after.</p></div></div>
             </div>
         </div>
     </section>
@@ -193,7 +195,7 @@
             </label>
             <div class="panel panel-body">
                 <p class="meta">Unique viewers, last 28 days</p>
-                <p class="text-32 font-semibold tabular-nums mt-1">48,210</p>
+                <p class="stat-value mt-1">48,210</p>
                 <p class="text-13 text-success mt-1">Up 12% on the previous 28 days</p>
                 <p class="meta mt-3">Meta's post_total_media_view_unique, summed per account. Not comparable with reach before 15 June 2026. Updated 18 Nov, 06:00.</p>
             </div>

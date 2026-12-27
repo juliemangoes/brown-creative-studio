@@ -104,6 +104,7 @@ def portal_dashboard(request):
         "client_portal/dashboard.html",
         {
             "workspace": workspace,
+            "first_name": (request.user.name or "").split(" ")[0],
             "pending_count": pending_count,
             "recent_published": recent_published,
             "my_actions": my_actions,

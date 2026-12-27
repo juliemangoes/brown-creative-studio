@@ -60,7 +60,7 @@ marked as such), and **may stop working by**.
 A week after a post made from a recommendation is published, the app compares its engagement per
 post with the **median of the client's posts from the 90 days before** (at least 5): **above** (more
 than 10% higher), **about the usual**, or **below**. The result shows on the recommendation, and
-**Which advice worked** on the brief counts, for each group and for hypotheses, how many beat the
+**Which advice worked** (under the brief) counts, for each group and for hypotheses, how many beat the
 usual. That is how the studio sees which kinds of advice actually work for each client.
 
 ## AI

@@ -24,7 +24,7 @@
     {% if editable %}
     <form method="post" class="panel panel-body space-y-3">{% csrf_token %}
         <div class="field"><label class="label" for="c-title">Title</label><input id="c-title" name="title" class="input" value="{{ contract.title }}"></div>
-        <div class="field"><label class="label" for="c-body">Text the client signs</label><textarea id="c-body" name="body" class="textarea tabular-nums text-13" rows="22">{{ contract.body }}</textarea><p class="help">Frozen once sent. Have your contract reviewed by a lawyer for your jurisdiction.</p></div>
+        <div class="field"><label class="label" for="c-body">Text the client signs</label><textarea id="c-body" name="body" class="textarea tabular-nums text-13" rows="22">{{ contract.body }}</textarea><p class="help">Locked once sent. Have a lawyer review it.</p></div>
         <button type="submit" class="btn btn-secondary">Save</button>
     </form>
     {% else %}

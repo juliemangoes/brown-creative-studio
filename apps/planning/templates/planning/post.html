@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}Production · {{ post.title|default:"Post" }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     <header class="mb-6">
         <p class="mb-2"><a href="{% url 'planning:board' workspace_id=workspace.id %}" class="link">Plan</a></p>
         <h1 class="page-title">{{ post.title|default:post.caption|default:"Untitled post"|truncatechars:70 }}</h1>
@@ -22,17 +22,16 @@
             <li>{% if can_plan %}<form method="post" action="{% url 'planning:stage' workspace_id=workspace.id post_id=post.id %}">{% csrf_token %}<input type="hidden" name="stage" value="{{ value }}"><button type="submit" class="segment" aria-pressed="{% if plan.stage == value %}true{% else %}false{% endif %}">{{ forloop.counter }}. {{ label }}</button></form>{% else %}<span class="segment">{{ forloop.counter }}. {{ label }}</span>{% endif %}</li>
             {% endfor %}
         </ol>
-        <p class="meta mt-2">Approval and publishing status stay with each platform version; this tracks how far the content itself has got.</p>
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <form method="post" class="panel panel-body lg:col-span-2 grid sm:grid-cols-2 gap-4 content-start">
             {% csrf_token %}
             <h2 class="section-title sm:col-span-2">Brief</h2>
             {% for field in form %}{% if field.name != "stage" %}<div class="field{% if field.name == 'script' or field.name == 'hook' or field.name == 'hashtags' %} sm:col-span-2{% endif %}"><label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<p class="field-error">{{ e }}</p>{% endfor %}</div>{% else %}<input type="hidden" name="stage" value="{{ plan.stage }}">{% endif %}{% endfor %}
             {% if can_plan %}<div class="sm:col-span-2"><button type="submit" class="btn btn-primary">Save brief</button></div>{% endif %}
         </form>
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             <section class="panel panel-body" aria-labelledby="caption-title"><h2 id="caption-title" class="section-title mb-2">Caption</h2><p class="text-14 whitespace-pre-line">{{ post.caption|default:"Not written yet." }}</p></section>
             <section class="panel" aria-labelledby="media-title">
                 <div class="panel-header"><h2 id="media-title" class="section-title">Media</h2></div>

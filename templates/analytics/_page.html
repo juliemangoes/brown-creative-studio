@@ -19,30 +19,30 @@
     {% include "analytics/_no_analytics_state.html" %}
     {% if table.total %}
         <div class="a-card" style="margin-top: 20px;">
-            <h2 class="section-title pt-3">All posts</h2>
+            <h2 class="section-title pb-2">All posts</h2>
             {% include "analytics/_post_table.html" %}
         </div>
     {% endif %}
 {% elif is_fresh %}
     {% include "analytics/_empty_state.html" %}
 {% else %}
-    <div class="space-y-10">
+    <div class="space-y-3">
         <div>
         <div class="figures">
             {% for c in hero_cards %}{% include "analytics/_stat_card.html" with metric_key=c.metric label=c.label derived=c.derived %}{% endfor %}
             {% if engagement %}{% include "analytics/_engagement_card.html" with engagement=engagement %}{% endif %}
         </div>
-        {% if calculated_note %}<p class="a-calc-note mt-4">{{ calculated_note }}</p>{% endif %}
+        {% if calculated_note %}{% if active_account.platform == "youtube" %}<p class="a-calc-note mt-3">{{ calculated_note }}</p>{% else %}<details class="mt-3"><summary class="meta cursor-pointer w-fit">About these figures</summary><p class="a-calc-note mt-2 max-w-prose">{{ calculated_note }}{% if engagement.formula %} Engagement rate: {{ engagement.formula }}.{% endif %}</p></details>{% endif %}{% endif %}
         </div>
 
         {# Hero trend chart #}
-        <div class="a-card pt-4">
+        <div class="a-card">
             {% include "analytics/_hero_chart.html" %}
         </div>
 
         {# All posts table #}
         <div class="a-card">
-            <h2 class="section-title pt-3">All posts</h2>
+            <h2 class="section-title pb-2">All posts</h2>
             {% include "analytics/_post_table.html" %}
         </div>
     </div>

@@ -33,7 +33,7 @@
 <div class="flex items-center justify-center gap-2 mt-6 pb-4">
   {% if page.has_previous %}
   <a href="?page={{ page.previous_page_number }}&q={{ query|urlencode }}&sort={{ current_sort|urlencode }}"
-     class="px-3 py-1.5 text-12 font-semibold rounded-control border transition-colors"
+     class="px-3 py-1.5 text-12 font-semibold rounded-full border transition-colors"
      style="border-color: var(--border, var(--hairline)); color: var(--text-secondary, var(--text-secondary));"
      hx-get="{% url 'media_library:index' workspace_id=workspace.id %}?page={{ page.previous_page_number }}&q={{ query|urlencode }}&sort={{ current_sort|urlencode }}"
      hx-target="#asset-grid"
@@ -48,7 +48,7 @@
 
   {% if page.has_next %}
   <a href="?page={{ page.next_page_number }}&q={{ query|urlencode }}&sort={{ current_sort|urlencode }}"
-     class="px-3 py-1.5 text-12 font-semibold rounded-control border transition-colors"
+     class="px-3 py-1.5 text-12 font-semibold rounded-full border transition-colors"
      style="border-color: var(--border, var(--hairline)); color: var(--text-secondary, var(--text-secondary));"
      hx-get="{% url 'media_library:index' workspace_id=workspace.id %}?page={{ page.next_page_number }}&q={{ query|urlencode }}&sort={{ current_sort|urlencode }}"
      hx-target="#asset-grid"

@@ -59,7 +59,7 @@
     <div x-data="{ showEditModal: false }">
         <button type="button"
                 @click="showEditModal = true"
-                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-full cursor-pointer whitespace-nowrap"
                 style="background: var(--surface-1, var(--sunken)); color: var(--text-secondary); border: 1px solid var(--border);">
             Edit
         </button>
@@ -171,12 +171,12 @@
 
                         <div class="flex items-center justify-end gap-3 px-6 pt-5 pb-6 flex-shrink-0">
                             <button type="button" @click="showEditModal = false"
-                                    class="btn-neutral px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-neutral px-4 py-2 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--neutral-100); color: var(--text-primary);">
                                 Cancel
                             </button>
                             <button type="submit"
-                                    class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--primary); color: var(--on-accent);">
                                 Save changes
                             </button>
@@ -201,7 +201,7 @@
     <div x-data="{ showRevokeModal: false }">
         <button type="button"
                 @click="showRevokeModal = true"
-                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-full cursor-pointer whitespace-nowrap"
                 style="background: var(--error-soft, var(--danger-soft)); color: var(--error-700, var(--danger));">
             Revoke
         </button>
@@ -234,12 +234,12 @@
                           class="flex items-center justify-end gap-3 px-6 pt-5 pb-6">
                         {% csrf_token %}
                         <button type="button" @click="showRevokeModal = false"
-                                class="btn-neutral px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="btn-neutral px-4 py-2 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
                         <button type="submit"
-                                class="px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--error-700, var(--danger)); color: var(--on-accent);">
                             Revoke key
                         </button>

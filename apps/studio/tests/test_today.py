@@ -11,7 +11,7 @@ from apps.clients.models import ClientProfile, Retainer, ServiceLine
 from apps.clients.services import profile_for
 from apps.organizations.models import Organization
 from apps.studio.tests.helpers import join, make_account, make_post, make_studio, make_user
-from apps.studio.today import build_today
+from apps.studio.today import Today, build_today, published_counts
 from apps.workspaces.models import Workspace
 
 
@@ -192,7 +192,7 @@ def test_today_shows_times_in_the_studio_time_zone(client, studio):
     make_post(studio["restaurant"], studio["r_account"], status="scheduled", when=when, title="Evening special")
     client.force_login(studio["owner"])
     body = client.get(reverse("studio:today")).content.decode()
-    assert "times in America/Guatemala" in body
+    assert "Times are in America/Guatemala" in body
     assert "17:15" in body and "23:15" not in body
 
 
@@ -239,3 +239,72 @@ def test_brand_signoffs_waiting_and_sent_back(studio):
     signoffs = build_today(studio["owner"], studio["org"]).brand_signoffs
     assert [s.key for s in signoffs] == ["strategy"]
     assert build_today(studio["contributor"], studio["org"]).brand_signoffs == []  # no client record access
+
+
+# ── The figures at the top of Today, and approvals across clients ───────────
+
+
+def test_published_counts_posts_once_and_compares_two_weeks(studio):
+    now = timezone.now()
+    one = make_post(studio["restaurant"], studio["r_account"], status="published", title="Two platforms")
+    second = make_account(studio["restaurant"], "Casa Maya Page", platform="facebook")
+    one.platform_posts.create(social_account=second, status="published")
+    one.platform_posts.update(published_at=now - timedelta(days=2))
+    older = make_post(studio["skincare"], studio["s_account"], status="published", title="Last week")
+    older.platform_posts.update(published_at=now - timedelta(days=9))
+    assert published_counts([studio["restaurant"].id, studio["skincare"].id], now) == (1, 1)
+    assert published_counts([studio["skincare"].id], now) == (0, 1)
+    assert published_counts([], now) == (0, 0)
+
+
+def test_problem_posts_are_one_row_per_post_with_each_message_once():
+    class Issue:
+        def __init__(self, message):
+            self.message = message
+
+    class Row:
+        def __init__(self, post_id, platform):
+            self.post_id = self.post = post_id
+            self.due = None
+            self.social_account = type("A", (), {"get_platform_display": lambda _s: platform})()
+
+    today = Today(
+        workspaces=[],
+        selected=None,
+        publish_problems=[
+            (Row(1, "Instagram"), [Issue("Not approved yet"), Issue("Needs a photo")]),
+            (Row(1, "TikTok"), [Issue("Not approved yet"), Issue("Needs a video")]),
+            (Row(2, "Facebook"), [Issue("Not approved yet")]),
+        ],
+    )
+    rows = today.problem_posts
+    assert [r["platforms"] for r in rows] == [["Instagram", "TikTok"], ["Facebook"]]
+    assert rows[0]["messages"] == ["Not approved yet", "Needs a photo", "Needs a video"]
+    assert today.attention_count == 2
+
+
+def test_approvals_page_lists_every_client_the_person_works_on(client, studio):
+    client.force_login(studio["owner"])
+    body = client.get(reverse("studio:approvals")).content.decode()
+    for title in ("Late taco reel", "Serum launch", "Brunch carousel"):
+        assert title in body
+    assert "Friday special" not in body  # scheduled, not waiting
+
+
+def test_approvals_page_never_shows_a_client_the_person_is_not_on(client, studio):
+    client.force_login(studio["editor"])  # on the restaurant only
+    body = client.get(reverse("studio:approvals")).content.decode()
+    assert "Brunch carousel" in body
+    assert "Serum launch" not in body and "Luma" not in body
+
+
+def test_approvals_page_leaves_out_clients_where_the_person_is_a_client(client, studio):
+    join(studio["editor"], studio["skincare"], "client")
+    client.force_login(studio["editor"])
+    assert "Serum launch" not in client.get(reverse("studio:approvals")).content.decode()
+
+
+def test_client_users_cannot_open_the_approvals_page(client, studio):
+    client.force_login(studio["restaurant_client"])
+    response = client.get(reverse("studio:approvals"))
+    assert response.status_code == 302 and response["Location"] == reverse("client_portal:dashboard")

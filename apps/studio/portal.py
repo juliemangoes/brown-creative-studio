@@ -23,6 +23,10 @@ _NOTICES: list[Callable] = []
 _UPCOMING: list[Callable] = []
 
 
+# Sections shown in the portal's top bar on a wide screen; the rest are under "More".
+TOP = {"planning_portal", "reports_portal", "conversations_portal", "billing_portal"}
+
+
 @dataclass
 class PortalSection:
     key: str

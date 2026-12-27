@@ -9,7 +9,7 @@
 
     <div class="flex items-center gap-3">
         <!-- List / Calendar toggle -->
-        <div class="flex items-center gap-0.5" role="group" aria-label="View" x-data="{ activeMode: '{{ mode|default:'calendar' }}' }">
+        <div class="segmented" role="group" aria-label="View" x-data="{ activeMode: '{{ mode|default:'calendar' }}' }">
             <button class="view-btn{% if mode == 'list' %} active{% endif %}" :class="{ active: activeMode === 'list' }" :aria-pressed="activeMode === 'list' ? 'true' : 'false'"
                     @click="activeMode = 'list'"
                     hx-get="{% url 'calendar:calendar' workspace_id=workspace.id %}?mode=list&tab={{ active_tab|default:'queue' }}&_switch_mode=1"
@@ -27,8 +27,8 @@
                 Calendar
             </button>
         </div>
-        {% if shell_can_plan %}<a href="{% url 'planning:board' workspace_id=workspace.id %}" class="btn btn-secondary">Plan</a>{% endif %}
-        <a href="{% url 'composer:compose' workspace_id=workspace.id %}" class="btn btn-primary">New post</a>
+        {% if shell_can_plan %}<a href="{% url 'planning:board' workspace_id=workspace.id %}" class="btn btn-secondary max-sm:hidden">Plan</a>{% endif %}
+        <a href="{% url 'composer:compose' workspace_id=workspace.id %}" class="btn btn-primary max-sm:hidden">New post</a>
     </div>
 </div>
 {% endblock %}
@@ -47,25 +47,24 @@
     @media (min-width: 768px) {
         .cal-day { min-height: 130px; padding: 8px; }
     }
-    .cal-day:hover { background: var(--canvas); }
-    .cal-day.past, .cal-day.other-month { background: var(--canvas); }
+    .cal-day:hover { background: var(--sunken); }
+    .cal-day.past, .cal-day.other-month { background: color-mix(in srgb, var(--sunken) 60%, var(--surface)); }
     .cal-day .day-num { font-size: 0.875rem; line-height: 1.5rem; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
     .cal-day.past .day-num, .cal-day.other-month .day-num { color: var(--text-secondary); font-weight: 500; }
-    .cal-day.today { box-shadow: inset 0 2px 0 var(--brand); }
-    .cal-day.today .day-num { color: var(--brand); }
+    .cal-day.today .day-num { display: inline-flex; min-width: 1.5rem; justify-content: center; border-radius: 9999px; background: var(--highlight); color: var(--on-highlight); }
 
     /* A post: its status as a coloured mark, its title in ink. */
     .post-chip {
         --tone: var(--control-border);
         display: flex; align-items: center; gap: 6px;
         padding: 3px 4px 3px 0; border-radius: var(--radius-control);
-        font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem;
+        font-size: 0.8125rem; font-weight: 400; line-height: 1.125rem;
         color: var(--text-primary);
         cursor: pointer; text-decoration: none;
         max-width: 100%; overflow: hidden;
         transition: background-color 120ms ease;
     }
-    .post-chip::before { content: ""; width: 3px; align-self: stretch; min-height: 1.125rem; background: var(--tone); flex-shrink: 0; }
+    .post-chip::before { content: ""; width: 3px; align-self: stretch; min-height: 1.125rem; border-radius: 9999px; background: var(--tone); flex-shrink: 0; }
     .post-chip:hover { background: var(--sunken); }
     .post-chip .chip-dot { display: none; }
     .post-chip.status-draft, .cal-key.status-draft { --tone: var(--control-border); }
@@ -81,11 +80,6 @@
     .post-chip.status-rejected, .cal-key.status-rejected { --tone: var(--danger); }
     .post-chip.status-failed, .cal-key.status-failed { --tone: var(--danger); }
     .post-chip.status-failed, .post-chip.status-rejected { color: var(--danger); }
-
-    /* View switcher */
-    .view-btn { height: 2.25rem; padding: 0 0.625rem; border-radius: var(--radius-control); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); border: none; background: transparent; cursor: pointer; }
-    .view-btn:hover { color: var(--text-primary); }
-    .view-btn.active { color: var(--text-primary); background: var(--sunken); }
 
     /* Filter chips */
     .filter-chip {
@@ -103,21 +97,16 @@
     }
     .filter-chip button:hover { background: var(--accent-soft); }
 
-    /* Publish tab styles */
-    .publish-tab { padding: 0.625rem 0; margin: 0 1.25rem -1px 0; font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
-    .publish-tab:hover { color: var(--text-primary); }
-    .publish-tab.active { color: var(--text-primary); border-bottom-color: var(--text-primary); }
-
     /* Hide scrollbar on filter containers */
     .cal-filters-scroll::-webkit-scrollbar { display: none; }
 
     /* Filter dropdowns (shared by list and calendar modes) */
     .publish-filter-select,
     .cal-filter-select {
-        padding: 6px 28px 6px 10px; border-radius: var(--radius-control);
-        font-size: 0.75rem; font-weight: 600;
+        padding: 6px 28px 6px 12px; border-radius: 9999px;
+        font-size: 0.8125rem; font-weight: 400;
         color: var(--text-secondary); background: var(--surface);
-        border: 1px solid var(--hairline);
+        border: 1px solid transparent;
         cursor: pointer; transition: all 150ms ease;
         appearance: none;
         white-space: nowrap;
@@ -330,9 +319,9 @@ ticked (see the `sel` Alpine store).{% endcomment %}
          class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1 bg-ink text-canvas rounded-full shadow-dialog pl-4 pr-2 py-2">
         <span class="text-14 font-medium whitespace-nowrap" x-text="$store.sel.count + ' selected'"></span>
         <span class="w-px h-5 bg-surface/20 mx-1.5"></span>
-        <button @click="ask('draft')" :disabled="busy" class="px-3 py-1.5 text-12 font-semibold rounded-control hover:bg-surface/10 transition-colors disabled:opacity-50">Draft</button>
+        <button @click="ask('draft')" :disabled="busy" class="px-3 py-1.5 text-12 font-semibold rounded-full hover:bg-surface/10 transition-colors disabled:opacity-50">Draft</button>
         <button @click="ask('publish')" :disabled="busy" class="btn btn-primary btn-sm">Publish</button>
-        <button @click="ask('delete')" :disabled="busy" class="px-3 py-1.5 text-12 font-semibold rounded-control text-danger hover:bg-danger/20 transition-colors disabled:opacity-50">Delete</button>
+        <button @click="ask('delete')" :disabled="busy" class="px-3 py-1.5 text-12 font-semibold rounded-full text-danger hover:bg-danger/20 transition-colors disabled:opacity-50">Delete</button>
         <button @click="$store.sel.clear()" class="w-7 h-7 rounded-full hover:bg-surface/10 flex items-center justify-center transition-colors" title="Clear selection">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>

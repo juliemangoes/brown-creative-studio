@@ -1,25 +1,64 @@
-{# Studio top bar: navigation toggle (phones), client switcher, command menu, notifications. #}
-<header class="flex items-center gap-2 h-12 px-3 lg:pl-8 lg:pr-6 border-b border-hairline bg-surface flex-shrink-0">
-    <button type="button" class="btn-icon lg:hidden -ml-1" @click="mobileMenuOpen = !mobileMenuOpen"
-            :aria-expanded="mobileMenuOpen" aria-label="Open navigation">
-        {% include "studio/shell/_icon.html" with name="menu" %}
-    </button>
-    {% include "studio/shell/_client_switcher.html" %}
-    <div class="flex-1"></div>
-    <button type="button" x-data="{ mac: /Mac|iPhone|iPad/.test(navigator.platform) }"
-            @click="$dispatch('studio:command-open')"
-            class="hidden sm:flex items-center gap-2 h-8 px-2.5 rounded-control text-14 text-ink-muted whitespace-nowrap hover:bg-sunken hover:text-ink transition-colors"
-            aria-label="Search or jump to (Control K)" :aria-label="mac ? 'Search or jump to (Command K)' : 'Search or jump to (Control K)'">
-        {% include "studio/shell/_icon.html" with name="search" %}
-        <span>Search</span>
-        <span class="kbd ml-1" x-text="mac ? '⌘K' : 'Ctrl K'" aria-hidden="true">Ctrl K</span>
-    </button>
-    <button type="button" class="btn-icon sm:hidden" @click="$dispatch('studio:command-open')" aria-label="Search or jump to">
-        {% include "studio/shell/_icon.html" with name="search" %}
-    </button>
-    <a href="{% url 'notifications:list' %}" class="btn-icon relative"
-       aria-label="Notifications{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}">
-        {% include "studio/shell/_icon.html" with name="bell" %}
-        {% if unread_notification_count %}<span class="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-brand text-canvas text-12 leading-4 text-center tabular-nums" aria-hidden="true">{{ unread_notification_count }}</span>{% endif %}
-    </a>
+{# The studio's top bar. Phones show only the menu, the client and New; the rest is in the drawer. Wider: client switcher, the sections in a pill, search, inbox, notifications and the account menu. #}
+<header class="topbar">
+    <div class="topbar-start">
+        <button type="button" class="btn-icon relative xl:hidden" @click="mobileMenuOpen = !mobileMenuOpen"
+                :aria-expanded="mobileMenuOpen" aria-controls="studio-drawer" aria-label="Open navigation{% if unread_notification_count %}, {{ unread_notification_count }} unread notification{{ unread_notification_count|pluralize }}{% endif %}">
+            {% include "studio/shell/_icon.html" with name="menu" %}
+            {% if unread_notification_count %}<span class="notice-dot sm:hidden" aria-hidden="true"></span>{% endif %}
+        </button>
+        <a href="{{ shell_all_clients_url|default:'/' }}" class="logo-mark" aria-label="{{ SITE_NAME }}: all clients">{{ SITE_NAME|make_list|first }}</a>
+        {% include "studio/shell/_client_switcher.html" %}
+    </div>
+
+    <nav class="topbar-nav nav-pill" aria-label="Sections">
+        <ul>
+            {% for item in shell_top %}<li>{% include "studio/shell/_nav_item.html" %}</li>{% endfor %}
+        </ul>
+        {% if shell_more %}
+        <div class="relative" x-data="{ open: false }" @keydown.escape="open = false; $refs.more.focus()">
+            <button type="button" x-ref="more" class="nav-item{% if shell_more_active %} active{% endif %}" @click="open = !open" :aria-expanded="open" aria-haspopup="true">
+                {% if shell_more_active %}<span class="sr-only">More, now in </span>{{ shell_more_active }}{% else %}More{% endif %}
+                {% include "studio/shell/_icon.html" with name="chevron" %}
+            </button>
+            <ul x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute right-0 top-full mt-2 z-50">
+                {% for item in shell_more %}<li>{% include "studio/shell/_nav_item.html" with menu=True %}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </nav>
+
+    <div class="topbar-end">
+        <button type="button" x-data="{ mac: /Mac|iPhone|iPad/.test(navigator.platform) }" @click="$dispatch('studio:command-open')"
+                class="topbar-search" aria-label="Search or jump to (Control K)" :aria-label="mac ? 'Search or jump to (Command K)' : 'Search or jump to (Control K)'">
+            {% include "studio/shell/_icon.html" with name="search" %}
+            <span>Search</span>
+            <span class="kbd ml-3" x-text="mac ? '⌘K' : 'Ctrl K'" aria-hidden="true">Ctrl K</span>
+        </button>
+        <button type="button" class="btn-icon topbar-search-icon topbar-wide" @click="$dispatch('studio:command-open')" aria-label="Search or jump to">
+            {% include "studio/shell/_icon.html" with name="search" %}
+        </button>
+        {% if request.workspace %}
+        <div class="relative" x-data="{ open: false }" @keydown.escape="open = false; $refs.new.focus()">
+            <button type="button" x-ref="new" class="btn btn-primary max-sm:w-10 max-sm:px-0" @click="open = !open" :aria-expanded="open" aria-haspopup="true" aria-label="New">
+                {% include "studio/shell/_icon.html" with name="plus" %}<span class="max-sm:hidden">New</span>
+            </button>
+            <div x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute right-0 top-full mt-2 z-50">
+                <a href="{% url 'composer:compose' workspace_id=request.workspace.id %}" class="menu-item">Post</a>
+                <button type="button" @click="open = false; $dispatch('studio:new-idea')" class="menu-item">Idea</button>
+            </div>
+        </div>
+        {% endif %}
+        {% if shell_inbox.url %}
+        <a href="{{ shell_inbox.url }}" class="btn-icon relative max-sm:hidden" data-section="inbox"{% if shell_inbox.active %} aria-current="page"{% endif %}
+           aria-label="Inbox{% if sidebar_unread_inbox_count %}, {{ sidebar_unread_inbox_count }} unread{% endif %}">
+            {% include "studio/shell/_icon.html" with name="inbox" %}
+            {% if sidebar_unread_inbox_count %}<span class="notice-count" aria-hidden="true">{{ sidebar_unread_inbox_count }}</span>{% endif %}
+        </a>
+        {% endif %}
+        <a href="{% url 'notifications:list' %}" class="btn-icon relative topbar-wide" aria-label="Notifications{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}">
+            {% include "studio/shell/_icon.html" with name="bell" %}
+            {% if unread_notification_count %}<span class="notice-count" aria-hidden="true">{{ unread_notification_count }}</span>{% endif %}
+        </a>
+        <div class="topbar-wide">{% include "studio/shell/_account_menu.html" %}</div>
+    </div>
 </header>

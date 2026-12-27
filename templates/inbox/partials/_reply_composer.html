@@ -16,12 +16,12 @@
     <!-- Mode tabs -->
     <div class="flex items-center gap-1 mb-2">
         <button @click="mode = 'reply'"
-                class="text-12 font-semibold px-3 py-1 rounded-control transition-all"
+                class="text-12 font-semibold px-3 py-1 rounded-full transition-all"
                 :class="mode === 'reply' ? 'bg-surface text-ink border border-hairline' : 'text-ink-muted hover:text-ink'">
             Reply
         </button>
         <button @click="mode = 'note'"
-                class="text-12 font-semibold px-3 py-1 rounded-control transition-all"
+                class="text-12 font-semibold px-3 py-1 rounded-full transition-all"
                 :class="mode === 'note' ? 'bg-warning-soft text-warning border border-warning/30' : 'text-ink-muted hover:text-ink'">
             Internal note
         </button>
@@ -74,12 +74,12 @@
                             hx-target="#inbox-detail-panel"
                             hx-swap="innerHTML"
                             :disabled="!replyText.trim()"
-                            class="inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-ink-muted rounded-control border border-hairline hover:bg-sunken transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            class="inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-ink-muted rounded-full border border-hairline hover:bg-sunken transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                         Save as draft
                     </button>
                     <button type="submit"
                             {% if not reply_eligibility.can_send %}disabled{% endif %}
-                            class="btn-primary-hover inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-on-accent rounded-control transition-all duration-150 cursor-pointer"
+                            class="btn-primary-hover inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-on-accent rounded-full transition-all duration-150 cursor-pointer"
                             style="background: var(--primary); box-shadow: var(--shadow-primary);">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                         Send reply
@@ -104,7 +104,7 @@
                       required></textarea>
             <div class="flex items-center justify-end mt-2">
                 <button type="submit"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-warning bg-warning-soft border border-warning/30 rounded-control hover:bg-warning-soft transition-all duration-150 cursor-pointer">
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 text-12 font-semibold text-warning bg-warning-soft border border-warning/30 rounded-full hover:bg-warning-soft transition-all duration-150 cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     Add note
                 </button>

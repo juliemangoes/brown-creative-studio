@@ -1,47 +1,40 @@
 {% extends "base.html" %}
 {% block title %}Research · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     {% include "research/_nav.html" with title="Research" nav="brief" %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10 items-start">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
-            {% if brief %}
-            <div class="flex flex-wrap items-end justify-between gap-3">
-                <div><h2 class="section-title">Week of {{ brief.week_start|date:"j M Y" }}</h2><p class="meta">Prepared {{ brief.generated_at|date:"D j M, H:i" }}{% if brief.ai_provider %}, “Why it fits” and hooks drafted by {% if brief.ai_provider == "mock" %}the test assistant (no AI service){% else %}{{ brief.ai_provider }}{% endif %}{% endif %}</p></div>
-                {% if can_manage %}<form method="post" action="{% url 'research:generate' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-secondary btn-sm">Prepare a new brief</button></form>{% endif %}
-            </div>
-            {% for value, label, items in groups %}
-            <section aria-labelledby="g-{{ value }}" class="space-y-3">
-                <h2 id="g-{{ value }}" class="section-title">{{ label }} <span class="tabular-nums text-ink-muted font-normal">{{ items|length }}</span></h2>
-                {% if items %}<ul class="border-t border-ink divide-y divide-hairline">{% for item in items %}{% include "research/_item.html" %}{% endfor %}</ul>
-                {% else %}<p class="text-14 text-ink-muted">Nothing this week.</p>{% endif %}
-            </section>
-            {% endfor %}
-            {% if brief.notes %}<section class="panel panel-body" aria-labelledby="notes-title"><h2 id="notes-title" class="section-title mb-2">What this brief could not look at</h2><ul class="list-disc pl-5 text-14 space-y-1">{% for n in brief.notes %}<li>{{ n }}</li>{% endfor %}</ul></section>{% endif %}
-            {% else %}
-            <div class="panel panel-body space-y-3">
-                <h2 class="section-title">No brief yet</h2>
-                <p class="text-14">A brief is prepared every week for active clients. Fill in the research profile and save a few examples to the swipe file first, so it has something to work with.</p>
-                {% if can_manage %}<form method="post" action="{% url 'research:generate' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary">Prepare a brief now</button></form>{% endif %}
-            </div>
-            {% endif %}
-        </div>
-        <aside class="space-y-10 min-w-0">
-            <section class="panel" aria-labelledby="track-title">
-                <div class="panel-header"><h2 id="track-title" class="section-title">Which advice worked</h2></div>
-                <table class="w-full text-13">
-                    <thead><tr class="text-ink-muted"><th scope="col" class="text-left font-medium py-2">Recommendations</th><th scope="col" class="text-right font-medium px-2 py-2">Above usual</th><th scope="col" class="text-right font-medium py-2">Judged</th></tr></thead>
-                    <tbody>{% for r in track %}<tr class="border-t border-hairline"><th scope="row" class="text-left font-normal py-2">{{ r.group }}</th><td class="text-right tabular-nums px-2 py-2">{{ r.above }}</td><td class="text-right tabular-nums py-2">{{ r.judged }}</td></tr>{% endfor %}</tbody>
-                </table>
-                <p class="pb-4 pt-2 meta">A post made from a recommendation is judged a week after it goes out: its engagement per post against the median of the client's posts from the 90 days before.</p>
-            </section>
-            <section class="panel panel-body space-y-2 text-14" aria-labelledby="src-title">
-                <h2 id="src-title" class="section-title">Sources</h2>
-                {% if brief %}<ul class="list-disc pl-5">{% for s in brief.sources_used %}<li>{{ s }}</li>{% endfor %}</ul>{% else %}<p>Trend source: {{ source_label }}.</p>{% endif %}
-                <p>TikTok Creative Center lists trending hashtags and top ads but offers no data API. <a href="{{ creative_center }}" class="link" target="_blank" rel="noopener noreferrer">Open it<span class="sr-only"> (opens in a new tab)</span></a>, then <a href="{% url 'research:swipe' workspace_id=workspace.id %}" class="link">save what fits</a> with its date.</p>
-            </section>
-            {% if previous %}<section class="panel" aria-labelledby="prev-title"><div class="panel-header"><h2 id="prev-title" class="section-title">Earlier briefs</h2></div><ul class="divide-y divide-hairline">{% for b in previous %}<li class="py-2"><a href="{% url 'research:brief' workspace_id=workspace.id brief_id=b.id %}" class="link text-14">Week of {{ b.week_start|date:"j M Y" }}</a></li>{% endfor %}</ul></section>{% endif %}
-        </aside>
+    {% if brief %}
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+        <p class="text-14">Week of {{ brief.week_start|date:"j F" }}</p>
+        {% if judged %}<p class="meta">{{ above }} of {{ judged }} past ideas beat the usual</p>{% endif %}
     </div>
+    <div class="space-y-6">
+        {% for value, label, items in groups %}
+        <section aria-labelledby="g-{{ value }}">
+            <h2 id="g-{{ value }}" class="section-title mb-3">{{ label }}</h2>
+            <ul class="grid grid-cols-1 lg:grid-cols-2 gap-3">{% for item in items %}{% include "research/_item.html" %}{% endfor %}</ul>
+        </section>
+        {% empty %}<p class="panel panel-body text-14 text-ink-muted">Nothing to recommend this week.</p>{% endfor %}
+    </div>
+    <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-3">
+        <details><summary class="meta cursor-pointer w-fit">Sources</summary>
+            <ul class="meta mt-2 space-y-1 max-w-prose">{% for s in brief.sources_used %}<li>{{ s }}</li>{% endfor %}{% for n in brief.notes %}<li>{{ n }}</li>{% endfor %}
+                {% if brief.ai_provider %}<li>Drafted with {% if brief.ai_provider == "mock" %}the test assistant{% else %}{{ brief.ai_provider }}{% endif %}, {{ brief.generated_at|date:"D j M, H:i" }}</li>{% endif %}</ul>
+        </details>
+        {% if judged %}<details><summary class="meta cursor-pointer w-fit">Which advice worked</summary>
+            <table class="text-13 mt-2"><thead><tr class="text-ink-muted"><th scope="col" class="text-left font-normal py-1 pr-6">Advice</th><th scope="col" class="text-right font-normal py-1">Above usual</th></tr></thead>
+                <tbody>{% for r in track %}<tr><th scope="row" class="text-left font-normal py-1 pr-6">{{ r.group }}</th><td class="text-right tabular-nums py-1">{{ r.above }} of {{ r.judged }}</td></tr>{% endfor %}</tbody></table>
+        </details>{% endif %}
+        {% if previous %}<details><summary class="meta cursor-pointer w-fit">Earlier briefs</summary>
+            <ul class="mt-2 space-y-1">{% for b in previous %}<li><a href="{% url 'research:brief' workspace_id=workspace.id brief_id=b.id %}" class="link text-13">Week of {{ b.week_start|date:"j M Y" }}</a></li>{% endfor %}</ul>
+        </details>{% endif %}
+    </div>
+    {% else %}
+    <div class="panel panel-body space-y-3">
+        <h2 class="section-title">No brief yet</h2>
+        <p class="text-14">Fill in the <a href="{% url 'research:profile' workspace_id=workspace.id %}" class="link">profile</a> first.</p>
+        {% if can_manage %}<form method="post" action="{% url 'research:generate' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary">Prepare a brief now</button></form>{% endif %}
+    </div>
+    {% endif %}
 </div>
 {% endblock %}

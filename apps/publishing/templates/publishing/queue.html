@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}Publishing{% if workspace %} · {{ workspace.name }}{% endif %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div class="min-w-0">
             <h1 class="page-title">Publishing</h1>
@@ -14,11 +14,7 @@
         <a href="#checks" class="segment">Before it goes out <span class="tabular-nums text-ink-muted">{{ checks|length }}</span></a>
     </nav>
 
-    {% if not direct_post %}
-    <p class="text-14 text-ink-muted mb-6 max-w-2xl">TikTok is posted by hand: when a post is nearly due, the assigned person is told, posts it in TikTok and pastes the live link here.</p>
-    {% endif %}
-
-    <div class="space-y-10">
+    <div class="space-y-3">
         {% for key, label, rows in groups %}
         <section class="panel" id="{{ key }}" aria-labelledby="{{ key }}-title">
             <div class="panel-header"><h2 id="{{ key }}-title" class="section-title">{{ label }}{% if key == "published" %} <span class="meta font-normal">last 14 days</span>{% elif key == "failed" %} <span class="meta font-normal">last 30 days</span>{% endif %}</h2></div>
@@ -40,7 +36,7 @@
                     <ul class="space-y-1 col-span-2">{% for issue in problems %}<li class="text-13 {% if issue.severity == 'danger' %}text-danger{% else %}text-ink{% endif %}">{{ issue.message }}</li>{% endfor %}</ul>
                 </li>
                 {% empty %}
-                <li class="py-3 text-14 text-ink-muted">Every post due in the next {{ check_hours }} hours is connected, approved and has its media.</li>
+                <li class="py-3 text-14 text-ink-muted">All clear for the next {{ check_hours }} hours.</li>
                 {% endfor %}
             </ul>
         </section>

@@ -7,18 +7,18 @@
      hx-get="{% url 'client_portal:approval_queue' %}"
      hx-target="#portal-posts" hx-select="#portal-posts" hx-swap="outerHTML">
 
-    <h1 class="display-title mb-8">{% translate "Posts for your review" %}</h1>
+    <h1 class="page-title mb-4">{% translate "Posts for your review" %}</h1>
 
-    <div id="portal-posts" class="space-y-12">
+    <div id="portal-posts" class="space-y-3">
         {% if pending_posts %}
-        <section aria-labelledby="pending-title">
-            <h2 id="pending-title" class="section-title mb-3">{% translate "Needs your approval" %} <span class="count">{{ pending_posts|length }}</span></h2>
+        <section class="stack" aria-labelledby="pending-title">
+            <h2 id="pending-title" class="section-title">{% translate "Needs your approval" %} <span class="count">{{ pending_posts|length }}</span></h2>
             {% for post in pending_posts %}{% include "client_portal/_client_card.html" with start_open=True %}{% endfor %}
         </section>
         {% endif %}
         {% if decided_posts %}
-        <section aria-labelledby="decided-title">
-            <h2 id="decided-title" class="section-title mb-3">{% translate "Approved and scheduled" %}</h2>
+        <section class="stack" aria-labelledby="decided-title">
+            <h2 id="decided-title" class="section-title">{% translate "Approved and scheduled" %}</h2>
             {% for post in decided_posts %}{% include "client_portal/_client_card.html" %}{% endfor %}
         </section>
         {% endif %}

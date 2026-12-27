@@ -1,9 +1,9 @@
 {% load i18n %}{% if portal_upcoming %}
-<section aria-labelledby="coming-title">
-    <h2 id="coming-title" class="section-title mb-3">{% translate "Coming up" %}</h2>
-    <ul class="panel divide-y divide-hairline">
+<section class="panel" aria-labelledby="coming-title">
+    <div class="panel-header"><h2 id="coming-title" class="section-title">{% translate "Coming up" %}</h2></div>
+    <ul class="divide-y divide-hairline">
         {% for item in portal_upcoming %}
-        <li><a href="{{ item.url }}" class="row flex items-baseline gap-6"><span class="meta tabular-nums w-20 flex-shrink-0">{{ item.when|date:"D j M" }}</span><span class="min-w-0">{{ item.label }}</span></a></li>
+        <li><a href="{{ item.url }}" class="flex items-baseline gap-4 py-3 hover:underline underline-offset-4"><span class="meta w-20 flex-shrink-0">{{ item.when|date:"D j M" }}</span><span class="min-w-0">{{ item.label }}</span></a></li>
         {% endfor %}
     </ul>
 </section>

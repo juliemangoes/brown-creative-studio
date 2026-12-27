@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ invoice }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
@@ -20,8 +20,8 @@
         </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             {% include "billing/_document.html" %}
             {% if can_manage and invoice.status == "draft" %}
             <section class="panel panel-body" aria-labelledby="add-line-title">
@@ -53,7 +53,7 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             {% if payments %}
             <section class="panel" aria-labelledby="payments-title">
                 <div class="panel-header"><h2 id="payments-title" class="section-title">Payments</h2></div>
@@ -80,7 +80,6 @@
             {% if invoice.status != "draft" %}
             <section class="panel panel-body space-y-3" aria-labelledby="share-title">
                 <h2 id="share-title" class="section-title">Client access</h2>
-                <p class="text-14 text-ink-muted">Billing contacts see it in the portal. People without a portal login can use this link:</p>
                 <input class="input" readonly value="{{ share_url }}" aria-label="Share link" @focus="$el.select()">
             </section>
             {% endif %}

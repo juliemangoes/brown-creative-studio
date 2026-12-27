@@ -8,7 +8,7 @@
       <form method="post" action="{% url 'intelligence:portal' org_id=organization.id %}">
         {% csrf_token %}
         <button type="submit"
-                class="inline-flex items-center px-6 py-2 text-14 font-semibold text-on-accent bg-accent rounded-control hover:bg-accent-hover cursor-pointer">
+                class="inline-flex items-center px-6 py-2 text-14 font-semibold text-on-accent bg-accent rounded-full hover:bg-accent-hover cursor-pointer">
           Update payment →
         </button>
       </form>

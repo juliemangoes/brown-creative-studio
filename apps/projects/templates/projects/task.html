@@ -19,8 +19,8 @@
     </div>
     {% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             {% if editable %}
             <section class="panel panel-body" aria-labelledby="status-title">
                 <h2 id="status-title" class="section-title mb-3">Status</h2>
@@ -60,7 +60,7 @@
                 <h2 id="comments-title" class="section-title mb-3">Team comments <span class="tag">Internal</span></h2>
                 <div class="space-y-4">
                     {% for comment in task.comments.all %}
-                    <div class="flex gap-3"><span class="avatar" aria-hidden="true">{{ comment.author.name|default:comment.author.email|default:"?"|make_list|first|upper }}</span>
+                    <div class="flex gap-3"><span class="avatar" data-tone="{% tone comment.author.email %}" aria-hidden="true">{{ comment.author.name|default:comment.author.email|default:"?"|make_list|first|upper }}</span>
                         <div><p class="text-14"><span class="font-medium">{{ comment.author.name|default:comment.author.email|default:"Removed user" }}</span> <span class="meta">{{ comment.created_at|date:"j M, H:i" }}</span></p><p class="text-14 mt-0.5 whitespace-pre-line">{{ comment.body }}</p></div></div>
                     {% empty %}<p class="text-14 text-ink-muted">No comments yet.</p>
                     {% endfor %}
@@ -72,7 +72,7 @@
             </section>
         </div>
 
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             <section class="panel panel-body" aria-labelledby="links-title">
                 <h2 id="links-title" class="section-title mb-3">Files and links</h2>
                 <ul class="space-y-2">{% for link in task.links.all %}<li class="text-14"><a href="{{ link.url }}" class="link break-all" rel="noopener noreferrer" target="_blank">{{ link.label }}</a></li>{% empty %}<li class="text-14 text-ink-muted">None yet.</li>{% endfor %}</ul>

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Campaigns · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full">
     <header class="mb-4"><h1 class="page-title">Campaigns</h1></header>
     {% include "planning/_nav.html" with nav="campaigns" %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <section class="panel lg:col-span-2" aria-labelledby="list-title">
             <div class="panel-header"><h2 id="list-title" class="section-title">Campaigns</h2></div>
             <ul class="divide-y divide-hairline">

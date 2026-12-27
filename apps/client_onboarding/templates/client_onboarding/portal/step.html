@@ -6,7 +6,7 @@
     <p><a href="{% url 'onboarding_portal:overview' %}" class="link">← {% translate "All steps" %}</a></p>
     <header>
         <p class="meta">{% blocktranslate with n=step.position|add:1 total=steps|length %}Step {{ n }} of {{ total }}{% endblocktranslate %}</p>
-        <h1 class="display-title">{{ step.get_key_display }}</h1>
+        <h1 class="page-title">{{ step.get_key_display }}</h1>
         {% if step.is_finished %}<p class="mt-2"><span class="status status-success">{% if step.status == "skipped" %}{% translate "Skipped" %}{% else %}{% translate "Done" %}{% endif %}</span></p>{% endif %}
     </header>
 

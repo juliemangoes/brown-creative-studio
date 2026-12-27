@@ -2,35 +2,41 @@
 {% block title %}{% translate "Home" %} · {{ workspace.name }}{% endblock %}
 
 {% block content %}
-<div class="space-y-12">
-    <h1 class="display-title">{% timezone workspace.effective_timezone|default:"UTC" %}{% now "l j F" as today %}{{ today|capfirst }}{% endtimezone %}</h1>
-
-    <section aria-labelledby="needs-title">
-        <h2 id="needs-title" class="section-title mb-3">{% translate "Needs you" %}</h2>
-        <ul class="panel divide-y divide-hairline">
-            {% if pending_count %}
-            <li class="py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <p class="font-medium">{% blocktranslate count counter=pending_count %}You have {{ counter }} post waiting for review{% plural %}You have {{ counter }} posts waiting for review{% endblocktranslate %}</p>
-                <a href="{% url 'client_portal:approval_queue' %}" class="btn btn-primary">{% translate "Review now" %}</a>
-            </li>
-            {% endif %}
-            {% for notice in portal_notices %}{% include "client_portal/_notice.html" %}{% endfor %}
-            {% if not pending_count and not portal_notices %}<li class="py-3 text-ink-muted">{% translate "Nothing is waiting for you." %}</li>{% endif %}
-        </ul>
-    </section>
-
+<header class="page-head">
+    <div>
+        <h1 class="page-title">{% if first_name %}{% blocktranslate with name=first_name %}Hello, {{ name }}{% endblocktranslate %}{% else %}{% translate "Hello" %}{% endif %}</h1>
+        <p class="meta-lead">{% timezone workspace.effective_timezone|default:"UTC" %}{% now "l j F" as today %}{{ today|capfirst }}{% endtimezone %}</p>
+    </div>
+</header>
+<div class="cards lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <div class="stack">
+        {% if pending_count %}
+        <section class="sky" aria-labelledby="review-title">
+            <span class="chip">{% translate "Needs you" %}</span>
+            <h2 id="review-title" class="mt-8 text-24 leading-8 font-medium tracking-tight max-w-md">{% blocktranslate count counter=pending_count %}You have {{ counter }} post waiting for review{% plural %}You have {{ counter }} posts waiting for review{% endblocktranslate %}</h2>
+            <p class="mt-5"><a href="{% url 'client_portal:approval_queue' %}" class="btn btn-highlight">{% translate "Review now" %}{% include "studio/shell/_icon.html" with name="arrow" %}</a></p>
+        </section>
+        {% endif %}
+        {% if portal_notices or not pending_count %}
+        <section class="panel" aria-labelledby="needs-title">
+            <div class="panel-header"><h2 id="needs-title" class="section-title">{% if pending_count %}{% translate "Also waiting for you" %}{% else %}{% translate "Needs you" %}{% endif %}</h2></div>
+            <ul class="divide-y divide-hairline">
+                {% for notice in portal_notices %}{% include "client_portal/_notice.html" %}{% empty %}<li class="py-3 text-ink-muted">{% translate "Nothing is waiting for you." %}</li>{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+        {% if recent_published %}
+        <section class="panel" aria-labelledby="recent-title">
+            <div class="panel-header flex items-baseline justify-between gap-4">
+                <h2 id="recent-title" class="section-title">{% translate "Recently published" %}</h2>
+                <a href="{% url 'client_portal:published' %}" class="link text-14">{% translate "See all" %}</a>
+            </div>
+            <ul class="divide-y divide-hairline">{% for post in recent_published %}
+                <li class="py-3 flex items-baseline justify-between gap-6"><span class="min-w-0 truncate">{{ post.title|default:post.caption_snippet }}</span><span class="meta whitespace-nowrap">{{ post.published_at|date:"D j M" }}</span></li>
+            {% endfor %}</ul>
+        </section>
+        {% endif %}
+    </div>
     {% include "studio/portal/_coming_up.html" %}
-
-    {% if recent_published %}
-    <section aria-labelledby="recent-title">
-        <div class="flex items-baseline justify-between gap-4 mb-3">
-            <h2 id="recent-title" class="section-title">{% translate "Recently published" %}</h2>
-            <a href="{% url 'client_portal:published' %}" class="link text-14">{% translate "See all" %}</a>
-        </div>
-        <ul class="panel divide-y divide-hairline">{% for post in recent_published %}
-            <li class="py-3 flex items-baseline justify-between gap-6"><span class="min-w-0 truncate">{{ post.title|default:post.caption_snippet }}</span><span class="meta tabular-nums whitespace-nowrap">{{ post.published_at|date:"D j M" }}</span></li>
-        {% endfor %}</ul>
-    </section>
-    {% endif %}
 </div>
 {% endblock %}

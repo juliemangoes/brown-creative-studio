@@ -1,8 +1,8 @@
 {% extends "client_portal/portal_base.html" %}{% load i18n %}
 {% block title %}{% translate "Calendar" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-8">
-    <header><h1 class="display-title">{% translate "Calendar" %}</h1></header>
+<div class="space-y-3">
+    <header><h1 class="page-title">{% translate "Calendar" %}</h1></header>
     <nav class="flex items-center justify-between gap-3" aria-label="{% translate 'Weeks' %}">
         <a href="?from={{ prev }}" class="btn btn-quiet btn-sm">← {% translate "Earlier" %}</a>
         <span class="tabular-nums text-ink-muted">{{ first|date:"j M" }} – {{ last|date:"j M Y" }}</span>

@@ -1,13 +1,13 @@
 {% extends "client_portal/portal_base.html" %}{% load i18n %}
 {% block title %}{% translate "Results" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-10">
-    <header><h1 class="display-title">{% translate "Results" %}</h1></header>
+<div class="space-y-3">
+    <header><h1 class="page-title">{% translate "Results" %}</h1></header>
 
     <section aria-labelledby="rep-title" class="space-y-3">
         <h2 id="rep-title" class="section-title">{% translate "Reports" %}</h2>
         {% for r in reports %}
-        <a href="{% url 'reports_portal:report' report_id=r.id %}" class="panel row flex flex-wrap items-center justify-between gap-3">
+        <a href="{% url 'reports_portal:report' report_id=r.id %}" class="panel panel-body flex flex-wrap items-center justify-between gap-3">
             <div><p class="font-semibold">{{ r.title }}</p><p class="meta">{{ r.period_start|date:"j M" }} – {{ r.period_end|date:"j M Y" }}</p></div><span class="btn btn-secondary">{% translate "Read" %}</span></a>
         {% empty %}<p class="text-ink-muted">{% translate "Your first monthly report will appear here once the studio shares it." %}</p>{% endfor %}
     </section>
@@ -17,7 +17,7 @@
             <div><h2 id="gal-title" class="section-title">{% translate "Published work" %}</h2><p class="meta">{% blocktranslate %}The last {{ days }} days. Figures are each post's totals so far.{% endblocktranslate %}</p></div>
             {% if platforms|length > 1 %}<nav class="segmented" aria-label="{% translate 'Platform' %}"><a href="?" class="segment"{% if platform == "all" %} aria-current="page"{% endif %}>{% translate "All" %}</a>{% for key, label in platforms %}<a href="?platform={{ key }}" class="segment"{% if platform == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
         </div>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">{% for p in posts %}
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">{% for p in posts %}
             <li class="tile">
                 {% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="" class="w-full aspect-square object-cover bg-sunken" loading="lazy">{% else %}<div class="aspect-square bg-sunken p-4 text-14 text-ink-muted overflow-hidden">{{ p.caption|truncatechars:200 }}</div>{% endif %}
                 <div class="pt-3 space-y-2 flex-1">

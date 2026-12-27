@@ -31,7 +31,7 @@
     </p>
     {% endif %}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
         <section class="panel panel-body space-y-3" aria-labelledby="files-title">
             <h2 id="files-title" class="section-title">1. Video</h2>
             {% for a in attachments %}
@@ -58,7 +58,7 @@
     </div>
 
     {% if task.status == "open" %}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 mt-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-6">
         <section class="panel panel-body" aria-labelledby="link-title">
             <h2 id="link-title" class="section-title mb-3">3. Paste the live link</h2>
             {% if can_complete %}
@@ -69,7 +69,7 @@
                 <button type="submit" class="btn btn-primary">Mark published</button>
             </form>
             {% else %}
-            <p class="text-14 text-ink-muted">Only the assigned person, or someone who can publish, can mark this posted.</p>
+            <p class="text-14 text-ink-muted">Assigned to someone else.</p>
             {% endif %}
         </section>
         {% if can_reassign %}

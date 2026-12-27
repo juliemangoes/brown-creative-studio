@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}History · {{ post.title|default:"Post" }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-5xl">
+<div class="w-full">
     <header class="mb-6">
         <p class="mb-2"><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link">Calendar</a></p>
         <h1 class="page-title">{{ post.title|default:post.caption|default:"Untitled post"|truncatechars:70 }}</h1>
@@ -34,7 +34,7 @@
         <form method="post" action="{% url 'reviews:override' workspace_id=workspace.id post_id=post.id %}" class="panel-body border-t border-hairline space-y-2" x-data @submit="if (!confirm('Approve on the client\'s behalf? This is recorded with your reason.')) $event.preventDefault()">
             {% csrf_token %}
             <h3 class="text-14 font-semibold">Override the client's approval</h3>
-            <p class="meta">Only when the client has approved some other way (in a meeting, by message). Your name and reason are kept in this history and the audit log.</p>
+            <p class="meta">Logged with your name and reason.</p>
             <div class="field"><label class="label" for="reason">Reason</label><input id="reason" name="reason" class="input" required maxlength="500" placeholder="Ana approved by phone on 19 Nov"></div>
             <button type="submit" class="btn btn-danger-quiet btn-sm">Override and approve</button>
         </form>

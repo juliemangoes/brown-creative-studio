@@ -2,9 +2,9 @@
 {% load i18n %}
 {% block title %}{% translate "Getting started" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-8">
+<div class="space-y-3">
     <header>
-        <h1 class="display-title">{% if run.status == "completed" %}{% translate "You're all set" %}{% else %}{% translate "Getting started" %}{% endif %}</h1>
+        <h1 class="page-title">{% if run.status == "completed" %}{% translate "You're all set" %}{% else %}{% translate "Getting started" %}{% endif %}</h1>
         {% if run.status == "completed" %}
         <p class="text-ink-muted mt-2">{% translate "Thank you. Onboarding is complete and the studio has everything it needs to start." %}</p>
         {% else %}

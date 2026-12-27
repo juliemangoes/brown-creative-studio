@@ -1,38 +1,38 @@
-{# Always visible at the top of every studio page. "All clients" is the studio-wide view. #}
+{% load ds %}{# Always visible at the top of every studio page. "All clients" is the studio-wide view. #}
 <div class="relative min-w-0" x-data="{ open: false }" @keydown.escape="open = false; $refs.button.focus()">
     <button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-haspopup="listbox"
             aria-label="Client: {% if shell_current_client %}{{ shell_current_client.name }}{% else %}All clients{% endif %}. Change client"
-            class="flex items-center gap-2 min-w-0 max-w-[16rem] sm:max-w-[22rem] h-8 pl-1 pr-1.5 rounded-control hover:bg-sunken transition-colors">
+            class="flex items-center gap-2 min-w-0 max-w-full sm:max-w-[15rem] h-10 pl-1 pr-3 rounded-full bg-surface hover:bg-sunken transition-colors cursor-pointer">
         {% if shell_current_client %}
             {% if shell_current_client.icon %}
             <img src="{{ shell_current_client.icon.url }}" alt="" class="client-mark">
             {% else %}
-            <span class="client-mark" aria-hidden="true">{{ shell_current_client.name|make_list|first|upper }}</span>
+            <span class="client-mark" data-tone="{% tone shell_current_client.name %}" aria-hidden="true">{{ shell_current_client.name|make_list|first|upper }}</span>
             {% endif %}
-            <span class="text-14 font-semibold truncate">{{ shell_current_client.name }}</span>
+            <span class="text-14 font-medium truncate">{{ shell_current_client.name }}</span>
         {% else %}
             <span class="client-mark" aria-hidden="true">{% include "studio/shell/_icon.html" with name="all" %}</span>
-            <span class="text-14 font-semibold truncate">All clients</span>
+            <span class="text-14 font-medium truncate">All clients</span>
         {% endif %}
         <span class="text-ink-muted transition-transform" :class="open && 'rotate-180'">{% include "studio/shell/_icon.html" with name="chevron" %}</span>
     </button>
 
     <div x-show="open" x-cloak @click.outside="open = false"
          x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
-         class="menu absolute left-0 top-full mt-1 w-72 max-h-[70vh] overflow-y-auto z-50" role="listbox" aria-label="Clients">
+         class="menu absolute left-0 top-full mt-2 w-72 max-h-[70vh] overflow-y-auto z-50" role="listbox" aria-label="Clients">
         {% if shell_all_clients_url %}
         <a href="{{ shell_all_clients_url }}" role="option" aria-selected="{% if shell_in_all_clients %}true{% else %}false{% endif %}" class="menu-item">
             <span class="client-mark" aria-hidden="true">{% include "studio/shell/_icon.html" with name="all" %}</span>
             <span class="flex-1 truncate">All clients</span>
-            {% if shell_in_all_clients %}<span class="text-accent">{% include "studio/shell/_icon.html" with name="check" %}</span>{% endif %}
+            {% if shell_in_all_clients %}<span class="text-ink">{% include "studio/shell/_icon.html" with name="check" %}</span>{% endif %}
         </a>
         <div class="menu-separator" role="presentation"></div>
         {% endif %}
         {% for client in shell_clients %}
         <a href="{{ client.url }}" role="option" aria-selected="{% if client.current %}true{% else %}false{% endif %}" class="menu-item">
-            {% if client.icon_url %}<img src="{{ client.icon_url }}" alt="" class="client-mark">{% else %}<span class="client-mark" aria-hidden="true">{{ client.initial }}</span>{% endif %}
+            {% if client.icon_url %}<img src="{{ client.icon_url }}" alt="" class="client-mark">{% else %}<span class="client-mark" data-tone="{% tone client.name %}" aria-hidden="true">{{ client.initial }}</span>{% endif %}
             <span class="flex-1 truncate">{{ client.name }}</span>
-            {% if client.current %}<span class="text-accent">{% include "studio/shell/_icon.html" with name="check" %}</span>{% endif %}
+            {% if client.current %}<span class="text-ink">{% include "studio/shell/_icon.html" with name="check" %}</span>{% endif %}
         </a>
         {% empty %}
         <p class="px-2.5 py-2 text-14 text-ink-muted">No clients yet.</p>

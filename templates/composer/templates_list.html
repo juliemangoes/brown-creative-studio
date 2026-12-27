@@ -52,7 +52,7 @@
                     {% if tpl.created_by %}by {{ tpl.created_by.name|default:tpl.created_by.email }}{% endif %}
                 </span>
                 <a href="{% url 'composer:use_template' workspace_id=workspace.id template_id=tpl.id %}"
-                   class="text-12 font-semibold py-1.5 px-3 rounded-control border border-hairline hover:border-control text-ink hover:text-ink transition-colors">
+                   class="text-12 font-semibold py-1.5 px-3 rounded-full border border-hairline hover:border-control text-ink hover:text-ink transition-colors">
                     Use template
                 </a>
             </div>

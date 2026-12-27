@@ -54,10 +54,12 @@ when that data was last updated. The rules (from the brief, checked 18 Nov 2026)
 ## The dashboard
 
 Choose the platform (each one, or all) and the period (last 7, 30 or 90 days, this month, last
-month); every figure is compared with the previous period of the same length. Below: daily views,
-**top content** ranked by the metric you choose (views, engagement, engagement rate, shares, saves,
+month); every figure is compared with the previous period of the same length. Views and their daily line come first, then
+four more figures, the rest in a strip, and one line naming what is not available. *Combined*, *Calculated*
+and *Imported* sit beside the change; definitions, sources and reasons are under **About these figures**. Below:
+**top content** (the first five) ranked by the metric you choose (views, engagement, engagement rate, shares, saves,
 comments), the month's goals, and **comparisons by pillar, format, hook, length and posting time**
-(average per post, with how many posts each; groups under 3 posts are marked "few").
+(average per post; groups under 3 posts have a pale bar, and a comparison with one group is left out).
 
 Post figures are each post's lifetime totals so far (BrightBean's `PostInsightsSnapshot`), so a post
 published last week has had less time than one from a month ago.

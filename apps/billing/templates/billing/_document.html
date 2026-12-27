@@ -19,7 +19,7 @@
         {% if invoice.bill_to_address %}<p class="meta whitespace-pre-line">{{ invoice.bill_to_address }}</p>{% endif %}
         {% if invoice.bill_to_tax_id %}<p class="meta">{% translate "Tax ID" %} {{ invoice.bill_to_tax_id }}</p>{% endif %}
     </div>
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto" tabindex="0" role="region" aria-label="{% translate 'Items' %}">
         <table class="table min-w-[520px]">
             <thead><tr><th>{% translate "Description" %}</th><th class="num">{% translate "Qty" %}</th><th class="num">{% translate "Price" %}</th><th class="num">{% translate "Amount" %}</th>{% if editable %}<th><span class="sr-only">{% translate "Remove" %}</span></th>{% endif %}</tr></thead>
             <tbody>

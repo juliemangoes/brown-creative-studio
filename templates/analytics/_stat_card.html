@@ -3,6 +3,6 @@
     <p class="stat-label">{{ label }}</p>
     <p class="stat-value">{% if derived.available %}{{ derived.value|fmt_metric:derived.kind }}{% else %}–{% endif %}</p>
     {% if derived.comparison_available %}<p>{% include "analytics/_delta_chip.html" with delta=derived.delta %}</p>{% endif %}
-    {% if derived.estimated %}<p class="a-calc-note mt-1">{% if derived.averaged %}Daily average, estimated{% else %}Estimated{% endif %} by {{ SITE_NAME }} from per-{{ content_noun }} counts</p>
-    {% elif derived.averaged %}<p class="a-calc-note mt-1">Daily average, calculated by {{ SITE_NAME }}</p>{% endif %}
+    {% if derived.estimated %}<p class="mt-2"><span class="tag">{% if derived.averaged %}Daily average, estimated{% else %}Estimated{% endif %}</span></p>
+    {% elif derived.averaged %}<p class="mt-2"><span class="tag">Daily average</span></p>{% endif %}
 </div>

@@ -2651,3 +2651,22 @@ msgstr "Ver todo"
 
 msgid "Menu"
 msgstr "Menú"
+
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Hola, %(name)s"
+
+msgid "Hello"
+msgstr "Hola"
+
+msgid "Also waiting for you"
+msgstr "También le espera"
+
+msgid "More"
+msgstr "Más"
+
+msgid "Items"
+msgstr "Conceptos"
+
+msgid "Sources"
+msgstr "Fuentes"

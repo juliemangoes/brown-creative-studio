@@ -5,7 +5,7 @@
 <div class="space-y-6">
     <header>
         <p><a href="{% url 'client_portal:approval_queue' %}" class="link">← {% translate "Approvals" %}</a></p>
-        <h1 class="display-title mt-2">{% translate "Review" %}</h1>
+        <h1 class="page-title mt-2">{% translate "Review" %}</h1>
         <p class="text-ink-muted mt-1">{% blocktranslate count n=total_pending %}{{ n }} post is waiting for you.{% plural %}{{ n }} posts are waiting for you.{% endblocktranslate %}</p>
     </header>
 

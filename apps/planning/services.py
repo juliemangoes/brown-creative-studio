@@ -301,6 +301,7 @@ class Warning:
     tone: str  # warning | danger
     text: str
     url: str = ""
+    subject: str = ""  # the post it is about, shown above the text
 
 
 def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -> list[Warning]:
@@ -316,9 +317,9 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
             return
         first, last = empty[0].start, empty[-1].end
         text = (
-            f"Week of {first:%-d %b}: nothing planned."
+            f"Week of {first:%-d %b}: nothing planned"
             if len(empty) == 1
-            else f"Nothing planned from {first:%-d %b} to {last:%-d %b} ({len(empty)} weeks)."
+            else f"Nothing planned from {first:%-d %b} to {last:%-d %b} ({len(empty)} weeks)"
         )
         found.append(Warning("warning", text))
         empty.clear()
@@ -333,7 +334,7 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
             found.append(
                 Warning(
                     "warning",
-                    f"Week of {wk.start:%-d %b}: {len(wk.items)} of about {round(wk.expected)} posts planned.",
+                    f"Week of {wk.start:%-d %b}: {len(wk.items)} of about {round(wk.expected)} posts",
                 )
             )
     close_gap()
@@ -347,30 +348,21 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
                 top, count = counter.most_common(1)[0]
                 if count / len(horizon) > 0.5:
                     found.append(
-                        Warning(
-                            "warning", f"{count} of the next {len(horizon)} posts share one {name}: {top}. Mix it up."
-                        )
+                        Warning("warning", f"{count} of the next {len(horizon)} posts share one {name}: {top}")
                     )
     for item in horizon:
         url = reverse("planning:post", kwargs={"workspace_id": item.post.workspace_id, "post_id": item.post.id})
         days = (item.day - today).days
         title = item.post.title or item.post.caption[:40] or "Untitled post"
+        # One row per post, however many things it still needs.
+        needs = []
         if days <= 7 and not item.has_media and (not item.plan or item.plan.format != "text"):
-            found.append(
-                Warning(
-                    "danger" if days <= 3 else "warning",
-                    f"“{title}” goes out {item.day:%a %-d %b} with no photo or video yet.",
-                    url,
-                )
-            )
+            needs.append("no photo or video")
         if days <= 3 and item.status in ("draft", "pending_review", "pending_client", "changes_requested"):
-            found.append(
-                Warning(
-                    "danger",
-                    f"“{title}” goes out {item.day:%a %-d %b} and isn't approved yet ({POST_STATUS_LABELS.get(item.status, item.status).lower()}).",
-                    url,
-                )
-            )
+            needs.append("not approved")
+        if needs:
+            tone = "danger" if days <= 3 else "warning"
+            found.append(Warning(tone, f"{item.day:%a %-d %b}: {', '.join(needs)}", url, title))
     found.extend(rights_warnings(horizon))
     return sorted(found, key=lambda w: w.tone != "danger")  # what is due now comes first
 
@@ -393,10 +385,11 @@ def rights_warnings(items) -> list[Warning]:
                 out.append(
                     Warning(
                         "danger",
-                        f"The rights to {m.media_asset.filename} end {r.expires_on:%-d %b}, before “{item.post.title or 'this post'}” goes out.",
+                        f"{item.day:%a %-d %b}: rights to {m.media_asset.filename} end {r.expires_on:%-d %b}",
                         reverse(
                             "planning:post", kwargs={"workspace_id": item.post.workspace_id, "post_id": item.post.id}
                         ),
+                        item.post.title or "Untitled post",
                     )
                 )
     return out

@@ -1,29 +1,34 @@
 {% load i18n %}
 {# One report as the client reads it (studio preview, portal, share link). Never shows internal notes. #}
-<article class="space-y-12">
+<article class="space-y-3">
     <header>
-        {% if not hide_title %}<h1 class="display-title">{{ report.title }}</h1>{% endif %}
+        {% if not hide_title %}<h1 class="page-title">{{ report.title }}</h1>{% endif %}
         <p class="text-ink-muted{% if not hide_title %} mt-3{% endif %}">{{ period_label }}, {% blocktranslate with previous=previous_label %}compared with {{ previous }}{% endblocktranslate %}. {% blocktranslate count n=published_count %}{{ n }} post published{% plural %}{{ n }} posts published{% endblocktranslate %}.</p>
     </header>
     {% for heading, text in summary %}{% if text %}
     <section class="panel panel-body"><h2 class="section-title mb-2">{{ heading }}</h2><p class="text-16 leading-relaxed whitespace-pre-line max-w-prose">{{ text }}</p></section>
     {% endif %}{% endfor %}
-    <section aria-labelledby="fig-title">
+    <section aria-labelledby="fig-title" class="pt-3">
         <h2 id="fig-title" class="section-title mb-3">{% translate "The period in figures" %}</h2>
-        <div class="figures">{% for f in headline %}{% include "reports/_figure.html" %}{% endfor %}</div>
+        <div class="figures">{% for f in headline %}{% if f.available %}{% include "reports/_figure.html" %}{% endif %}{% endfor %}</div>
+        {% if headline_missing %}<p class="meta mt-3">{% translate "Not available" %}: {{ headline_missing|join:", " }}</p>{% endif %}
+        {% include "reports/_about_figures.html" with items=headline %}
     </section>
     {% for t in platform_tables %}
     <section class="panel" aria-labelledby="pt-{{ t.key }}">
         <div class="panel-header"><h2 id="pt-{{ t.key }}" class="section-title">{{ t.label }}</h2></div>
-        {% if t.chart %}<div class="pt-4"><svg viewBox="0 0 {{ t.chart.width }} {{ t.chart.height }}" class="w-full h-24" preserveAspectRatio="none" role="img" aria-label="{% translate 'Daily views' %}, {{ t.chart.first }} – {{ t.chart.last }}">{% for seg in t.chart.segments %}<polyline points="{{ seg }}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>{% endfor %}</svg><p class="meta flex justify-between"><span>{{ t.chart.first }}</span><span>{% translate "Daily views" %}</span><span>{{ t.chart.last }}</span></p></div>{% endif %}
-        <div class="overflow-x-auto"><table class="table w-full text-14">
-            <thead><tr><th scope="col" class="text-left">{% translate "Metric" %}</th><th scope="col" class="text-right">{% translate "This period" %}</th><th scope="col" class="text-right">{% translate "Change" %}</th><th scope="col" class="text-left">{% translate "Source and notes" %}</th></tr></thead>
-            <tbody>{% for r in t.rows %}<tr>
+        {% if t.chart %}<div class="pt-4"><svg viewBox="0 0 {{ t.chart.width }} {{ t.chart.height }}" class="w-full h-24" preserveAspectRatio="none" role="img" aria-label="{% translate 'Daily views' %}, {{ t.chart.first }} – {{ t.chart.last }}">{% for area in t.chart.areas %}<polygon points="{{ area }}" fill="var(--chart)" fill-opacity="0.14"/>{% endfor %}{% for seg in t.chart.segments %}<polyline points="{{ seg }}" fill="none" stroke="var(--chart)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>{% endfor %}</svg><p class="meta flex justify-between"><span>{{ t.chart.first }}</span><span>{% translate "Daily views" %}</span><span>{{ t.chart.last }}</span></p></div>{% endif %}
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="pt-{{ t.key }}"><table class="table table-fit">
+            <thead><tr><th scope="col" class="text-left">{% translate "Metric" %}</th><th scope="col" class="text-right">{% translate "This period" %}</th><th scope="col" class="text-right">{% translate "Change" %}</th></tr></thead>
+            <tbody>{% for r in t.rows %}{% if r.available %}<tr>
                 <th scope="row" class="text-left font-medium">{{ r.label }}</th>
-                {% if r.available %}<td class="text-right tabular-nums">{{ r.value }}</td><td class="text-right tabular-nums">{{ r.change|default:"–" }}</td>{% else %}<td colspan="2" class="text-right text-ink-muted">{{ r.missing }}</td>{% endif %}
-                <td class="text-13 text-ink-muted">{{ r.sources|join:"; " }}{% if r.updated %}, {% translate "updated" %} {{ r.updated }}{% endif %}{% for n in r.notes %}<br>{{ n }}{% endfor %}</td>
-            </tr>{% endfor %}</tbody>
+                <td class="text-right tabular-nums">{{ r.value }}</td><td class="text-right tabular-nums">{{ r.change|default:"–" }}</td>
+            </tr>{% endif %}{% endfor %}</tbody>
         </table></div>
+        {% if t.missing %}<p class="meta pt-2">{% translate "Not available" %}: {{ t.missing|join:", " }}</p>{% endif %}
+        <details class="pt-2 pb-4"><summary class="meta cursor-pointer w-fit">{% translate "Sources" %}</summary>
+            <ul class="meta mt-2 space-y-1">{% for r in t.rows %}{% if not r.available %}<li><span class="text-ink">{{ r.label }}</span>: {{ r.missing }}</li>{% elif r.sources or r.notes %}<li><span class="text-ink">{{ r.label }}</span>: {{ r.sources|join:"; " }}{% if r.updated %}, {% translate "updated" %} {{ r.updated }}{% endif %}{% for n in r.notes %}. {{ n }}{% endfor %}</li>{% endif %}{% endfor %}</ul>
+        </details>
     </section>
     {% endfor %}
     {% if goals %}
@@ -40,7 +45,7 @@
     {% if top_posts %}
     <section aria-labelledby="top-title">
         <h2 id="top-title" class="section-title mb-3">{% blocktranslate with metric=rank_label|lower %}Top posts by {{ metric }}{% endblocktranslate %}</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">{% for p in top_posts %}
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">{% for p in top_posts %}
             <li class="tile">
                 {% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="" class="w-full aspect-square object-cover bg-sunken" loading="lazy">{% else %}<div class="aspect-square bg-sunken p-4 text-13 text-ink-muted overflow-hidden">{{ p.caption|truncatechars:180 }}</div>{% endif %}
                 <div class="pt-3 space-y-1 flex-1">
@@ -62,5 +67,5 @@
         <p class="pb-4 meta">{% translate "Averages over a few posts are a hint, not proof." %}</p>
     </section>
     {% endif %}
-    <p class="meta">{% blocktranslate with when=computed %}Figures as of {{ when }}. Each platform defines its metrics its own way; totals across platforms are marked Combined.{% endblocktranslate %}</p>
+    <p class="meta">{% blocktranslate with when=computed %}Figures as of {{ when }}.{% endblocktranslate %}</p>
 </article>

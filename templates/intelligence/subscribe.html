@@ -45,7 +45,7 @@
                       class="inline-block">
                     {% csrf_token %}
                     <button type="submit"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-medium text-ink-muted bg-surface border border-control rounded-control hover:bg-sunken cursor-pointer">
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-medium text-ink-muted bg-surface border border-control rounded-full hover:bg-sunken cursor-pointer">
                         Discard checkout session
                     </button>
                 </form>
@@ -64,7 +64,7 @@
     </div>
     {% else %}
 
-    <form method="post" action="{% url 'intelligence:checkout' org_id=organization.id %}" class="space-y-8">
+    <form method="post" action="{% url 'intelligence:checkout' org_id=organization.id %}" class="space-y-3">
         {% csrf_token %}
 
         {% comment %} ===== PLANS ===== {% endcomment %}
@@ -118,7 +118,7 @@
                     </div>
 
                     <div class="mt-3 flex items-baseline gap-1">
-                        <span class="text-32 font-bold text-ink tabular-nums">${{ plan.price_cents|from_cents }}</span>
+                        <span class="stat-value">${{ plan.price_cents|from_cents }}</span>
                         <span class="text-14 text-ink-muted">/ month</span>
                     </div>
 

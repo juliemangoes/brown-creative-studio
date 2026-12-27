@@ -1,4 +1,4 @@
-"""The studio shell: rail sections, client switcher and command menu."""
+"""The studio shell: top bar sections, client switcher and command menu."""
 
 import json
 import re
@@ -28,9 +28,14 @@ def studio(db):
     return {"org": org, "owner": owner, "restaurant": restaurant, "skincare": skincare}
 
 
-def _rail(html: str) -> str:
+def _bar(html: str) -> str:
     start = html.index('aria-label="Sections"')
     return html[start : html.index("</nav>", start)]
+
+
+def _current(bar: str) -> list[str]:
+    """The sections marked as the current page."""
+    return [m[1] for m in re.finditer(r'<a [^>]*data-section="([a-z_]+)"[^>]*>', bar) if 'aria-current="page"' in m[0]]
 
 
 def _commands(html: str) -> list[dict]:
@@ -39,37 +44,37 @@ def _commands(html: str) -> list[dict]:
     return json.loads(m[1])
 
 
-def test_rail_shows_only_installed_sections(client, studio):
+def test_top_bar_shows_only_installed_sections(client, studio):
     client.force_login(studio["owner"])
     html = client.get(reverse("calendar:calendar", kwargs={"workspace_id": studio["restaurant"].id})).content.decode()
-    rail = _rail(html)
+    bar = _bar(html)
     for section in PRIMARY:
-        label = f'aria-label="{section.label}"'
+        label = f'data-section="{section.key}"'
         if is_installed(section):
-            assert label in rail, section.key
+            assert label in bar, section.key
         else:
-            assert label not in rail, f"{section.key} shown before its app exists"
+            assert label not in bar, f"{section.key} shown before its app exists"
     # Phase 1: these BrightBean routes back the brief's sections.
-    assert 'aria-label="Calendar"' in rail and 'aria-label="Approvals"' in rail and 'aria-label="Settings"' in rail
+    for key in ("calendar", "approvals", "settings"):
+        assert f'data-section="{key}"' in bar
 
 
 def test_active_section_is_marked_for_assistive_tech(client, studio):
     client.force_login(studio["owner"])
     url = reverse("calendar:calendar", kwargs={"workspace_id": studio["restaurant"].id})
-    rail = _rail(client.get(url).content.decode())
-    assert re.search(r'aria-label="Calendar"\s+class="sidebar-nav-item mb-0\.5 active" aria-current="page"', rail)
-    rail = _rail(client.get(url + "?mode=list&tab=approvals").content.decode())
-    assert re.search(r'aria-label="Approvals"\s+class="sidebar-nav-item mb-0\.5 active" aria-current="page"', rail)
+    bar = _bar(client.get(url).content.decode())
+    assert _current(bar) == ["calendar"]
+    bar = _bar(client.get(url + "?mode=list&tab=approvals").content.decode())
+    assert _current(bar) == ["approvals"]
 
 
 def test_all_clients_scope_links_to_studio_wide_pages(client, studio):
     client.force_login(studio["owner"])
     html = client.get(reverse("organizations:cross_workspace_calendar")).content.decode()
     assert "All clients" in html
-    rail = _rail(html)
-    assert f'href="{reverse("organizations:cross_workspace_calendar")}"' in rail
-    # Approvals needs a client until the studio-wide queue exists.
-    assert 'aria-disabled="true"' in rail and "Choose a client to open approvals" in rail
+    bar = _bar(html)
+    assert f'href="{reverse("organizations:cross_workspace_calendar")}"' in bar
+    assert f'href="{reverse("studio:approvals")}"' in bar
 
 
 def test_section_needing_a_permission_is_hidden(client, studio):
@@ -82,9 +87,9 @@ def test_section_needing_a_permission_is_hidden(client, studio):
     )
     client.force_login(contributor)
     html = client.get(reverse("calendar:calendar", kwargs={"workspace_id": studio["restaurant"].id})).content.decode()
-    rail = _rail(html)
-    assert 'aria-label="Reports"' not in rail  # contributors lack view_analytics
-    assert 'aria-label="Inbox"' not in rail  # and use_inbox
+    bar = _bar(html)
+    assert 'data-section="reports"' not in bar  # contributors lack view_analytics
+    assert 'data-section="inbox"' not in html  # and use_inbox
 
 
 def test_switcher_and_command_menu_list_only_the_users_clients(client, studio):

@@ -100,7 +100,7 @@
                     <div class="flex items-center gap-2">
                         <span class="text-12 text-ink-muted">{{ queue.entries.count }} post{{ queue.entries.count|pluralize }}</span>
                         <a href="{% url 'calendar:queue_detail' workspace_id=workspace.id queue_id=queue.id %}"
-                           class="text-12 font-semibold py-1.5 px-3 rounded-control border border-hairline hover:border-control text-ink-muted hover:text-ink transition-colors">
+                           class="text-12 font-semibold py-1.5 px-3 rounded-full border border-hairline hover:border-control text-ink-muted hover:text-ink transition-colors">
                             View
                         </a>
                         {% if can_manage_queues %}

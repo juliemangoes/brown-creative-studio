@@ -7,9 +7,9 @@
     <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="any">
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
 </head>
-<body class="min-h-screen flex flex-col bg-surface text-ink">
-    <header class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-10"><p class="wordmark">{{ SITE_NAME }}</p></header>
-    <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-16 flex-1">
+<body class="min-h-screen flex flex-col bg-canvas text-ink">
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-5"><p class="wordmark"><span class="logo-mark" aria-hidden="true">{{ SITE_NAME|make_list|first }}</span>{{ SITE_NAME }}</p></header>
+    <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-16 flex-1">
         {% block content %}{% endblock %}
     </main>
     {% include "about/_public_footer.html" %}

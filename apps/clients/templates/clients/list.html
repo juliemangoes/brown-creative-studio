@@ -1,7 +1,7 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load ds %}
 {% block title %}Clients · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-7xl">
+<div class="w-full">
     {% url 'clients:create' as new_url %}
     {% if can_add %}
     {% include "ds/_page_header.html" with title="Clients" action_url=new_url action_label="Add client" %}
@@ -18,7 +18,7 @@
     </nav>
 
     {% if rows %}
-    <div class="panel overflow-x-auto">
+    <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Clients">
         <table class="table">
             <caption class="sr-only">{{ view_label }}</caption>
             <thead>
@@ -36,7 +36,7 @@
                 <tr>
                     <td>
                         <a href="{% url 'clients:detail' workspace_id=row.workspace.id %}" class="flex items-center gap-3 min-w-0 group">
-                            {% if row.workspace.icon %}<img src="{{ row.workspace.icon.url }}" alt="" class="client-mark">{% else %}<span class="client-mark" aria-hidden="true">{{ row.workspace.name|make_list|first|upper }}</span>{% endif %}
+                            {% if row.workspace.icon %}<img src="{{ row.workspace.icon.url }}" alt="" class="client-mark">{% else %}<span class="client-mark" data-tone="{% tone row.workspace.name %}" aria-hidden="true">{{ row.workspace.name|make_list|first|upper }}</span>{% endif %}
                             <span class="min-w-0">
                                 <span class="block font-medium text-ink group-hover:underline truncate">{{ row.workspace.name }}</span>
                                 {% if row.profile.industry %}<span class="block text-13 text-ink-muted truncate">{{ row.profile.industry }}</span>{% endif %}

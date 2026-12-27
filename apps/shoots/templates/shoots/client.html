@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Shoots · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div><h1 class="page-title">Shoots</h1></div>
         {% if can_manage %}<button type="button" class="btn btn-primary" @click="panel = 'new'">Plan a shoot</button>{% endif %}
     </header>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
-        <div class="lg:col-span-2 space-y-10 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             <section class="panel" aria-labelledby="up-title">
                 <div class="panel-header"><h2 id="up-title" class="section-title">Coming up</h2></div>
                 <ul class="divide-y divide-hairline">
@@ -27,11 +27,11 @@
             </section>
             {% endif %}
         </div>
-        <aside class="space-y-10 min-w-0">
+        <aside class="space-y-3 min-w-0">
             <section class="panel panel-body" aria-labelledby="runway-title">
                 <h2 id="runway-title" class="section-title mb-3">Content runway</h2>
                 {% if runway.total %}
-                <p class="text-24 font-semibold tabular-nums">{{ runway.covered }} <span class="text-14 font-normal text-ink-muted">of {{ runway.total }} planned posts have material</span></p>
+                <p class="stat-value">{{ runway.covered }} <span class="text-14 font-normal text-ink-muted">of {{ runway.total }} planned posts have material</span></p>
                 <div class="meter mt-2" aria-hidden="true"{% if runway.uncovered == 0 %} data-tone="success"{% endif %}><span style="width: {% widthratio runway.covered runway.total 100 %}%"></span></div>
                 <p class="text-14 mt-3">{% if runway.uncovered == 0 %}Everything planned for the next 60 days is covered.{% else %}The first post without material goes out {{ runway.first_gap|date:"D j M" }}. Shoot by <span class="font-medium">{{ runway.needed_by|date:"D j M" }}</span>.{% endif %}</p>
                 {% if runway.next_shoot %}<p class="meta mt-1">Next shoot: {{ runway.next_shoot.date|date:"D j M" }}{% if runway.late %} <span class="text-danger font-medium">(too late for it)</span>{% endif %}</p>{% elif runway.uncovered %}<p class="text-14 text-danger mt-1">No shoot planned.</p>{% endif %}
