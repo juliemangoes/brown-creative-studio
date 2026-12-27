@@ -127,8 +127,34 @@ def figure_view(f: dict) -> dict:
     }
 
 
+LEAD = ("engagement", "engagement_rate", "audience_growth", "unique_viewers", "comments", "shares")
+
+
+def arrange(figs: list[dict]) -> dict:
+    """The dashboard's order: views with the chart, four figures beside it, the rest in a strip.
+
+    What a platform does not give is named once under the figures instead of taking a card each.
+    """
+    have = {f["metric"]: f for f in figs if f["available"]}
+    lead = [have[m] for m in LEAD if m in have][:4]
+    shown = {"views", *(f["metric"] for f in lead)}
+    return {
+        "hero": have.get("views"),
+        "lead": lead,
+        "rest": [f for f in figs if f["available"] and f["metric"] not in shown],
+        "missing": [f["label"] for f in figs if not f["available"]],
+    }
+
+
 def chart(series: list) -> dict:
-    """An SVG polyline for a daily series (gaps break the line)."""
+    """An SVG polyline for a daily series (gaps break the line).
+
+    Days without figures at either end are left out, so the line fills the card and
+    the dates under it are the first and last day that have one.
+    """
+    reported = [i for i, (_d, v) in enumerate(series) if v is not None]
+    if reported:
+        series = series[reported[0] : reported[-1] + 1]
     values = [v for _d, v in series if v is not None]
     if len(values) < 2:
         return {}
@@ -146,7 +172,11 @@ def chart(series: list) -> dict:
         current.append(f"{i * step:.1f},{height - (v / top) * (height - 4) - 2:.1f}")
     if len(current) > 1:
         segments.append(" ".join(current))
-    return {"segments": segments, "width": width, "height": height, "first": day(series[0][0]),
+    # The same lines closed along the bottom edge, for the soft fill under them.
+    areas = [
+        f"{s.split(' ')[0].split(',')[0]},{height} {s} {s.split(' ')[-1].split(',')[0]},{height}" for s in segments
+    ]
+    return {"segments": segments, "areas": areas, "width": width, "height": height, "first": day(series[0][0]),
             "last": day(series[-1][0])}  # fmt: skip
 
 
@@ -164,6 +194,7 @@ def present(report) -> dict:
                 "key": platform,
                 "label": str(catalog.PLATFORM_LABELS.get(platform, platform)),
                 "rows": rows,
+                "missing": [r["label"] for r in rows if not r["available"]],
                 "chart": chart(views["series"]) if views else {},
             }  # fmt: skip
         )
@@ -220,6 +251,7 @@ def present(report) -> dict:
         "period_label": f"{day(period.get('start', ''))} – {day(period.get('end', ''))}" if period else "",
         "previous_label": f"{day(previous.get('start', ''))} – {day(previous.get('end', ''))}" if previous else "",
         "headline": headline,
+        "headline_missing": [f["label"] for f in headline if not f["available"]],
         "platform_tables": platforms,
         "top_posts": posts,
         "rank_label": str(rank_metric.label) if rank_metric else rank_by,

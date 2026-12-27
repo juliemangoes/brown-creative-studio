@@ -134,7 +134,7 @@ Context: previews (list of dicts with account, title, caption, first_comment, ch
                 {% if p.first_comment %}
                 <div class="text-12 text-ink-muted mt-1.5">View all comments</div>
                 {% endif %}
-                <div class="text-12 text-ink-muted uppercase tracking-wider mt-1.5">Just now</div>
+                <div class="text-12 text-ink-muted mt-1.5">Just now</div>
             </div>
         </div>
 
@@ -149,7 +149,7 @@ Context: previews (list of dicts with account, title, caption, first_comment, ch
                 {% endif %}
                 <div class="flex-1">
                     <div class="text-13 font-semibold text-ink">{{ p.account.account_name|default:p.account.account_handle }}</div>
-                    <div class="text-12 text-ink-muted flex items-center gap-1">Just now · <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 108 0a8 8 0 000 16zM4.5 7.5a.5.5 0 01.5-.5h6a.5.5 0 010 1H5a.5.5 0 01-.5-.5z"/></svg></div>
+                    <div class="text-12 text-ink-muted flex items-center gap-1">Just now, <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 108 0a8 8 0 000 16zM4.5 7.5a.5.5 0 01.5-.5h6a.5.5 0 010 1H5a.5.5 0 01-.5-.5z"/></svg></div>
                 </div>
                 <svg class="w-5 h-5 text-ink-muted" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
             </div>
@@ -229,7 +229,7 @@ Context: previews (list of dicts with account, title, caption, first_comment, ch
                 <div class="flex-1 min-w-0">
                     <div class="text-13 font-semibold text-ink">{{ p.account.account_name|default:p.account.account_handle }}</div>
                     <div class="text-12 text-ink-muted leading-tight truncate">{{ p.account.account_handle|default:"Company page" }}</div>
-                    <div class="text-12 text-ink-muted flex items-center gap-1 mt-0.5">Just now · <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1116 0A8 8 0 010 8zm5.496-3.397A.75.75 0 004.5 5.25v5.5a.75.75 0 001.052.687l4.97-2.522.063-.035a.75.75 0 000-1.34l-.063-.036-4.97-2.521-.056-.02z"/></svg></div>
+                    <div class="text-12 text-ink-muted flex items-center gap-1 mt-0.5">Just now, <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1116 0A8 8 0 010 8zm5.496-3.397A.75.75 0 004.5 5.25v5.5a.75.75 0 001.052.687l4.97-2.522.063-.035a.75.75 0 000-1.34l-.063-.036-4.97-2.521-.056-.02z"/></svg></div>
                 </div>
                 <svg class="w-5 h-5 text-ink-muted flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
             </div>
@@ -557,15 +557,5 @@ Context: previews (list of dicts with account, title, caption, first_comment, ch
     {% endfor %}
 
 {% else %}
-    <!-- Empty preview state -->
-    <div class="flex flex-col items-center justify-center h-full text-center px-6 py-12">
-        <div class="w-16 h-16 rounded-panel bg-sunken flex items-center justify-center mb-4"
-             style="animation: slideUp 400ms cubic-bezier(0.16,1,0.3,1) both">
-            <svg class="w-7 h-7 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-        </div>
-        <p class="text-14 font-medium text-ink-muted mb-1"
-           style="animation: slideUp 400ms 80ms cubic-bezier(0.16,1,0.3,1) both">No preview yet</p>
-        <p class="text-12 text-ink-muted max-w-[200px]"
-           style="animation: slideUp 400ms 140ms cubic-bezier(0.16,1,0.3,1) both">Select a platform and start writing to see how your post will look</p>
-    </div>
+    <p class="text-14 text-ink-muted">Choose an account and start writing to see the post here.</p>
 {% endif %}

@@ -19,7 +19,7 @@
     .badge-status-open    { background: var(--warning-50); color: var(--warning-700); }
     .badge-status-resolved { background: var(--success-50); color: var(--success-700); }
     .badge-status-archived { background: var(--surface-2); color: var(--text-ghost); }
-    .sla-countdown { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+    .sla-countdown { font-variant-numeric: tabular-nums; font-size: 0.75rem; font-weight: 600; }
     .sla-ok { color: var(--text-tertiary); }
     .sla-warn { color: var(--warning-700); }
     .sla-overdue { color: var(--error-700); }
@@ -51,7 +51,7 @@
         <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
            class="inline-flex items-center gap-1.5 text-13 font-medium text-ink-muted hover:text-ink transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back to Inbox
+            Back to inbox
         </a>
     </div>
     <div id="inbox-detail-panel" class="flex-1" style="height: calc(100% - 41px);">

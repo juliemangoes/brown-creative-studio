@@ -1,8 +1,8 @@
-"""Data for the studio shell: rail sections, the client switcher and the command menu."""
+"""Data for the studio shell: sections, the client switcher and the command menu."""
 
 from django.urls import NoReverseMatch, reverse
 
-from apps.studio.navigation import PRIMARY, SECONDARY, active_key, is_installed, section_url
+from apps.studio.navigation import BOTTOM, DRAWER_GROUPS, PRIMARY, SECONDARY, TOP, active_key, is_installed, section_url
 
 
 def _is_client_scope(request) -> bool:
@@ -51,6 +51,14 @@ def shell(request):
 
     primary = items(PRIMARY)
     secondary = items(SECONDARY)
+    by_key = {row["key"]: row for row in primary + secondary}
+    groups = [
+        {"label": label, "items": [by_key[key] for key in keys if key in by_key]} for label, keys in DRAWER_GROUPS
+    ]
+
+    more = [row for row in primary + secondary if row["key"] not in TOP and row["key"] != "inbox"]
+
+    bottom = [by_key[key] for key in BOTTOM if key in by_key and by_key[key]["url"]][:4]
 
     # Client switcher: the same section for another client where that makes sense.
     current_section = next((s for s in PRIMARY + SECONDARY if s.key == current), None)
@@ -111,8 +119,13 @@ def shell(request):
             commands.append({"group": "Account", "label": label, "url": url})
 
     return {
-        "shell_primary": primary,
-        "shell_secondary": secondary,
+        "shell_top": [by_key[key] for key in TOP if key in by_key],
+        "shell_bottom": bottom,
+        "shell_bottom_other": bool(current) and not any(row["active"] for row in bottom),
+        "shell_more": more,
+        "shell_more_active": next((row["label"] for row in more if row["active"]), ""),
+        "shell_inbox": by_key.get("inbox"),
+        "shell_groups": [group for group in groups if group["items"]],
         "shell_clients": clients,
         "shell_current_client": workspace,
         "shell_all_clients_url": all_clients_url,
@@ -129,10 +142,23 @@ def portal(request):
     from apps.studio import portal as studio_portal
 
     current = getattr(getattr(request, "resolver_match", None), "namespace", "")
+    sections = [
+        {
+            "key": s.key,
+            "label": s.label,
+            "url": s.url,
+            "active": current == s.key,
+            "top": s.key in studio_portal.TOP,
+            "count": s.count,
+            "icon": studio_portal.BOTTOM.get(s.key, ""),
+        }
+        for s in studio_portal.sections(request)
+    ]
     return {
-        "portal_sections": [
-            {"label": s.label, "url": s.url, "active": current == s.key} for s in studio_portal.sections(request)
-        ],
+        "portal_sections": sections,
+        "portal_bottom": [s for s in sections if s["icon"]],
+        "portal_top": [s for s in sections if s["top"]],
+        "portal_more": [s for s in sections if not s["top"]],
         "portal_notices": studio_portal.notices(request),
         "portal_upcoming": studio_portal.upcoming(request)
         if getattr(getattr(request, "resolver_match", None), "view_name", "") == "client_portal:dashboard"

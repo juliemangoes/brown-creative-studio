@@ -31,7 +31,7 @@
             {% for sa in row.accounts %}
             <span class="px-2 py-0.5 text-12 rounded-control"
                   style="background: var(--surface-1, var(--sunken)); color: var(--text-secondary); border: 1px solid var(--border);">
-                {{ sa.platform }} · {{ sa.account_name }}
+                {{ sa.platform }}, {{ sa.account_name }}
             </span>
             {% endfor %}
         </div>
@@ -39,7 +39,7 @@
         {% if row.permissions %}
         <div class="mt-1.5 flex flex-wrap gap-1">
             {% for perm in row.permissions %}
-            <span class="px-1.5 py-0.5 text-12 rounded-control font-mono"
+            <span class="px-1.5 py-0.5 text-12 rounded-control tabular-nums"
                   style="background: transparent; color: var(--text-tertiary); border: 1px solid var(--border);">
                 {{ perm }}
             </span>
@@ -59,7 +59,7 @@
     <div x-data="{ showEditModal: false }">
         <button type="button"
                 @click="showEditModal = true"
-                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-full cursor-pointer whitespace-nowrap"
                 style="background: var(--surface-1, var(--sunken)); color: var(--text-secondary); border: 1px solid var(--border);">
             Edit
         </button>
@@ -80,7 +80,7 @@
                                 <h3 class="text-16 font-semibold" style="color: var(--text-primary);">Edit API key</h3>
                                 <p class="text-12 mt-1" style="color: var(--text-tertiary);">
                                     <strong style="color: var(--text-primary);">{{ row.name }}</strong>
-                                    · {{ row.workspace_name }} · changes apply on the next API request.
+                                   , {{ row.workspace_name }}, changes apply on the next API request.
                                 </p>
                             </div>
                             <button type="button" @click="showEditModal = false"
@@ -100,7 +100,7 @@
                                         <input type="checkbox" name="permissions" value="{{ perm_key }}"
                                                class="w-4 h-4 mt-0.5"{% if checked %} checked{% endif %}>
                                         <span>
-                                            <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
+                                            <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
                                             <span class="block text-12" style="color: var(--text-secondary);">{{ label }}</span>
                                         </span>
                                     </label>
@@ -115,7 +115,7 @@
 
                                 {% if row.locked_permissions %}
                                 <div class="mt-2">
-                                    <p class="text-12 uppercase tracking-wide mb-1" style="color: var(--text-tertiary);">
+                                    <p class="text-12 mb-1" style="color: var(--text-tertiary);">
                                         Granted by a higher-privileged admin (locked)
                                     </p>
                                     <div class="space-y-1.5">
@@ -123,7 +123,7 @@
                                         <label class="flex items-start gap-2 text-14 px-2 py-1.5 rounded-control opacity-60 cursor-not-allowed"
                                                style="background: var(--surface-1, var(--canvas)); border: 1px solid var(--border);">
                                             <input type="checkbox" checked disabled class="w-4 h-4 mt-0.5">
-                                            <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ perm }}</span>
+                                            <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ perm }}</span>
                                         </label>
                                         {% endfor %}
                                     </div>
@@ -141,7 +141,7 @@
                                            style="background: var(--surface-1, var(--canvas)); border: 1px solid var(--border);">
                                         <input type="checkbox" name="social_account_ids" value="{{ sa.id }}"
                                                class="w-4 h-4"{% if checked %} checked{% endif %}>
-                                        <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
+                                        <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
                                         <span style="color: var(--text-primary);">{{ sa.account_name }}</span>
                                     </label>
                                     {% endfor %}
@@ -171,12 +171,12 @@
 
                         <div class="flex items-center justify-end gap-3 px-6 pt-5 pb-6 flex-shrink-0">
                             <button type="button" @click="showEditModal = false"
-                                    class="btn-neutral px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-neutral px-4 py-2 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--neutral-100); color: var(--text-primary);">
                                 Cancel
                             </button>
                             <button type="submit"
-                                    class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--primary); color: var(--on-accent);">
                                 Save changes
                             </button>
@@ -201,7 +201,7 @@
     <div x-data="{ showRevokeModal: false }">
         <button type="button"
                 @click="showRevokeModal = true"
-                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                class="btn-neutral px-4 py-1.5 text-12 font-medium rounded-full cursor-pointer whitespace-nowrap"
                 style="background: var(--error-soft, var(--danger-soft)); color: var(--error-700, var(--danger));">
             Revoke
         </button>
@@ -234,12 +234,12 @@
                           class="flex items-center justify-end gap-3 px-6 pt-5 pb-6">
                         {% csrf_token %}
                         <button type="button" @click="showRevokeModal = false"
-                                class="btn-neutral px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="btn-neutral px-4 py-2 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
                         <button type="submit"
-                                class="px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--error-700, var(--danger)); color: var(--on-accent);">
                             Revoke key
                         </button>

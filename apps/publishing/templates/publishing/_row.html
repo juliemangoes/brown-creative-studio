@@ -1,24 +1,20 @@
 {% load ds %}
-<li class="px-5 py-3 flex flex-wrap items-start justify-between gap-3">
+<li class="work-row">
     <div class="min-w-0">
-        {% if all_clients %}<p class="meta">{{ pp.post.workspace.name }}</p>{% endif %}
-        <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="text-14 font-medium link">{{ pp.post.title|default:"Untitled post" }}</a>
-        <p class="meta">{{ pp.social_account.get_platform_display }} · {{ pp.social_account.account_name }}
-            {% if key == "published" %} · published {{ pp.published_at|date:"D j M, H:i" }}{% elif pp.due %} · {{ pp.due|date:"D j M, H:i" }}{% endif %}
-            {% if key == "manual_action" and pp.task %} · {% if pp.task.assignee %}{{ pp.task.assignee.name|default:pp.task.assignee.email }}{% else %}nobody assigned{% endif %}{% endif %}
-        </p>
-        {% if key == "failed" or key == "manual_action" %}{% if pp.publish_error %}<p class="text-14 {% if key == 'failed' %}text-danger{% else %}text-ink-muted{% endif %} mt-1">{{ pp.publish_error }}</p>{% endif %}{% endif %}
-        {% if pp.live_url %}<p class="text-14 mt-1"><a href="{{ pp.live_url }}" class="link" target="_blank" rel="noopener noreferrer">View the live post<span class="sr-only"> (opens in a new tab)</span></a></p>{% endif %}
+        <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="work-title">{{ pp.post.title|default:"Untitled post" }}</a>
+        <p class="meta">{% if all_clients %}{{ pp.post.workspace.name }}, {% endif %}{{ pp.social_account.get_platform_display }}</p>
+        {% if key == "failed" or key == "manual_action" %}{% if pp.publish_error %}<p class="text-13 {% if key == 'failed' %}text-danger{% else %}text-ink-muted{% endif %} mt-1">{{ pp.publish_error }}</p>{% endif %}{% endif %}
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-        {% status "post" pp.status %}
+    <p class="text-13 tabular-nums">{% if key == "published" %}{{ pp.published_at|date:"D j M, H:i" }}{% elif pp.due %}{{ pp.due|date:"D j M, H:i" }}{% endif %}</p>
+    <div class="text-13">{% if key == "published" and pp.live_url %}<a href="{{ pp.live_url }}" class="link" target="_blank" rel="noopener noreferrer">View live<span class="sr-only"> {{ pp.post.title }} (opens in a new tab)</span></a>{% elif key == "manual_action" and pp.task %}{% if pp.task.assignee %}{{ pp.task.assignee.name|default:pp.task.assignee.email }}{% else %}Nobody assigned{% endif %}{% elif key != "published" and key != "failed" %}{% status "post" pp.status %}{% endif %}</div>
+    <div class="btn-cell">
         {% if key == "manual_action" and pp.task %}
         <a href="{% url 'publishing:task' workspace_id=pp.post.workspace_id task_id=pp.task.id %}" class="btn btn-secondary btn-sm">Post it</a>
         {% endif %}
         {% if key == "failed" and can_act %}
         <div x-data="{ open: false }" class="relative">
             <button type="button" class="btn btn-secondary btn-sm" @click="open = !open" :aria-expanded="open.toString()">Fix</button>
-            <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 z-20 mt-2 w-80 panel panel-body space-y-4 shadow-raised">
+            <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 z-20 mt-2 w-80 menu p-4 space-y-4">
                 <form method="post" action="{% url 'publishing:retry' workspace_id=pp.post.workspace_id platform_post_id=pp.id %}" class="space-y-2">
                     {% csrf_token %}
                     {% if pp.outcome_unknown %}

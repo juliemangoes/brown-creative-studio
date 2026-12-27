@@ -14,16 +14,12 @@
 </head>
 <body>
 <main class="auth-bg min-h-screen flex items-center justify-center py-12 px-4" style="font-family: var(--font-body);">
-    <div class="w-full max-w-md px-4">
-        <!-- Logo & Header -->
-        <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-12 h-12 mb-4">
-                <span class="wordmark text-24">{{ SITE_NAME }}</span>
-            </div>
-            <h1 class="text-24 font-bold tracking-tight" style="color: var(--text-primary);">
+    <div class="w-full">
+            <div class="mb-8">
+            <h1 class="page-title">
                 Almost there
             </h1>
-            <p class="text-14 mt-1" style="color: var(--text-secondary);">
+            <p class="text-ink-muted mt-3">
                 Please review and accept our terms to continue
             </p>
         </div>
@@ -68,8 +64,8 @@
         </div>
 
         <!-- Sign out link -->
-        <p class="text-center text-14 mt-6" style="color: var(--text-secondary);">
-            <a href="{% url 'accounts:logout' %}" class="font-semibold hover:underline" style="color: var(--primary);">Sign out</a>
+        <p class="text-14 text-ink-muted mt-8">
+            <a href="{% url 'accounts:logout' %}" class="link">Sign out</a>
         </p>
     </div>
 </main>

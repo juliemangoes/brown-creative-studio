@@ -9,6 +9,97 @@ live in new Django apps and new files; those are listed per entry but need no
 merge care. See [docs/fork/README.md](docs/fork/README.md) for the working rules
 and the upstream merge procedure.
 
+## 2026-12-27 · Interface rework: browns, cards and a top bar
+
+The owner asked for a much more modern interface, chose a card dashboard as the
+reference, and asked for browns with an orange accent. Rules and tokens are in
+[docs/fork/design-system.md](docs/fork/design-system.md). Views and permissions are
+unchanged except where listed.
+
+### Upstream files changed by hand
+
+| File | Change | Reason |
+|---|---|---|
+| `theme/static_src/src/styles.css` | New palette for both themes, `--highlight`, `--chart*`, `--sky-*`; Hanken Grotesk as the only family (Geist removed); 12 px and 20 px radii, pills; no card shadows; the shell (`.topbar`, `.nav-pill`, `.drawer`, `.subnav`, `.page`). The unused `--brand-*` colour scale is gone. | New look. |
+| `templates/base.html` | The side rail is replaced by a top bar and, below 1280 px, a drawer; `block sidebar_nav` now holds the settings pages list beside the content; the analytics chart reads `--chart`. | New shell. |
+| `templates/layouts/settings.html`, `workspace_settings.html` | The pages list is a labelled `<nav>` with `aria-current`. | New shell, accessibility. |
+| `templates/client_portal/portal_base.html`, `_nav.html`, `dashboard.html`, `approval_queue.html`, `_client_card.html`, `_notice.html` | Top bar with the main sections and More, a phone menu (`_menu_button.html`), a card layout; Home greets the client by first name. | New look. |
+| `apps/client_portal/views.py` | `first_name` in the dashboard context. | The greeting. |
+| `templates/calendar/*`, `templates/composer/*`, `templates/inbox/*`, `templates/media_library/*`, `templates/analytics/*`, `templates/account/*`, `templates/accounts/*`, `templates/organizations/*`, `templates/workspaces/*`, `templates/members/*`, `templates/api_keys/*`, `templates/notifications/*`, `templates/social_accounts/*`, `templates/intelligence/*`, `templates/approvals/*`, `templates/onboarding/partials/_checklist.html`, `templates/settings_manager/index.html`, `templates/allauth/elements/h1.html` | Classes only: ruled sections became cards, buttons and tabs became pills, plainer labels in sentence case. `media_library/library_index.html` extends `base.html` (it is not a settings page) and gains a heading. Missing accessible names added in the composer. | New look. |
+| `apps/approvals/templatetags/approval_extras.py` | The status badge returns a tone for the shared `.status` class instead of four colours. | One status style. |
+| `apps/composer/views.py` | Sentence-case default idea columns ("To do", "In progress") and a plainer first idea. Existing boards keep their names. | Copy. |
+| `apps/calendar/views.py`, `templates/calendar/calendar.html`, `templates/calendar/partials/{month_grid,week_grid,day_grid,publish_calendar_shell,publish_list_shell}.html` | On phones the grids give way to a small month of dots and a day-by-day list (`agenda` in the context); filters fold. The queries are the same. | The grid could not be read on a phone. |
+| `templates/inbox/partials/_filter_bar.html`, `templates/media_library/library_index.html` | Filters fold behind one button on phones. | Calmer phone screens. |
+| `templates/analytics/*`, `templates/accounts/*`, `templates/api_keys/*`, `templates/notifications/*`, `templates/workspaces/*`, `templates/organizations/*`, `templates/social_accounts/*`, `templates/inbox/*`, `templates/members/*`, `templates/composer/*`, `templates/client_portal/*` | Explanatory paragraphs removed or cut to one line. Consequences, privacy and legal lines and platform disclosures stay. | The owner asked for far less text. |
+| `templates/approvals/partials/comment_list.html` | A `{# #}` comment over several lines was printed on the page; it is now `{% comment %}`. | Bug. |
+| `templates/base.html`, `templates/client_portal/portal_base.html`, `templates/client_portal/_menu_button.html` | On phones a bar along the bottom (`studio/shell/_bottom_bar.html`, `client_portal/_bottom_bar.html`) replaces the footer; the Source code link moves into its menu. `viewport-fit=cover` for the safe area. | The owner asked for a bottom navigation bar. |
+| `templates/composer/compose.html`, `templates/calendar/calendar.html`, `templates/calendar/partials/{publish_approvals,publish_calendar_shell,publish_list_shell}.html`, `templates/media_library/library_index.html`, `templates/approvals/partials/_toasts.html` | Floating buttons and messages sit above the bar, full-height pages scroll under it, and the composer has no bar. | The same. |
+| `static/favicon/site.webmanifest` | Colours follow the palette. | Matches the app. |
+| `apps/client_portal/decorators.py` | `portal_auth_required` runs the view in the client's time zone. | Bug: the portal calendar and other times read in UTC, so a 17:00 post showed as 23:00. |
+| `templates/base.html`, `templates/client_portal/portal_base.html` | Load `static/js/tabs.js` (the current tab scrolls into view, hidden ones fade); the accounts chart labels days as "18 Dec". | Final interface pass. |
+| `apps/analytics/templatetags/analytics_extras.py`, `templates/analytics/_post_table.html` | `short_date` filter for the post dates. | Dates read "2026-12-18". |
+| `templates/calendar/calendar.html`, `templates/calendar/partials/{month_grid,publish_calendar_shell}.html` | The month fills its card; the status mark on a post is straight. | Final interface pass. |
+| `templates/inbox/feed.html`, `templates/media_library/_asset_card.html`, `templates/workspaces/settings.html`, `templates/approvals/partials/_approval_row.html` | Rows that wrapped badly on phones, and rows that did not line up. | The same. |
+
+Fork files changed: `components.css` (rewritten), the shell partials (`_rail_*` deleted;
+`_topbar.html`, `_nav_item.html`, `_drawer.html`, `_account_menu.html` added), every fork
+template (cards, one 12 px gap, full width), `apps/studio/navigation.py` (`TOP`,
+`DRAWER_GROUPS`), `apps/studio/portal.py` (`TOP`), Today (greeting, next post, figures,
+one row per post with a publishing problem, which is also how it is now counted), and
+`apps/reports/presentation.py` (`areas`, the fill under a chart line). Scrolling tables
+can be focused from the keyboard. New Spanish portal strings are translated.
+`static/fonts/geist/` is deleted and `static/fonts/hanken-grotesk/` (OFL) added. The phone calendar is
+`apps/planning/agenda.py` and `planning/_phone_calendar.html`. Results: one leading figure with its chart,
+what is missing named once, definitions under "About these figures"; the report's platform tables fit a
+phone (their numbers were cut off). Research: a board that draws each
+recommendation from its own figures (`apps/research/board.py`; the new `ResearchItem.display`, migration
+`research.0002`), with the evidence on the other side of the card, and shorter sentences in new briefs.
+Page titles are bold. Final pass: titles sit at one height on every page (`.page-head`), tables become
+short entries on phones (`.table-stack`), empty choices in forms say "Not set" or "Choose"
+(`apps/clients/forms.py`), a chart covers only the days that have figures, percentages in goals carry
+their sign, Today is a third shorter on phones with what needs attention first (long lists show three rows), and a credit note no longer offers "Record a payment". The Plan's warnings are one row per post (`Warning.subject`).
+
+### Today's figures (`apps/studio`, fork only)
+
+- Each figure is a link with its name above the number and what it counts below it.
+
+### Shot lists (`apps/shoots`, fork only)
+
+- A shot has a type (A-roll, B-roll, voice-over, sound, photo), framing, movement, orientation, who is in
+  it, what is said, props, clip length and time to film (migration `shoots.0002`). The planning logic is
+  in `apps/shoots/shotlist.py`: starter sets for a post, what a post still misses, the day's time against
+  the booking, filming order by place, and the packing list.
+- On-set mode opens the next shot, works through the list by place, has a teleprompter, and takes clip
+  numbers, which match the camera's own files on upload. Voice-overs can be recorded later.
+- Script lines reach the call sheet only when `Shoot.share_script` is on. Notes, props and clip numbers never do.
+- `.side-panel` now sits above its backdrop: every side panel in the app was drawn under the dimming.
+
+### New page
+
+- `/approvals/` (`studio:approvals`): everything waiting for approval across the clients a
+  person works on as studio staff. Client users are sent to the portal. Before this, the
+  Approvals section needed a client to be chosen first.
+
+### Behaviour changes to watch on upstream merges
+
+- `apply_design_tokens` no longer turns pill-shaped buttons into square ones; upstream's
+  `rounded-full` buttons are kept.
+- Upstream markup for the side navigation has no place to go: move new links into
+  `apps/studio/navigation.py`.
+
+### Changed test expectations
+
+- `apps/design_system/tests/test_tokens.py`: the new anchor colours, and more pairs checked
+  (text on the highlight and on each colour of the glow). All contrast limits are unchanged.
+- `apps/design_system/tests/test_codemod.py`: pills stay pills.
+- `apps/studio/tests/test_shell.py`: sections are found by `data-section` in the top bar;
+  Approvals now opens without a client.
+- `apps/studio/tests/test_today.py`, `test_languages.py`, `apps/reports/tests/test_reports.py`,
+  `apps/planning/tests/test_planning.py`, `apps/shoots/tests/test_shoots.py`: reworded copy.
+- `apps/composer/tests/test_proposed_publish_at.py` ("1 Sep, 09:00"),
+  `apps/social_accounts/tests/test_views.py` ("Connect a platform"),
+  `apps/intelligence/tests/test_discard_checkout.py` ("Discard checkout session"): reworded copy.
+
 ## 2026-11-25 · Phase 8: intelligence
 
 ### Upstream files changed by hand

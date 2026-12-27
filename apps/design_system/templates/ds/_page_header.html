@@ -3,7 +3,7 @@ Page header: optional eyebrow (usually the client), the title in the display fac
 description, and at most one primary action. Secondary actions go in the page body.
   {% include "ds/_page_header.html" with eyebrow=workspace.name title="Calendar" description="…" action_url=… action_label="New post" %}
 {% endcomment %}
-<header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+<header class="page-head">
     <div class="min-w-0">
         {% if eyebrow %}<p class="meta mb-1">{{ eyebrow }}</p>{% endif %}
         <h1 class="page-title">{{ title }}</h1>

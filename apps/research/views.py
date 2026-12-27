@@ -20,7 +20,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from apps.audit.services import record
 from apps.clients.forms import _style
 from apps.members.decorators import require_permission
-from apps.research import services, sources
+from apps.research import board, services, sources
 from apps.research.models import ResearchBrief, ResearchItem, ResearchProfile, SwipeItem
 from apps.studio.decorators import in_local_time, in_studio_time, studio_staff_required
 from apps.studio.permissions import workspace_permission
@@ -58,14 +58,17 @@ def all_clients(request):
 
 def _brief_context(request, brief):
     items = list(brief.items.select_related("idea", "post")) if brief else []
-    groups = [(value, label, [i for i in items if i.group == value]) for value, label in ResearchItem.Group.choices]
+    track = services.track_record(request.workspace)
+    record = track[:-1]  # the last row counts hypotheses again, so the total leaves it out
     return {
         "brief": brief,
-        "groups": groups,
+        "tiles": board.build(items, timezone.localdate()),
         "previous": ResearchBrief.objects.filter(workspace=request.workspace).exclude(pk=getattr(brief, "pk", None))[
             :8
         ],
-        "track": services.track_record(request.workspace),
+        "track": track,
+        "judged": sum(r["judged"] for r in record),
+        "above": sum(r["above"] for r in record),
         "can_manage": _can_manage(request),
         "creative_center": sources.CREATIVE_CENTER_URL,
         "source_label": sources.source().label,
@@ -175,7 +178,7 @@ def profile(request, workspace_id):
 class SwipeForm(forms.ModelForm):
     class Meta:
         model = SwipeItem
-        fields = ["title", "kind", "whose", "url", "platform", "account", "source_name", "observed_on", "format", "hook",
+        fields = ["title", "url", "kind", "whose", "account", "hook", "platform", "source_name", "observed_on", "format",
                   "metric_note", "expires_on", "notes"]  # fmt: skip
         widgets = {
             "observed_on": forms.DateInput(attrs={"type": "date"}),
@@ -184,6 +187,13 @@ class SwipeForm(forms.ModelForm):
         }
         labels = {"whose": "From", "observed_on": "Seen on", "expires_on": "Likely over by", "metric_note": "What it showed",
                   "source_name": "Found on", "url": "Link"}  # fmt: skip
+
+    def main_fields(self):
+        """What is worth asking every time; the rest waits behind "More details"."""
+        return list(self)[:6]
+
+    def more_fields(self):
+        return list(self)[6:]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

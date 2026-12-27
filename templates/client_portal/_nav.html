@@ -1,0 +1,29 @@
+{% load i18n %}{# Brown Creative Studio (CHANGES.md): the portal's sections. Sections from the fork's apps come from apps.studio.portal. #}
+{# `where` is "bar" (wide screens: the main sections, the rest under More) or "menu" (phones: every section). #}
+{% with here=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+{% if where == "bar" %}
+<ul>
+    <li><a href="{% url 'client_portal:dashboard' %}" class="nav-item{% if ns == 'client_portal' and here == 'dashboard' %} active{% endif %}"{% if ns == 'client_portal' and here == 'dashboard' %} aria-current="page"{% endif %}>{% translate "Home" %}</a></li>
+    <li><a href="{% url 'client_portal:approval_queue' %}" class="nav-item{% if ns == 'client_portal' and here == 'approval_queue' %} active{% endif %}"{% if ns == 'client_portal' and here == 'approval_queue' %} aria-current="page"{% endif %}>{% translate "Approvals" %}</a></li>
+    {% for section in portal_top %}<li><a href="{{ section.url }}" class="nav-item{% if section.active %} active{% endif %}"{% if section.active %} aria-current="page"{% endif %}>{{ section.label }}</a></li>{% endfor %}
+</ul>
+<div class="relative" x-data="{ open: false }" @keydown.escape="open = false; $refs.more.focus()">
+    <button type="button" x-ref="more" class="nav-item{% for section in portal_more %}{% if section.active %} active{% endif %}{% endfor %}{% if ns == 'client_portal' %}{% if here == 'published' or here == 'activity' %} active{% endif %}{% endif %}" @click="open = !open" :aria-expanded="open" aria-haspopup="true">
+        {% translate "More" %}{% include "studio/shell/_icon.html" with name="chevron" %}
+    </button>
+    <ul x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute right-0 top-full mt-2 z-50">
+        {% for section in portal_more %}<li><a href="{{ section.url }}" class="menu-item"{% if section.active %} aria-current="page"{% endif %}>{{ section.label }}</a></li>{% endfor %}
+        <li><a href="{% url 'client_portal:published' %}" class="menu-item"{% if ns == 'client_portal' and here == 'published' %} aria-current="page"{% endif %}>{% translate "Published" %}</a></li>
+        <li><a href="{% url 'client_portal:activity' %}" class="menu-item"{% if ns == 'client_portal' and here == 'activity' %} aria-current="page"{% endif %}>{% translate "Activity" %}</a></li>
+    </ul>
+</div>
+{% else %}
+<ul>
+    <li><a href="{% url 'client_portal:dashboard' %}" class="sidebar-nav-item"{% if ns == 'client_portal' and here == 'dashboard' %} aria-current="page"{% endif %}>{% translate "Home" %}</a></li>
+    <li><a href="{% url 'client_portal:approval_queue' %}" class="sidebar-nav-item"{% if ns == 'client_portal' and here == 'approval_queue' %} aria-current="page"{% endif %}>{% translate "Approvals" %}</a></li>
+    {% for section in portal_sections %}<li><a href="{{ section.url }}" class="sidebar-nav-item"{% if section.active %} aria-current="page"{% endif %}>{{ section.label }}</a></li>{% endfor %}
+    <li><a href="{% url 'client_portal:published' %}" class="sidebar-nav-item"{% if ns == 'client_portal' and here == 'published' %} aria-current="page"{% endif %}>{% translate "Published" %}</a></li>
+    <li><a href="{% url 'client_portal:activity' %}" class="sidebar-nav-item"{% if ns == 'client_portal' and here == 'activity' %} aria-current="page"{% endif %}>{% translate "Activity" %}</a></li>
+</ul>
+{% endif %}
+{% endwith %}

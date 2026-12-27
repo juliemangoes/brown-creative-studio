@@ -1,9 +1,9 @@
 {% load analytics_extras %}
 <div id="analytics-post-table">
     {# Toolbar #}
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--neutral-100);">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 0 12px;">
         <span style="font-size: 0.8125rem; color: var(--text-secondary);">
-            <strong class="a-mono" style="color: var(--text-primary);">{{ table.total }}</strong> post{{ table.total|pluralize }} ·
+            <strong class="a-mono" style="color: var(--text-primary);">{{ table.total }}</strong> post{{ table.total|pluralize }},
             {% if table.days_filter %}last {{ table.days_filter }} days{% else %}all time{% endif %}
         </span>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -29,7 +29,7 @@
                    hx-get="?range={{ days }}&table_range={{ r }}&type={{ table.type_filter }}&partial=table"
                    hx-target="#analytics-post-table"
                    hx-swap="outerHTML"
-                   class="{% if table.days_filter == r %}active{% endif %}">{{ r }}D</a>
+                   class="{% if table.days_filter == r %}active{% endif %}">{{ r }} days</a>
                 {% endfor %}
                 <a href="?range={{ days }}&table_range=all&type={{ table.type_filter }}"
                    hx-get="?range={{ days }}&table_range=all&type={{ table.type_filter }}&partial=table"
@@ -44,7 +44,7 @@
     <div style="overflow-x: auto;">
         <table class="a-table">
             <thead>
-                <tr style="border-bottom: 1px solid var(--border);">
+                <tr style="border-bottom: 1px solid var(--hairline);">
                     <th class="first">Post</th>
                     {% with toggled_dir=table.toggled_dir %}
                     <th>
@@ -87,7 +87,7 @@
                             <span style="overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;">{{ r.caption|default:"(no caption)" }}</span>
                         </div>
                     </td>
-                    <td style="font-size: 0.75rem; color: var(--text-tertiary);">{{ r.date }}</td>
+                    <td style="font-size: 0.75rem; color: var(--text-tertiary);">{{ r.date|short_date }}</td>
                     {% for ml in table.metric_labels %}
                     <td class="{% if ml.key == table.sort_key %}sort-col{% endif %}">{% if active_account.platform == "youtube" %}{{ r.stats|get_item:ml.key|fmt_metric:ml.kind }}{% else %}{{ r.stats|get_stat:ml.key|fmt_metric:ml.kind }}{% endif %}</td>
                     {% endfor %}
@@ -102,7 +102,7 @@
     </div>
 
     {# Pagination #}
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--neutral-100);">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0;">
         <span class="a-mono" style="font-size: 0.75rem; color: var(--text-tertiary);">
             {{ table.page_from }}–{{ table.page_to }} of {{ table.total }}
         </span>

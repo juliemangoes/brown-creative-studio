@@ -1,8 +1,8 @@
 /* On-set mode service worker (scope /shoots/).
    Network first for on-set pages, falling back to the copy saved on the last visit;
-   cache first for static files. Sync requests are never cached: the page queues
+   the saved copy first for static files, renewed in the background. Sync requests are never cached: the page queues
    changes in browser storage and sends them when the connection returns. */
-const CACHE = 'onset-v1';
+const CACHE = 'onset-v2';
 
 self.addEventListener('install', (event) => { self.skipWaiting(); });
 self.addEventListener('activate', (event) => {
@@ -18,10 +18,16 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/static/')) {
     event.respondWith(
-      caches.open(CACHE).then((cache) => cache.match(request).then((hit) => hit || fetch(request).then((response) => {
-        if (response.ok) cache.put(request, response.clone());
-        return response;
-      })))
+      // The saved copy at once, a fresh one for next time: a new version is never stuck behind an old file.
+      caches.open(CACHE).then((cache) => cache.match(request).then((hit) => {
+        const fresh = fetch(request).then((response) => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        });
+        if (!hit) return fresh;
+        event.waitUntil(fresh.catch(() => {}));
+        return hit;
+      }))
     );
     return;
   }

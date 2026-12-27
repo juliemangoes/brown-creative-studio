@@ -1,24 +1,24 @@
 {% extends "base.html" %}
 {% block title %}Services · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <section class="panel lg:col-span-2" aria-labelledby="services-title">
             <div class="panel-header">
                 <h2 id="services-title" class="section-title">Services</h2>
                 {% if can_edit %}<button type="button" class="btn btn-secondary btn-sm" @click="panel = 'service'">Add or change a service</button>{% endif %}
             </div>
             {% if services %}
-            <div class="overflow-x-auto">
-                <table class="table">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Services">
+                <table class="table table-stack">
                     <thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Dates</th><th scope="col">Notes</th></tr></thead>
                     <tbody>
                         {% for service in services %}
                         <tr>
                             <td class="font-medium">{{ service.get_kind_display }}</td>
-                            <td><span class="status {% if service.status == 'active' %}status-success{% elif service.status == 'paused' %}status-warning{% elif service.status == 'proposed' %}status-info{% else %}status-neutral{% endif %}">{{ service.get_status_display }}</span></td>
+                            <td data-cell="end"><span class="status {% if service.status == 'active' %}status-success{% elif service.status == 'paused' %}status-warning{% elif service.status == 'proposed' %}status-info{% else %}status-neutral{% endif %}">{{ service.get_status_display }}</span></td>
                             <td class="text-14 tabular-nums">{% if service.started_on %}{{ service.started_on|date:"j M Y" }}{% else %}<span class="text-ink-muted">Not started</span>{% endif %}{% if service.ended_on %} – {{ service.ended_on|date:"j M Y" }}{% endif %}</td>
                             <td class="text-14 text-ink-muted">{{ service.notes|truncatechars:80 }}</td>
                         </tr>
@@ -32,10 +32,10 @@
         </section>
 
         <section class="panel panel-body" aria-labelledby="retainer-title">
-            <div class="flex items-center justify-between mb-3"><h2 id="retainer-title" class="section-title">Retainer</h2>{% if can_edit %}<button type="button" class="btn btn-quiet btn-sm" @click="panel = 'retainer'">{% if retainer %}Edit{% else %}Set up{% endif %}</button>{% endif %}</div>
+            <div class="flex items-center justify-between mb-3"><h2 id="retainer-title" class="section-title">Retainer</h2>{% if can_edit %}<button type="button" class="btn btn-secondary btn-sm" @click="panel = 'retainer'">{% if retainer %}Edit{% else %}Set up{% endif %}</button>{% endif %}</div>
             {% if retainer %}
             <p class="text-14 font-medium">{{ retainer.name }}</p>
-            <p class="text-24 font-semibold tabular-nums mt-1">{{ retainer.currency }} {{ retainer.monthly_fee|floatformat:"2g" }} <span class="text-14 font-normal text-ink-muted">a month</span></p>
+            <p class="stat-value mt-1">{{ retainer.currency }} {{ retainer.monthly_fee|floatformat:"2g" }} <span class="text-14 font-normal text-ink-muted">a month</span></p>
             <dl class="mt-4 grid grid-cols-2 gap-3 text-13">
                 <div><dt class="text-ink-muted">Posts</dt><dd class="tabular-nums">{{ retainer.posts_per_month }} a month</dd></div>
                 <div><dt class="text-ink-muted">Reels</dt><dd class="tabular-nums">{{ retainer.reels_per_month }} a month</dd></div>
@@ -46,7 +46,7 @@
             </dl>
             {% if retainer.scope_notes %}<p class="text-14 text-ink-muted mt-4 whitespace-pre-line">{{ retainer.scope_notes }}</p>{% endif %}
             {% else %}
-            <p class="text-14 text-ink-muted">No retainer. The content runway on Today assumes 12 posts a month until one is set.</p>
+            <p class="text-14 text-ink-muted">No retainer yet.</p>
             {% endif %}
         </section>
     </div>

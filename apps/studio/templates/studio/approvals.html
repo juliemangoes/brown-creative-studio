@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load ds %}
+{% block title %}Approvals · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<header class="page-head">
+    <div>
+        <h1 class="page-title">Approvals</h1>
+        <p class="meta-lead">{% if total %}{{ total }} waiting.{% else %}Nothing is waiting.{% endif %} Times are in {{ studio_tz }}.</p>
+    </div>
+</header>
+{% if not total %}
+{% include "ds/_state.html" with kind="empty" title="Nothing waiting for approval" body="All caught up." %}
+{% else %}
+<div class="cards lg:grid-cols-2">
+    {% for column in columns %}
+    <section class="panel" aria-labelledby="col-{{ forloop.counter }}">
+        <div class="panel-header"><h2 id="col-{{ forloop.counter }}" class="section-title">{{ column.title }}</h2><span class="chip">{{ column.items|length }}</span></div>
+        {% if column.items %}
+        <ul class="slots">
+            {% for item in column.items %}
+            <li class="slot" data-tone="{% tone item.workspace.name %}">
+                <span>{% if item.due %}<time class="block text-14 font-medium tabular-nums" datetime="{{ item.due|date:'c' }}">{{ item.due|date:"H:i" }}</time><span class="meta">{{ item.due|date:"D j M" }}</span>{% else %}<span class="meta">No date set</span>{% endif %}</span>
+                <span class="slot-bar" aria-hidden="true"></span>
+                <span class="min-w-0"><a href="{{ item.edit_url }}" class="slot-title block hover:underline">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:80 }}</a><span class="meta">{{ item.workspace.name }}{% if item.platforms %}, {{ item.platforms|join:" and " }}{% endif %}</span></span>
+                <span class="slot-end">{% if item.overdue %}<span class="status status-danger">Late</span>{% endif %}<a href="{{ item.review_url }}" class="btn btn-secondary btn-sm">Review<span class="sr-only"> {{ item.post.title|default:"post" }}</span></a></span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}<p class="row text-14 text-ink-muted">Nothing here.</p>{% endif %}
+    </section>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -6,7 +6,7 @@
     </p>
     {% if can_manage_billing %}
       <a href="{% url 'intelligence:subscribe' org_id=organization.id %}"
-         class="inline-flex items-center px-6 py-2 text-14 font-semibold text-on-accent bg-accent rounded-control hover:bg-accent-hover cursor-pointer">
+         class="inline-flex items-center px-6 py-2 text-14 font-semibold text-on-accent bg-accent rounded-full hover:bg-accent-hover cursor-pointer">
         Resubscribe →
       </a>
     {% endif %}

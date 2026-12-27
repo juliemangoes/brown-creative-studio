@@ -13,7 +13,7 @@
     <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary, var(--text-primary));">No media matches your search</h3>
     <p class="text-14 mb-4" style="color: var(--text-secondary, var(--text-secondary));">Try adjusting your search terms or filters.</p>
     <a href="{% url 'media_library:index' workspace_id=workspace.id %}"
-       class="btn-surface-1 inline-flex items-center gap-1.5 px-4 py-2 text-14 font-semibold rounded-control border transition-colors"
+       class="btn-surface-1 inline-flex items-center gap-1.5 px-4 py-2 text-14 font-semibold rounded-full border transition-colors"
        style="border-color: var(--border, var(--hairline)); color: var(--text-secondary, var(--text-secondary));">
       Clear search
     </a>
@@ -21,7 +21,7 @@
     <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary, var(--text-primary));">No media uploaded yet</h3>
     <p class="text-14 max-w-xs mb-5" style="color: var(--text-secondary, var(--text-secondary));">Upload images and videos to organize and reuse across your posts.</p>
     <button @click="$refs.fileInput.click()"
-            class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
+            class="btn btn-secondary">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
       Upload media
     </button>

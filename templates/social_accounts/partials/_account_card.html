@@ -40,7 +40,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
             {% if account.needs_reconnect %}
             <form method="post" action="{% url 'social_accounts:reconnect' workspace_id=workspace_id account_id=account.id %}">
                 {% csrf_token %}
-                <button type="submit" class="inline-flex items-center px-3 py-1.5 text-12 font-semibold text-accent bg-accent-soft rounded-control hover:bg-accent-soft transition-colors">
+                <button type="submit" class="inline-flex items-center px-3 py-1.5 text-12 font-semibold text-accent bg-accent-soft rounded-full hover:bg-accent-soft transition-colors">
                     Reconnect
                 </button>
             </form>
@@ -82,7 +82,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
                     {% endif %}
                 </p>
                 <div class="flex gap-2 justify-end">
-                    <button @click="confirmDisconnect = false" class="px-3 py-1.5 text-12 font-semibold text-ink-muted bg-sunken rounded-control hover:bg-hairline transition-colors cursor-pointer">Cancel</button>
+                    <button @click="confirmDisconnect = false" class="px-3 py-1.5 text-12 font-semibold text-ink-muted bg-sunken rounded-full hover:bg-hairline transition-colors cursor-pointer">Cancel</button>
                     <form method="post"
                           action="{% url 'social_accounts:disconnect' workspace_id=workspace_id account_id=account.id %}"
                           hx-post="{% url 'social_accounts:disconnect' workspace_id=workspace_id account_id=account.id %}"
@@ -92,7 +92,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
                           @submit="disconnecting = true"
                           @htmx:after-request.camel="disconnecting = false">
                         {% csrf_token %}
-                        <button type="submit" :disabled="disconnecting" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-on-accent bg-danger rounded-control hover:bg-danger transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <button type="submit" :disabled="disconnecting" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-on-accent bg-danger rounded-full hover:bg-danger transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             <svg x-show="disconnecting" class="animate-spin h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                             <span x-text="disconnecting ? 'Disconnecting…' : 'Disconnect'">Disconnect</span>
                         </button>
@@ -156,7 +156,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
             {% if webhook_warning.needs_reconnect %}
             <form method="post" action="{% url 'social_accounts:reconnect' workspace_id=workspace_id account_id=account.id %}">
                 {% csrf_token %}
-                <button type="submit" class="inline-flex flex-shrink-0 items-center whitespace-nowrap px-3 py-1.5 text-12 font-semibold text-warning bg-warning-soft rounded-control hover:bg-warning-soft transition-colors cursor-pointer">
+                <button type="submit" class="inline-flex flex-shrink-0 items-center whitespace-nowrap px-3 py-1.5 text-12 font-semibold text-warning bg-warning-soft rounded-full hover:bg-warning-soft transition-colors cursor-pointer">
                     Reconnect
                 </button>
             </form>
@@ -177,7 +177,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
                   @submit="retrying = true"
                   @htmx:after-request.camel="retrying = false">
                 {% csrf_token %}
-                <button type="submit" :disabled="retrying" class="inline-flex flex-shrink-0 items-center whitespace-nowrap gap-1.5 px-3 py-1.5 text-12 font-semibold text-warning bg-warning-soft rounded-control hover:bg-warning-soft transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                <button type="submit" :disabled="retrying" class="inline-flex flex-shrink-0 items-center whitespace-nowrap gap-1.5 px-3 py-1.5 text-12 font-semibold text-warning bg-warning-soft rounded-full hover:bg-warning-soft transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <svg x-show="retrying" x-cloak class="animate-spin h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                     <span x-text="retrying ? 'Trying…' : 'Try again'">Try again</span>
                 </button>
@@ -192,7 +192,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
     {% if account.connection_status == "connected" %}
     <div class="border-t border-hairline mt-4 pt-4">
         <div class="mb-3">
-            <h4 class="text-12 font-semibold text-ink uppercase tracking-wider">Posting Schedule</h4>
+            <h4 class="text-12 font-semibold text-ink">Posting schedule</h4>
             <p class="text-12 text-ink-muted mt-0.5">Set recurring time slots for when queued posts are automatically published.</p>
         </div>
         {% include "social_accounts/partials/_posting_slots_grid.html" with account=account workspace_id=workspace_id %}

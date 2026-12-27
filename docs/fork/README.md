@@ -26,6 +26,7 @@ Made by the studio owner; revisit them here if things change.
 | Date | Decision | Brief said |
 |---|---|---|
 | 2026-11-23 | Modern interface: one sans family, neutral canvas, raised page frame ([design-system.md](design-system.md)). | Editorial direction with a serif display face. |
+| 2026-12-27 | Interface reworked again: tan page, white cards, top bar, browns with an orange accent, after a dashboard the owner picked as a reference. Sans-serif only (Hanken Grotesk), little explanatory text, a quiet phone header. Replaces the 23 November look. | Editorial direction with a serif display face; a side rail. |
 | 2026-11-24 | **No two-factor sign-in** for studio users. BrightBean's unused `totp_secret` field stays as it is. | Require two-factor authentication for studio users. |
 | 2026-11-24 | **No taxes on invoices for now.** The tax rate defaults to 0; set a tax name and rate in Billing settings when the studio starts charging one. | (Taxes supported; rate not given.) |
 | 2026-11-24 | **Bank transfer only.** Clients pay by online bank transfer and upload the receipt; no card provider (`BILLING_PAYMENT_PROVIDER=none`). The mock card checkout exists only for testing. | Payment provider not chosen; launch with bank transfer and receipts. |

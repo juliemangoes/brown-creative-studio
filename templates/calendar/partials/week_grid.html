@@ -4,13 +4,14 @@ Context: week_days, week_slots, workspace.
 {% endcomment %}
 {% load planning %}
 
-<div class="bg-surface overflow-auto" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both; max-height: calc(100vh - 200px);">
+{% include "planning/_phone_calendar.html" %}
+<div class="bg-surface overflow-auto max-sm:hidden" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both; max-height: calc(100vh - 200px);">
     <!-- Day headers -->
     <div class="grid grid-cols-[72px_repeat(7,minmax(0,1fr))] border-b border-hairline sticky top-0 bg-surface z-10">
         <div class="border-r border-hairline"></div>
         {% for day in week_days %}
         <div class="px-2 py-2 text-center border-r border-hairline last:border-r-0 {% if day == today %}bg-accent-soft{% endif %}">
-            <div class="text-12 font-semibold text-ink-muted uppercase">{{ day|date:"D" }}</div>
+            <div class="text-12 font-semibold text-ink-muted">{{ day|date:"D" }}</div>
             <div class="text-14 font-semibold {% if day == today %}text-accent{% else %}text-ink{% endif %}">{{ day.day }}</div>
         </div>
         {% endfor %}

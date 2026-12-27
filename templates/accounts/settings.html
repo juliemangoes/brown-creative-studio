@@ -1,8 +1,8 @@
 {% extends "layouts/settings.html" %}
 {% block title %}Profile - Settings · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-2xl">
-    <h2 class="text-20 font-semibold mb-8" style="color: var(--text-primary);">Profile</h2>
+<h2 class="page-title mb-3">Profile</h2>
+<div class="panel panel-body max-w-3xl">
 
     <!-- Photo section -->
     <form method="POST" enctype="multipart/form-data" x-data="{
@@ -37,14 +37,14 @@
 
                 <div>
                     <p class="text-14 font-semibold" style="color: var(--text-primary);">Photo</p>
-                    <p class="text-12 mt-0.5" style="color: var(--text-tertiary);">Please choose a photo that is at least 180×180 pixels in size.</p>
+                    <p class="text-12 mt-0.5" style="color: var(--text-tertiary);">At least 180×180 px.</p>
                 </div>
             </div>
 
             <label class="btn-neutral-surface inline-flex items-center gap-2 px-4 py-2 text-14 font-medium rounded-control cursor-pointer transition-colors"
                    style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Upload Photo
+                Upload photo
                 <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" x-ref="avatarInput"
                        @change="if ($el.files[0]) { preview = URL.createObjectURL($el.files[0]); fileName = $el.files[0].name; hasExisting = true; $el.closest('form').requestSubmit(); }">
             </label>
@@ -63,9 +63,9 @@
                        style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
             </div>
             <button type="submit"
-                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-control transition-colors cursor-pointer whitespace-nowrap"
+                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
-                Save Changes
+                Save changes
             </button>
         </div>
     </form>
@@ -101,9 +101,9 @@
             </div>
             <div>
                 <button type="submit"
-                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-control transition-colors cursor-pointer whitespace-nowrap"
+                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap"
                         style="background: var(--neutral-100); color: var(--text-primary);">
-                    Change Password
+                    Change password
                 </button>
             </div>
         </div>
@@ -146,9 +146,9 @@
             </div>
 
             <button type="button" @click="showDeleteModal = true"
-                    class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-control transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
-                Delete Account
+                Delete account
             </button>
         </div>
 
@@ -182,7 +182,7 @@
                     <!-- Footer -->
                     <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                         <button type="button" @click="showDeleteModal = false"
-                                class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer transition-colors"
+                                class="btn-neutral px-5 py-2 text-14 font-medium rounded-full cursor-pointer transition-colors"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
@@ -190,7 +190,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="action" value="delete_account">
                             <button type="submit"
-                                    class="btn-opacity px-5 py-2 text-14 font-semibold rounded-control cursor-pointer transition-colors whitespace-nowrap"
+                                    class="btn-opacity px-5 py-2 text-14 font-semibold rounded-full cursor-pointer transition-colors whitespace-nowrap"
                                     style="background: var(--error-500, var(--danger)); color: var(--on-accent);">
                                 Yes, delete my account
                             </button>

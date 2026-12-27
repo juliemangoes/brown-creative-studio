@@ -6,9 +6,9 @@
     <div class="mb-8">
         <a href="{% url 'social_accounts:list' workspace_id=workspace_id %}" class="inline-flex items-center gap-1.5 text-14 text-ink-muted hover:text-ink transition-colors mb-4">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            Back to Social Accounts
+            Back to social accounts
         </a>
-        <h2 class="text-20 font-semibold text-ink">Connect a Platform</h2>
+        <h2 class="page-title">Connect a platform</h2>
         <p class="text-14 text-ink-muted mt-1">Select a platform to connect your social media account.</p>
     </div>
 
@@ -69,7 +69,7 @@
             <form method="post" action="{% url 'social_accounts:connect' workspace_id=workspace_id %}" class="mt-4">
                 {% csrf_token %}
                 <input type="hidden" name="platform" value="{{ value }}">
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-1.5 text-12 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-200 cursor-pointer">
+                <button type="submit" class="btn btn-secondary w-full">
                     Connect
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
@@ -77,7 +77,7 @@
             {% else %}
             <div class="mt-4">
                 <span class="w-full inline-flex items-center justify-center px-4 py-2 text-12 font-semibold text-ink-muted bg-sunken rounded-control cursor-not-allowed">
-                    Not Configured
+                    Not configured
                 </span>
             </div>
             {% endif %}

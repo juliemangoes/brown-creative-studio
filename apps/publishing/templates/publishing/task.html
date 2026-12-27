@@ -2,12 +2,12 @@
 {% load ds %}
 {% block title %}Post by hand · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-4xl mx-auto">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+<div class="w-full">
+    <header class="page-head">
         <div class="min-w-0">
-            <p class="meta mb-1"><a href="{% url 'publishing:client' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Publishing</a></p>
+            <p class="mb-2"><a href="{% url 'publishing:client' workspace_id=workspace.id %}" class="link">Publishing</a></p>
             <h1 class="page-title">Post on {{ pp.social_account.get_platform_display }} by hand</h1>
-            <p class="text-14 text-ink-muted mt-1">{{ pp.post.title|default:"Untitled post" }} · {{ pp.social_account.account_name }}{% if pp.social_account.account_handle %} (@{{ pp.social_account.account_handle }}){% endif %}</p>
+            <p class="text-14 text-ink-muted mt-1">{{ pp.post.title|default:"Untitled post" }}, {{ pp.social_account.account_name }}{% if pp.social_account.account_handle %} (@{{ pp.social_account.account_handle }}){% endif %}</p>
         </div>
         {% status "post" pp.status %}
     </header>
@@ -23,7 +23,7 @@
         <p class="text-14 mt-1">{{ task.cancelled_reason|default:"This post was changed or sent back for review." }} Nothing to post.</p>
     </section>
     {% else %}
-    <p class="panel panel-body text-14 mb-6{% if late %} border-danger{% endif %}">
+    <p class="panel panel-body text-14 mb-3{% if late %} border-danger{% endif %}">
         {% if late %}<span class="font-medium text-danger">Late:</span> it was due{% else %}Due{% endif %}
         <span class="font-medium">{{ task.due_at|date:"l j M, H:i" }}</span> (client time).
         {% if task.reason == "inbox" %}TikTok put this video in the account's inbox: open TikTok on the account's phone, finish the post from the inbox, then paste the link below.{% else %}Download the video, copy the caption, post it from the client's TikTok account, then paste the link below.{% endif %}
@@ -31,7 +31,7 @@
     </p>
     {% endif %}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <section class="panel panel-body space-y-3" aria-labelledby="files-title">
             <h2 id="files-title" class="section-title">1. Video</h2>
             {% for a in attachments %}
@@ -58,7 +58,7 @@
     </div>
 
     {% if task.status == "open" %}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
         <section class="panel panel-body" aria-labelledby="link-title">
             <h2 id="link-title" class="section-title mb-3">3. Paste the live link</h2>
             {% if can_complete %}
@@ -69,7 +69,7 @@
                 <button type="submit" class="btn btn-primary">Mark published</button>
             </form>
             {% else %}
-            <p class="text-14 text-ink-muted">Only the assigned person, or someone who can publish, can mark this posted.</p>
+            <p class="text-14 text-ink-muted">Assigned to someone else.</p>
             {% endif %}
         </section>
         {% if can_reassign %}

@@ -12,7 +12,7 @@ Context: account (with prefetched posting_slots), workspace_id.
      hx-trigger="slotsUpdated[detail.accountId=='{{ account.id }}'] from:body"
      hx-swap="outerHTML">
 
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Posting times">
         <table class="w-full border-collapse">
             <thead>
                 <tr class="border-b border-hairline">

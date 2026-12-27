@@ -59,10 +59,9 @@
                       hx-swap="outerHTML"
                       class="px-3 py-2" style="border-bottom: 1px solid var(--border);">
                     {% csrf_token %}
-                    <label class="text-12 font-medium block mb-1" style="color: var(--text-secondary);">Organization Role</label>
+                    <label class="text-12 font-medium block mb-1" style="color: var(--text-secondary);">Organization role</label>
                     <div class="flex gap-2">
-                        <select name="org_role" class="text-12 flex-1 px-2 py-1 rounded-control border outline-none"
-                                style="border-color: var(--border); background: var(--surface-0); color: var(--text-primary);">
+                        <select name="org_role" class="select flex-1">
                             {% for value, label in org_role_choices %}
                             <option value="{{ value }}" {% if value == member.membership.org_role %}selected{% endif %}>{{ label }}</option>
                             {% endfor %}
@@ -82,7 +81,7 @@
                         hx-swap="innerHTML"
                         class="btn-neutral-surface w-full text-left px-3 py-2 text-14 cursor-pointer transition-colors"
                         style="color: var(--text-primary);">
-                    Manage Workspaces
+                    Manage workspaces
                 </button>
 
                 <!-- Remove Member -->
@@ -94,7 +93,7 @@
                     <button type="submit"
                             class="btn-danger-soft-bg w-full text-left px-3 py-2 text-14 cursor-pointer transition-colors"
                             style="color: var(--danger);">
-                        Remove from Organization
+                        Remove from organization
                     </button>
                 </form>
             </div>

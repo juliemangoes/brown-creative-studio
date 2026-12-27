@@ -2,10 +2,10 @@
 {% load i18n %}
 {% block title %}{% translate "Projects" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-8">
+<div class="space-y-3">
     <header>
-        <h1 class="display-title">{% translate "Projects" %}</h1>
-        <p class="text-ink-muted mt-1">{% translate "Where each piece of work is, and what's coming next." %}</p>
+        <h1 class="page-title">{% translate "Projects" %}</h1>
+        
     </header>
     {% for row in rows %}
     <section class="panel panel-body" aria-labelledby="p-{{ row.project.id }}">

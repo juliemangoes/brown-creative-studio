@@ -1,0 +1,7 @@
+{# Phones: the everyday sections along the bottom, and Menu for the rest (the drawer, which opens as a sheet above it). #}
+<nav class="bottom-bar sm:hidden" aria-label="Main">
+    {% for item in shell_bottom %}<a href="{{ item.url }}" class="bottom-item"{% if item.active %} aria-current="page"{% endif %}><span class="bottom-icon">{% include "studio/shell/_icon.html" with name=item.icon %}</span>{{ item.label }}</a>{% endfor %}
+    <button type="button" class="bottom-item"{% if shell_bottom_other %} data-here="true"{% endif %} @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen" aria-expanded="false" aria-controls="studio-drawer">
+        <span class="bottom-icon">{% include "studio/shell/_icon.html" with name="menu" %}{% if unread_notification_count %}<span class="notice-dot" aria-hidden="true"></span><span class="sr-only">{{ unread_notification_count }} unread notification{{ unread_notification_count|pluralize }}, </span>{% endif %}</span>Menu
+    </button>
+</nav>

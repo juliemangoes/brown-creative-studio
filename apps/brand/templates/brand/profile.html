@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Brand · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ editing: {% if editing %}true{% else %}false{% endif %} }">
+<div class="w-full" x-data="{ editing: {% if editing %}true{% else %}false{% endif %} }">
     {% include "clients/_header.html" %}
     {% include "brand/_tabs.html" %}
 
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <p class="text-14 text-ink-muted max-w-2xl">The brand in one place. Onboarding answers fill it; content planning and drafting read from it{% if brand.is_published %}; the client sees it in their Brand Hub{% endif %}.</p>
+        <p class="text-14 text-ink-muted">{% if brand.is_published %}Shown in the client's Brand Hub{% else %}Not shown to the client yet{% endif %}</p>
         {% if can_manage_brand %}
         <div class="flex items-center gap-2">
             <form method="post" action="{% url 'brand:publish' workspace_id=workspace.id %}">{% csrf_token %}
@@ -22,7 +22,7 @@
     <div x-show="!editing" class="space-y-6">
         <section class="panel panel-body" aria-labelledby="strategy-title">
             <h2 id="strategy-title" class="section-title mb-4">Strategy</h2>
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-3">
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">Purpose</h3><p class="text-14 whitespace-pre-line">{{ brand.purpose|default:"Not written yet." }}</p></div>
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">Positioning</h3><p class="text-14 whitespace-pre-line">{{ brand.positioning|default:"Not written yet." }}</p></div>
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">Values</h3>{% include "brand/_list.html" with items=brand.values %}</div>
@@ -39,7 +39,7 @@
         </section>
         <section class="panel panel-body" aria-labelledby="voice-title">
             <h2 id="voice-title" class="section-title mb-4">Voice and messaging</h2>
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-3">
                 <div class="md:col-span-2"><h3 class="text-13 font-medium text-ink-muted mb-1">Voice and tone</h3><p class="text-14 whitespace-pre-line">{{ brand.voice|default:"Not written yet." }}</p></div>
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">We say</h3>{% include "brand/_list.html" with items=brand.voice_do %}</div>
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">We don't say</h3>{% include "brand/_list.html" with items=brand.voice_dont %}</div>
@@ -50,10 +50,10 @@
         </section>
         <section class="panel panel-body" aria-labelledby="content-title">
             <h2 id="content-title" class="section-title mb-4">Content</h2>
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-3">
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">What they like</h3><p class="text-14 whitespace-pre-line">{{ brand.content_likes|default:"—" }}</p></div>
                 <div><h3 class="text-13 font-medium text-ink-muted mb-1">What to avoid</h3><p class="text-14 whitespace-pre-line">{{ brand.content_avoid|default:"—" }}</p></div>
-                {% if brand.internal_notes %}<div class="md:col-span-2"><h3 class="text-13 font-medium text-ink-muted mb-1">Internal notes <span class="status status-neutral">Internal</span></h3><p class="text-14 whitespace-pre-line">{{ brand.internal_notes }}</p></div>{% endif %}
+                {% if brand.internal_notes %}<div class="md:col-span-2"><h3 class="text-13 font-medium text-ink-muted mb-1">Internal notes <span class="tag">Internal</span></h3><p class="text-14 whitespace-pre-line">{{ brand.internal_notes }}</p></div>{% endif %}
             </div>
         </section>
     </div>

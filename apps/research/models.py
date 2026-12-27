@@ -134,6 +134,8 @@ class ResearchItem(models.Model):
     suggested_hook = models.CharField(max_length=300, blank=True, default="")
     # The pattern the outcome is judged by: {"metric": "engagement", "format": "reel", ...}
     pattern = models.JSONField(default=dict, blank=True)
+    # The observation as figures, so the board can draw it (see ``services``): {"kind": "lift" | "share" | "quote" | "trend", …}
+    display = models.JSONField(default=dict, blank=True)
     warnings = models.JSONField(default=list, blank=True)
     ai_drafted = models.BooleanField(default=False)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.NEW, db_index=True)

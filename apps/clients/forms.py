@@ -1,7 +1,21 @@
 from django import forms
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
 
 from apps.clients.models import ClientProfile, Contact, Retainer, ServiceLine
+
+BLANK = "---------"
+
+
+def _name_blank_choice(field):
+    """Django's row of dashes says nothing: an optional list says "Not set", a required one "Choose"."""
+    name = _("Choose") if field.required else _("Not set")
+    if isinstance(field, forms.ModelChoiceField):
+        if field.empty_label == BLANK:
+            field.empty_label = name
+        return
+    if isinstance(field, forms.ChoiceField):
+        field.choices = [(value, name if text == BLANK else text) for value, text in field.choices]
 
 
 def _style(form):
@@ -13,6 +27,7 @@ def _style(form):
             continue
         elif isinstance(widget, forms.Select):
             widget.attrs.setdefault("class", "select")
+            _name_blank_choice(field)
         elif isinstance(widget, forms.Textarea):
             widget.attrs.setdefault("class", "textarea")
             widget.attrs.setdefault("rows", 3)

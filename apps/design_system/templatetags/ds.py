@@ -1,5 +1,7 @@
 """Shared status vocabulary: every status is a word plus a tone, never colour alone."""
 
+import zlib
+
 from django import template
 
 register = template.Library()
@@ -93,3 +95,21 @@ def status(kind: str, value: str, label: str = ""):
     """``{% status "post" platform_post.status %}`` renders the labelled, toned status."""
     default_label, tone = STATUS_TONES.get(kind, {}).get(value, (value.replace("_", " ").capitalize(), "neutral"))
     return {"label": label or default_label, "tone": tone}
+
+
+TONES = 6  # avatar and client colours in components.css ([data-tone="1"] to [data-tone="6"])
+
+
+@register.simple_tag
+def tone(name) -> int:
+    """A colour number for a person or client, the same on every page (``data-tone="{% tone client.name %}"``)."""
+    return zlib.crc32(str(name).encode()) % TONES + 1
+
+
+@register.filter
+def percent_of(value, highest) -> int:
+    """How tall a column is, 0 to 100, against the highest one (``style="--v: {{ n|percent_of:max }}"``)."""
+    try:
+        return max(0, min(100, round(float(value or 0) * 100 / float(highest))))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return 0

@@ -32,7 +32,7 @@
     <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-ghost); margin-bottom: 6px;">Post copy</div>
     <p style="font-size: 0.875rem; color: var(--text-primary); line-height: 1.65; margin-bottom: 14px; white-space: pre-wrap;">{{ caption|default:"(no caption)" }}</p>
     <div class="a-mono" style="display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-tertiary); padding-bottom: 18px; border-bottom: 1px solid var(--neutral-100);">
-        Published {{ date }}{% if days_ago is not None %} · {{ days_ago }}d ago{% endif %}
+        Published {{ date }}{% if days_ago is not None %}, {{ days_ago }}d ago{% endif %}
     </div>
 
     <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-ghost); margin: 18px 0 10px;">Performance</div>

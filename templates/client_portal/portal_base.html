@@ -1,9 +1,9 @@
-{% load static i18n %}
+{% load static i18n ds %}
 <!DOCTYPE html>
 {% get_current_language as LANG %}<html lang="{{ LANG }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}{{ workspace.name }} · {{ SITE_NAME }}{% endblock %}</title>
     {% include "studio/_theme_init.html" %}
     <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="any">
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="portal min-h-screen flex flex-col bg-canvas text-ink">
+<body class="portal min-h-screen flex flex-col bg-canvas text-ink" x-data="{ menuOpen: false }" @keydown.escape="menuOpen = false">
     {% csrf_token %}
     <script nonce="{{ request.csp_nonce }}">
         document.body.addEventListener('htmx:configRequest', function(event) {
@@ -22,56 +22,36 @@
         });
     </script>
 
-    <!-- Top bar: the client's identity, with a discreet studio mark. The client's colour is a detail only. -->
-    <header class="sticky top-0 z-30 bg-surface border-b border-hairline"{% if workspace.primary_color %} style="box-shadow: inset 0 3px 0 {{ workspace.primary_color }};"{% endif %}>
-        <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between gap-4 pt-5 pb-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    {% if workspace.icon %}
-                    <img src="{{ workspace.icon.url }}" alt="" class="w-10 h-10 rounded-control object-cover flex-shrink-0">
-                    {% else %}
-                    <span class="client-mark w-10 h-10 text-16" aria-hidden="true">{{ workspace.name|make_list|first|upper }}</span>
-                    {% endif %}
-                    <span class="client-name truncate">{{ workspace.name }}</span>
-                </div>
-                <div class="flex items-center gap-4 flex-shrink-0">
-                    <span class="hidden sm:inline text-13 text-ink-muted">{% blocktranslate with studio=SITE_NAME %}with <span class="font-display text-16 text-ink">{{ studio }}</span>{% endblocktranslate %}</span>
-                    {% include "studio/_language_choice.html" with class="hidden sm:block" %}
-                    <a href="{% url 'accounts:logout' %}" class="text-14 text-ink-muted underline underline-offset-2 hover:text-ink">{% translate "Log out" %}</a>
-                </div>
-            </div>
-            <nav class="tabs border-b-0 -mb-px" aria-label="{% translate 'Portal' %}">
-            <a href="{% url 'client_portal:dashboard' %}" class="tab flex-shrink-0"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
-            <a href="{% url 'client_portal:approval_queue' %}" class="tab flex-shrink-0"{% if request.resolver_match.url_name == 'approval_queue' %} aria-current="page"{% endif %}>{% translate "Approvals" %}</a>
-            <a href="{% url 'client_portal:published' %}" class="tab flex-shrink-0"{% if request.resolver_match.url_name == 'published' %} aria-current="page"{% endif %}>{% translate "Published" %}</a>
-            <a href="{% url 'client_portal:activity' %}" class="tab flex-shrink-0"{% if request.resolver_match.url_name == 'activity' and request.resolver_match.namespace == 'client_portal' %} aria-current="page"{% endif %}>{% translate "Activity" %}</a>
-            {# Brown Creative Studio (CHANGES.md): sections from the fork's apps (apps.studio.portal). #}
-            {% for section in portal_sections %}<a href="{{ section.url }}" class="tab flex-shrink-0"{% if section.active %} aria-current="page"{% endif %}>{{ section.label }}</a>{% endfor %}
-            </nav>
+    <header class="topbar portal-wrap">
+        <div class="topbar-start">
+            {% include "client_portal/_menu_button.html" %}
+            <a href="{% url 'client_portal:dashboard' %}" class="flex items-center gap-2.5 min-w-0">
+                {% if workspace.icon %}<img src="{{ workspace.icon.url }}" alt="" class="client-mark w-9 h-9 object-cover">{% else %}<span class="client-mark w-9 h-9" data-tone="{% tone workspace.name %}" aria-hidden="true">{{ workspace.name|make_list|first|upper }}</span>{% endif %}
+                <span class="text-16 font-medium truncate">{{ workspace.name }}</span>
+            </a>
+        </div>
+        <nav class="topbar-nav nav-pill" aria-label="{% translate 'Portal' %}">{% include "client_portal/_nav.html" with where="bar" %}</nav>
+        <div class="topbar-end">
+            {% include "studio/_language_choice.html" with class="hidden sm:block" %}
+            <a href="{% url 'accounts:logout' %}" class="btn btn-secondary max-sm:hidden">{% translate "Log out" %}</a>
         </div>
     </header>
 
-    <!-- Main content -->
-    <main id="main" class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 flex-1">
+    <main id="main" class="portal-wrap portal-main flex-1">
         {% if messages %}
-        <ul class="mb-6 space-y-2" aria-live="polite">{% for message in messages %}<li class="panel panel-body text-16{% if message.tags == 'error' %} state-error{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</li>{% endfor %}</ul>
+        <ul class="space-y-2" aria-live="polite">{% for message in messages %}<li class="{% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</li>{% endfor %}</ul>
         {% endif %}
-        {% for notice in portal_notices %}
-        <div class="panel panel-body mb-6 flex flex-wrap items-center justify-between gap-3" role="status">
-            <p class="text-16">{{ notice.text }}</p>
-            <a href="{{ notice.url }}" class="btn btn-primary">{{ notice.action }}</a>
-        </div>
-        {% endfor %}
-        {% block content %}{% endblock %}
-        {% include "studio/_language_choice.html" with class="sm:hidden mt-10 flex justify-center" %}
+        <div class="min-w-0">{% block content %}{% endblock %}</div>
     </main>
 
-    {% include "about/_public_footer.html" %}
+    <div class="max-sm:hidden">{% include "about/_public_footer.html" %}</div>{# On phones these links are in the menu. #}
+    {% include "client_portal/_bottom_bar.html" %}
 
     {# Toast host — outside the htmx-refreshed list so an action's refresh keeps the toast #}
     {% include "approvals/partials/_toasts.html" %}
 
     <script src="{% static 'js/htmx.min.js' %}"></script>
+    <script src="{% static 'js/tabs.js' %}"></script>
     <script src="{% static 'js/alpine.min.js' %}" defer></script>
     {% block extra_js %}{% endblock %}
 </body>

@@ -5,12 +5,13 @@ Enhanced with: holidays, custom events, category colors, recurring badges.
 {% endcomment %}
 {% load planning %}
 
-<div class="bg-surface overflow-x-auto" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both">
-  <div class="min-w-[640px]">
+{% include "planning/_phone_calendar.html" %}
+<div class="overflow-x-auto max-sm:hidden grow flex flex-col" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both">
+  <div class="min-w-[640px] grow flex flex-col">
     <!-- Day headers -->
-    <div class="grid grid-cols-7 border-b border-hairline bg-canvas">
+    <div class="grid grid-cols-7 border-b border-hairline">
         {% for day_name in day_names %}
-        <div class="px-3 py-2.5 text-12 font-semibold text-ink-muted text-center border-r border-hairline last:border-r-0 tracking-wide">
+        <div class="px-2 py-2 text-13 font-medium text-ink-muted">
             {{ day_name }}
         </div>
         {% endfor %}
@@ -18,7 +19,7 @@ Enhanced with: holidays, custom events, category colors, recurring badges.
 
     <!-- Week rows -->
     {% for week in calendar_weeks %}
-    <div class="grid grid-cols-7">
+    <div class="grid grid-cols-7 grow">
         {% for day in week %}
         <div class="cal-day cal-add-cell cal-drop {% if day.posts %}has-posts{% endif %} {% if day.is_today %}today{% elif day.is_past %}past{% endif %} {% if not day.is_current_month %}other-month{% endif %}"
              data-date="{{ day.date|date:'Y-m-d' }}" data-time="09:00">

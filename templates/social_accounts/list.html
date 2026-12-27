@@ -5,13 +5,13 @@
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
         <div>
-            <h2 class="text-20 font-semibold text-ink">Social Accounts</h2>
+            <h2 class="page-title">Social accounts</h2>
             <p class="text-14 text-ink-muted mt-1">Manage connected social media accounts for this workspace.</p>
         </div>
         <a href="{% url 'social_accounts:connect' workspace_id=workspace_id %}"
-           class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150">
+           class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Connect Account
+            Connect account
         </a>
     </div>
 
@@ -34,15 +34,12 @@
     {% else %}
     <!-- Empty state -->
     <div class="text-center py-16 px-6">
-        <div class="mx-auto w-16 h-16 rounded-panel bg-accent-soft flex items-center justify-center mb-5">
-            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-        </div>
         <h3 class="text-16 font-semibold text-ink mb-2">No accounts connected yet</h3>
-        <p class="text-14 text-ink-muted max-w-sm mx-auto mb-6">Connect your social media accounts to start publishing content, tracking engagement, and managing your inbox.</p>
+        <p class="text-14 text-ink-muted max-w-sm mx-auto mb-6">Connect one to start publishing.</p>
         <a href="{% url 'social_accounts:connect' workspace_id=workspace_id %}"
-           class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150">
+           class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Connect Your First Account
+            Connect your first account
         </a>
     </div>
     {% endif %}

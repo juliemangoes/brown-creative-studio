@@ -16,7 +16,7 @@ Context:
                style="background: var(--surface-1, var(--canvas)); border: 1px solid var(--border);">
             <input type="checkbox" name="social_account_ids" value="{{ sa.id }}"
                    class="w-4 h-4">
-            <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
+            <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
             <span style="color: var(--text-primary);">{{ sa.account_name }}</span>
         </label>
         {% endfor %}
@@ -44,7 +44,7 @@ Context:
             <input type="checkbox" name="permissions" value="{{ perm_key }}"
                    class="w-4 h-4 mt-0.5">
             <span>
-                <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
+                <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
                 <span class="block text-12" style="color: var(--text-secondary);">{{ label }}</span>
             </span>
         </label>

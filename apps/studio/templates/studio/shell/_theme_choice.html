@@ -1,18 +1,18 @@
 {# Light, dark or follow the system. Stored per browser; applied before first paint by studio/_theme_init.html. #}
-<div class="px-4 py-3 border-t border-hairline"
+<div class="px-3 py-2"
      x-data="{ theme: window.studioTheme ? window.studioTheme.get() : 'system' }"
      @studio:themechange.document="theme = $event.detail.theme">
-    <p class="text-13 text-ink-muted mb-2" id="studio-theme-label">Theme</p>
-    <div class="grid grid-cols-3 gap-1 p-0.5 rounded-control bg-sunken" role="group" aria-labelledby="studio-theme-label">
+    <p class="text-13 text-ink-muted mb-2" id="{{ prefix|default:'account' }}-theme-label">Theme</p>
+    <div class="segmented w-full grid grid-cols-3" role="group" aria-labelledby="{{ prefix|default:'account' }}-theme-label">
         <button type="button" @click="studioTheme.set('system')" :aria-pressed="theme === 'system' ? 'true' : 'false'"
-                class="h-7 rounded-control text-13 transition-colors" :class="theme === 'system' ? 'bg-surface text-ink font-medium' : 'text-ink-muted hover:text-ink'">System</button>
+                class="segment justify-center">System</button>
         <button type="button" @click="studioTheme.set('light')" :aria-pressed="theme === 'light' ? 'true' : 'false'"
-                class="h-7 rounded-control text-13 transition-colors" :class="theme === 'light' ? 'bg-surface text-ink font-medium' : 'text-ink-muted hover:text-ink'">Light</button>
+                class="segment justify-center">Light</button>
         <button type="button" @click="studioTheme.set('dark')" :aria-pressed="theme === 'dark' ? 'true' : 'false'"
-                class="h-7 rounded-control text-13 transition-colors" :class="theme === 'dark' ? 'bg-surface text-ink font-medium' : 'text-ink-muted hover:text-ink'">Dark</button>
+                class="segment justify-center">Dark</button>
     </div>
 </div>
-<div class="px-4 py-3 border-t border-hairline">
+<div class="px-3 py-2">
     <p class="text-13 text-ink-muted mb-2">Language</p>
     {% include "studio/_language_choice.html" %}
 </div>

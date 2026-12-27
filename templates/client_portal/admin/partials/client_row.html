@@ -35,7 +35,7 @@
               hx-swap="outerHTML">
             {% csrf_token %}
             <button type="submit"
-                    class="btn-neutral-surface text-12 px-3 py-1.5 rounded-control font-medium cursor-pointer transition-colors"
+                    class="btn-neutral-surface text-12 px-3 py-1.5 rounded-full font-medium cursor-pointer transition-colors"
                     style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
                 {% if client.token %}Resend Link{% else %}Send Portal Link{% endif %}
             </button>
@@ -48,7 +48,7 @@
               hx-confirm="Remove {{ client.user.display_name }} from this workspace? Their portal access will be revoked.">
             {% csrf_token %}
             <button type="submit"
-                    class="btn-danger-soft-bg text-12 px-3 py-1.5 rounded-control font-medium cursor-pointer transition-colors"
+                    class="btn-danger-soft-bg text-12 px-3 py-1.5 rounded-full font-medium cursor-pointer transition-colors"
                     style="color: var(--danger); background: transparent;">
                 Remove
             </button>

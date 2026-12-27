@@ -15,8 +15,7 @@
                 {{ wd.workspace.name }}
             </label>
             <select name="ws_role_{{ wd.workspace.id }}"
-                    class="text-12 px-2 py-1 rounded-control border outline-none"
-                    style="border-color: var(--border); background: var(--surface-0); color: var(--text-primary);">
+                    class="select">
                 {% for value, label in workspace_role_choices %}
                 <option value="{{ value }}" {% if value == wd.current_role %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}
@@ -29,9 +28,9 @@
 
     <div class="flex justify-end">
         <button type="submit"
-                class="btn-opacity px-5 py-2 text-14 font-medium rounded-control cursor-pointer transition-colors"
+                class="btn-opacity px-5 py-2 text-14 font-medium rounded-full cursor-pointer transition-colors"
                 style="background: var(--primary); color: var(--on-accent);">
-            Save Assignments
+            Save assignments
         </button>
     </div>
 </form>

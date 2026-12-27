@@ -8,7 +8,7 @@ register = template.Library()
 
 @register.simple_tag(takes_context=True)
 def production_label(context, platform_post):
-    """Production stage and editorial status as one label, e.g. "Shot needed · Draft" (cached per render)."""
+    """Production stage and editorial status as one label, e.g. "Shot needed, Draft" (cached per render)."""
     cache = context.render_context.setdefault("planning_stages", {})
     post_id = platform_post.post_id
     if post_id not in cache:

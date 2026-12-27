@@ -5,7 +5,7 @@
 <div class="space-y-6">
     <header>
         <p><a href="{% url 'client_portal:approval_queue' %}" class="link">← {% translate "Approvals" %}</a></p>
-        <h1 class="display-title mt-2">{% translate "Review" %}</h1>
+        <h1 class="page-title mt-2">{% translate "Review" %}</h1>
         <p class="text-ink-muted mt-1">{% blocktranslate count n=total_pending %}{{ n }} post is waiting for you.{% plural %}{{ n }} posts are waiting for you.{% endblocktranslate %}</p>
     </header>
 
@@ -15,9 +15,9 @@
         <a href="?period=all" class="segment"{% if period == 'all' %} aria-current="page"{% endif %}>{% translate "Everything waiting" %}</a></span>
         {% if start %}
         <span class="ml-auto flex items-center gap-2">
-            <a href="?period={{ period }}&amp;start={{ prev|date:'Y-m-d' }}" class="btn btn-quiet btn-sm" aria-label="{% translate 'Previous' %}">←</a>
+            <a href="?period={{ period }}&amp;start={{ prev|date:'Y-m-d' }}" class="btn-icon" aria-label="{% translate 'Previous' %}"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
             <span class="tabular-nums">{% if period == "month" %}{{ start|date:"F Y" }}{% else %}{{ start|date:"j M" }} – {{ end|date:"j M" }}{% endif %}</span>
-            <a href="?period={{ period }}&amp;start={{ next|date:'Y-m-d' }}" class="btn btn-quiet btn-sm" aria-label="{% translate 'Next' %}">→</a>
+            <a href="?period={{ period }}&amp;start={{ next|date:'Y-m-d' }}" class="btn-icon" aria-label="{% translate 'Next' %}"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
         </span>
         {% endif %}
     </nav>
@@ -36,7 +36,7 @@
         <div class="panel-body space-y-4">
             <div class="flex flex-wrap items-center gap-2">
                 {% for pp in row.platforms %}<span class="text-13 font-semibold px-2.5 py-0.5 rounded-control bg-sunken text-ink-muted">{{ pp.social_account.get_platform_display }}</span>{% endfor %}
-                <span class="meta ml-auto">{% if row.post.scheduled_at %}{{ row.post.scheduled_at|date:"D j M, H:i" }}{% elif row.post.proposed_publish_at %}{% translate "Planned for" %} {{ row.post.proposed_publish_at|date:"D j M" }}{% endif %}{% if row.due %} · {% blocktranslate with d=row.due|date:"D j M, H:i" %}please reply by {{ d }}{% endblocktranslate %}{% endif %}</span>
+                <span class="meta ml-auto">{% if row.post.scheduled_at %}{{ row.post.scheduled_at|date:"D j M, H:i" }}{% elif row.post.proposed_publish_at %}{% translate "Planned for" %} {{ row.post.proposed_publish_at|date:"D j M" }}{% endif %}{% if row.due %}, {% blocktranslate with d=row.due|date:"D j M, H:i" %}please reply by {{ d }}{% endblocktranslate %}{% endif %}</span>
             </div>
             <h2 id="p-{{ row.post.id }}" class="sr-only">{{ row.post.title|default:row.post.caption|truncatechars:60 }}</h2>
 
@@ -61,7 +61,7 @@
             {% if row.comments %}
             <ol class="space-y-2">
                 {% for c in row.comments %}
-                <li class="text-14"><span class="font-medium">{{ c.author.name|default:c.author.email }}</span>{% if c.pin %} <span class="meta">· {% if c.pin.timestamp_seconds is not None %}{{ c.pin.label }}{% else %}{% translate "note" %} {{ forloop.counter }}{% endif %}</span>{% endif %}: {{ c.body }}</li>
+                <li class="text-14"><span class="font-medium">{{ c.author.name|default:c.author.email }}</span>{% if c.pin %} <span class="meta">{% if c.pin.timestamp_seconds is not None %}{{ c.pin.label }}{% else %}{% translate "note" %} {{ forloop.counter }}{% endif %}</span>{% endif %}: {{ c.body }}</li>
                 {% endfor %}
             </ol>
             {% endif %}

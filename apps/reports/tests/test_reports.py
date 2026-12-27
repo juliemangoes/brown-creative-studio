@@ -19,7 +19,7 @@ from django.utils import timezone
 from apps.analytics.models import AccountInsightsSnapshot, PostInsightsSnapshot
 from apps.audit.models import AuditEvent
 from apps.members.models import WorkspaceMembership
-from apps.reports import ai, catalog, figures, services
+from apps.reports import ai, catalog, figures, presentation, services
 from apps.reports.models import ClientGoal, ImportedMetric, Report
 from apps.studio.permissions import ensure_client_roles
 from apps.studio.tests.helpers import make_account, make_post, make_studio
@@ -211,6 +211,24 @@ def test_goal_progress_against_the_pace_of_the_month(studio):
     assert figures.goal_progress(behind, today=date(2026, 10, 15)).status == "behind"
     none = ClientGoal.objects.create(workspace=ws, name="Saves FB", metric="saves", platform="facebook", target=10)
     assert figures.goal_progress(none, today=date(2026, 10, 15)).status == "no_data"
+
+
+def test_a_goal_for_a_rate_reads_as_a_percentage(studio):
+    ws = studio["restaurant"]
+    rate = ClientGoal(workspace=ws, name="Rate", metric="engagement_rate", platform="all", target=Decimal("4"))
+    views = ClientGoal(workspace=ws, name="Views", metric="views", platform="all", target=Decimal("4"))
+    assert [figures.goal_progress(g, today=date(2026, 10, 15)).unit for g in (rate, views)] == ["%", ""]
+
+
+def test_a_chart_covers_only_the_days_with_figures():
+    """No empty strip at the edge, and the dates under the line are the days it really shows."""
+    chart = presentation.chart(
+        [("2026-10-01", None), ("2026-10-02", 5), ("2026-10-03", None), ("2026-10-04", 7), ("2026-10-05", 9),
+         ("2026-10-06", None)]
+    )  # fmt: skip
+    assert "2" in chart["first"] and "5" in chart["last"] and "6" not in chart["last"].split()[0]
+    assert chart["segments"][-1].split()[-1].startswith(f"{chart['width']}.0,")
+    assert presentation.chart([("2026-10-01", None), ("2026-10-02", None)]) == {}
 
 
 def test_goals_show_in_client_health(studio):
@@ -498,4 +516,35 @@ def test_today_lists_reports_to_approve(studio, client):
     report.save()
     services.submit(report, studio["editor"])
     client.force_login(studio["owner"])
-    assert "Reports to approve" in client.get(reverse("studio:today")).content.decode()
+    assert "Report to approve" in client.get(reverse("studio:today")).content.decode()
+
+
+# ── Dashboard layout ─────────────────────────────────────────────────────────
+
+
+def test_the_dashboard_names_what_is_missing_once_and_keeps_the_labels():
+    from apps.reports.presentation import arrange
+
+    def fig(metric, available=True):
+        return {"metric": metric, "label": metric.title(), "available": available}
+
+    out = arrange([fig("saves"), fig("views"), fig("unique_viewers", False), fig("comments"), fig("engagement"),
+                   fig("shares"), fig("audience_growth"), fig("engagement_rate")])  # fmt: skip
+    assert out["hero"]["metric"] == "views" and out["missing"] == ["Unique_Viewers"]
+    assert [f["metric"] for f in out["lead"]] == ["engagement", "engagement_rate", "audience_growth", "comments"]
+    assert [f["metric"] for f in out["rest"]] == ["saves", "shares"]
+
+
+def test_totals_stay_labelled_and_goals_read_in_plain_words(client, studio):
+    ws = studio["restaurant"]
+    start = timezone.localdate() - timedelta(days=40)
+    for acct in (studio["ig"], studio["fb"]):
+        _daily(acct, "views", start, 40, 100)
+        _daily(acct, "reach", start, 40, 50)
+    ClientGoal.objects.create(workspace=ws, name="Grow", metric="audience_growth", target=Decimal("10"))
+    client.force_login(studio["owner"])
+    body = client.get(reverse("reports:dashboard", kwargs={"workspace_id": ws.id})).content.decode()
+    assert "<span>Combined</span>" in body
+    assert "Not available:" in body and "Not added up across platforms" in body  # the reason, under About
+    goals = client.get(reverse("reports:goals", kwargs={"workspace_id": ws.id})).content.decode()
+    assert "Audience growth, All platforms" in goals and "Audiencegrowth" not in goals

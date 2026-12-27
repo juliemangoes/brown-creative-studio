@@ -1,34 +1,14 @@
 <!-- Empty inbox state -->
-<div class="flex flex-col items-center justify-center py-16 px-6 text-center">
-    <div class="w-16 h-16 rounded-panel flex items-center justify-center mb-4" style="background: var(--surface-2);">
-        <svg class="w-8 h-8" style="color: var(--text-ghost);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-        </svg>
-    </div>
-    <h3 class="text-14 font-semibold text-ink mb-1">Your inbox is empty</h3>
-
-    {% if social_accounts %}
-    <p class="text-13 text-ink-muted max-w-xs leading-relaxed">
-        Comments, mentions, and DMs from your connected accounts will appear here. Messages are synced every 5 minutes.
-    </p>
-    {% else %}
-    <p class="text-13 text-ink-muted max-w-xs leading-relaxed mb-4">
-        Connect your social accounts to start receiving messages in your inbox.
-    </p>
-    <a href="{% url 'social_accounts:connect' workspace_id=workspace.id %}"
-       class="inline-flex items-center gap-1.5 px-4 py-1.5 text-13 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        Connect Accounts
-    </a>
-    {% endif %}
-
+<div class="state pl-[var(--gutter)] pr-6 pt-6">
     {% if active_filters.q or active_filters.platform or active_filters.type or active_filters.status or active_filters.sentiment %}
-    <div class="mt-4 pt-4 border-t border-hairline">
-        <p class="text-12 text-ink-muted mb-2">No messages match your current filters.</p>
-        <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
-           class="text-12 font-semibold hover:underline" style="color: var(--primary);">
-            Clear all filters
-        </a>
-    </div>
+    <p class="state-title">No messages match these filters</p>
+    <div class="state-actions"><a href="{% url 'inbox:feed' workspace_id=workspace.id %}" class="btn btn-secondary btn-sm">Clear filters</a></div>
+    {% elif social_accounts %}
+    <p class="state-title">Your inbox is empty</p>
+    <p class="state-body">New messages arrive every 5 minutes.</p>
+    {% else %}
+    <p class="state-title">Your inbox is empty</p>
+    <p class="state-body">Connect an account to receive its comments and messages here.</p>
+    <div class="state-actions"><a href="{% url 'social_accounts:connect' workspace_id=workspace.id %}" class="btn btn-secondary btn-sm">Connect accounts</a></div>
     {% endif %}
 </div>

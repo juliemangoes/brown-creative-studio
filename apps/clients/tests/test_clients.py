@@ -332,6 +332,22 @@ def test_service_save_updates_existing_kind(client, studio):
     assert (service.status, service.notes) == ("paused", "Low season")
 
 
+def test_empty_choices_are_named_not_dashes():
+    from django import forms
+
+    from apps.clients.forms import _style
+
+    class Example(forms.Form):
+        optional = forms.ChoiceField(required=False, choices=[("", "---------"), ("a", "A")])
+        needed = forms.ModelChoiceField(queryset=Workspace.objects.none(), empty_label="---------")
+        own = forms.ChoiceField(required=False, choices=[("", "Any time"), ("a", "A")])
+
+    form = _style(Example())
+    assert list(form.fields["optional"].choices) == [("", "Not set"), ("a", "A")]
+    assert form.fields["needed"].empty_label == "Choose"
+    assert list(form.fields["own"].choices)[0] == ("", "Any time")
+
+
 def test_retainer_save(client, studio):
     ws = studio["restaurant"]
     client.force_login(studio["owner"])

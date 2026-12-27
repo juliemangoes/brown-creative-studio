@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import time, timedelta
+from datetime import datetime, time, timedelta
 
 from django import forms
 from django.conf import settings
@@ -26,8 +26,9 @@ from apps.clients.forms import _style
 from apps.clients.models import Contact
 from apps.members.decorators import require_permission
 from apps.members.models import WorkspaceMembership
-from apps.shoots import services
+from apps.shoots import services, shotlist
 from apps.shoots.callsheet import render_pdf
+from apps.shoots.forms import ShotForm
 from apps.shoots.models import Shoot, Shot
 from apps.studio.decorators import in_local_time, in_studio_time, studio_staff_required
 from apps.studio.permissions import workspace_permission
@@ -81,6 +82,7 @@ class ShootForm(forms.ModelForm):
             "permits",
             "release_forms",
             "client_notes",
+            "share_script",
             "notes",
         ]
         widgets = {
@@ -91,6 +93,7 @@ class ShootForm(forms.ModelForm):
         }
         labels = {
             "client_notes": "Notes for the call sheet",
+            "share_script": "Show what each person says on the call sheet",
             "notes": "Internal notes (never on the call sheet)",
             "client_contact": "Client contact on site",
         }
@@ -269,7 +272,9 @@ def shoot_detail(request, workspace_id, shoot_id):
             messages.success(request, "Shoot saved.")
             return redirect("shoots:detail", workspace_id=workspace_id, shoot_id=shoot.id)
         messages.error(request, "Check the highlighted fields.")
-    shots = list(shoot.shots.select_related("post", "post__content_plan").prefetch_related("media"))
+    can_manage = _can_manage(request)
+    shots = _described(shoot)
+    view = request.GET.get("view") if request.GET.get("view") in ("order", "script") else "posts"
     from apps.media_library.models import MediaAsset
 
     unmatched = MediaAsset.objects.filter(
@@ -283,12 +288,27 @@ def shoot_detail(request, workspace_id, shoot_id):
             "shoot": shoot,
             "form": form,
             "shots": shots,
+            "view": view,
+            "posts": shotlist.by_post(shots) if view == "posts" else [],
+            "places": shotlist.by_place(shots, shoot) if view == "order" else [],
+            "spoken": shotlist.spoken(shots),
+            "unwritten": sum(1 for s in shots if s.kind == Shot.Kind.VOICE and not s.script.strip()),
+            "must": sum(1 for s in shots if s.priority == Shot.Priority.MUST),
+            "time": {
+                k: shotlist.duration(v) if v is not None else "" for k, v in shotlist.time_plan(shoot, shots).items()
+            },
+            "runs_over": shotlist.time_plan(shoot, shots)["over"],
+            "packing": shotlist.packing(shoot, shots),
+            "shot_form": ShotForm(shoot=shoot, prefix="shot") if can_manage else None,
+            "shot_data": {str(s.id): _editable(s) for s in shots} if can_manage else {},
+            "people": [t["name"] for t in shoot.talent if isinstance(t, dict) and t.get("name")],
+            "starters": shotlist.starter_choices(),
             "conflicts": services.conflicts(
                 shoot, services.visible_workspace_ids(request.user, request.workspace.organization)
             ),
-            "candidates": services.candidate_posts(shoot) if _can_manage(request) else [],
+            "candidates": _candidates(shoot) if can_manage else [],
             "unmatched": unmatched,
-            "can_manage": _can_manage(request),
+            "can_manage": can_manage,
             "share_url": request.build_absolute_uri(
                 reverse("shoots_public:call_sheet", kwargs={"token": shoot.share_token})
             ),
@@ -298,23 +318,103 @@ def shoot_detail(request, workspace_id, shoot_id):
     )
 
 
+def _described(shoot) -> list[Shot]:
+    """The shoot's shots in filming order, each with the words the templates show."""
+    shots = list(shoot.shots.select_related("post", "post__content_plan").prefetch_related("media"))
+    for shot in shots:
+        shot.how = shotlist.how(shot)
+        shot.place = shotlist.place_of(shot, shoot)
+        shot.speaking = shotlist.speaking_seconds(shot.script)
+        shot.about = shotlist.duration(shotlist.minutes_for(shot))
+    return shots
+
+
+def _candidates(shoot):
+    posts = list(services.candidate_posts(shoot))
+    for post in posts:
+        plan = getattr(post, "content_plan", None)
+        post.format_name = plan.get_format_display() if plan else ""
+        post.wanted = bool(plan and plan.stage == "shot_needed")  # the rest are offered, not assumed
+        post.starter = shotlist.default_starter(plan.format if plan else "")
+    return posts
+
+
+def _editable(shot) -> dict:
+    """A shot's fields for the edit panel."""
+    fields = {name: getattr(shot, name) for name in ShotForm.Meta.fields if name != "post"}
+    return {
+        **fields,
+        "post": str(shot.post_id or ""),
+        "status": shot.status,
+        "code": shot.code,
+        "url": reverse(
+            "shoots:shot_edit",
+            kwargs={"workspace_id": shot.workspace_id, "shoot_id": shot.shoot_id, "shot_id": shot.id},
+        ),
+    }
+
+
+def _back(request, workspace_id, shoot_id):
+    """Back to the shoot, in the view the person was using."""
+    url = reverse("shoots:detail", kwargs={"workspace_id": workspace_id, "shoot_id": shoot_id})
+    view = request.POST.get("view")
+    return redirect(f"{url}?view={view}" if view in ("order", "script") else url)
+
+
 @require_permission("view_shoots")
 @require_POST
 def shot_add(request, workspace_id, shoot_id):
+    """Add a shot; several lines add several shots that share the other details."""
     _require_manage(request)
     shoot = _shoot(request, shoot_id)
-    description = request.POST.get("description", "").strip()
-    if description:
-        services.add_shot(
-            shoot,
-            description=description,
-            location=request.POST.get("location", ""),
-            priority=request.POST.get("priority", "must")
-            if request.POST.get("priority") in Shot.Priority.values
-            else "must",
-            user=request.user,
-        )
-    return redirect("shoots:detail", workspace_id=workspace_id, shoot_id=shoot.id)
+    form = ShotForm(request.POST, shoot=shoot, prefix="shot")
+    if not form.is_valid():
+        messages.error(request, "Check the shot: " + " ".join(e for errs in form.errors.values() for e in errs))
+        return _back(request, workspace_id, shoot_id)
+    details = {k: v for k, v in form.cleaned_data.items() if k not in ("description", "post")}
+    made = [
+        services.add_shot(shoot, description=line, post=form.cleaned_data["post"], user=request.user, **details)
+        for line in form.lines()[:40]
+    ]
+    messages.success(request, f"{made[0].code} added." if len(made) == 1 else f"{len(made)} shots added.")
+    return _back(request, workspace_id, shoot_id)
+
+
+@require_permission("view_shoots")
+@require_POST
+def shot_edit(request, workspace_id, shoot_id, shot_id):
+    _require_manage(request)
+    shoot = _shoot(request, shoot_id)
+    shot = get_object_or_404(shoot.shots, pk=shot_id)
+    form = ShotForm(request.POST, instance=shot, shoot=shoot, prefix="shot")
+    if not form.is_valid():
+        messages.error(request, "Check the shot: " + " ".join(e for errs in form.errors.values() for e in errs))
+        return _back(request, workspace_id, shoot_id)
+    shot = form.save(commit=False)
+    shot.description = " ".join(form.lines())[:300]
+    services.save_shot(shot, request.user)
+    services.mark_shot(shot, request.POST.get("status", ""), request.user)
+    messages.success(request, f"{shot.code} saved.")
+    return _back(request, workspace_id, shoot_id)
+
+
+@require_permission("view_shoots")
+@require_POST
+def shots_order(request, workspace_id, shoot_id):
+    """The filming order: ``{"order": [{"id", "place"}]}`` from the page, or ``tidy=1`` for a suggested order."""
+    _require_manage(request)
+    shoot = _shoot(request, shoot_id)
+    if request.POST.get("tidy") == "1":
+        services.tidy(shoot)
+        messages.success(request, "Order tidied: place by place, must-haves first.")
+        return _back(request, workspace_id, shoot_id)
+    try:
+        order = json.loads(request.body or b"{}")["order"]
+    except (ValueError, KeyError, TypeError):
+        return JsonResponse({"error": "order required"}, status=400)
+    if not isinstance(order, list) or not all(isinstance(o, dict) for o in order):
+        return JsonResponse({"error": "order required"}, status=400)
+    return JsonResponse({"ordered": services.set_order(shoot, order[:500])})
 
 
 @require_permission("view_shoots")
@@ -324,7 +424,8 @@ def shots_from_posts(request, workspace_id, shoot_id):
     shoot = _shoot(request, shoot_id)
     ids = request.POST.getlist("post_ids")
     posts = list(services.candidate_posts(shoot).filter(id__in=ids))
-    made = services.shots_from_posts(shoot, posts, request.user)
+    starters = {str(p.pk): request.POST.get(f"starter_{p.pk}", "one") for p in posts}
+    made = services.shots_from_posts(shoot, posts, request.user, starters)
     messages.success(request, f"{len(made)} shot{'s' if len(made) != 1 else ''} added, each tied to its post.")
     return redirect("shoots:detail", workspace_id=workspace_id, shoot_id=shoot.id)
 
@@ -338,7 +439,8 @@ def shot_update(request, workspace_id, shoot_id, shot_id):
     if request.POST.get("delete") == "1":
         _require_manage(request)
         shot.delete()
-        return redirect("shoots:detail", workspace_id=workspace_id, shoot_id=shoot.id)
+        messages.success(request, f"{shot.code} removed.")
+        return _back(request, workspace_id, shoot_id)
     if "status" in request.POST:
         services.mark_shot(shot, request.POST["status"], request.user)
     if "notes" in request.POST:
@@ -357,7 +459,7 @@ def upload(request, workspace_id, shoot_id):
     if matched or unmatched:
         messages.success(
             request,
-            f"{len(matched) + len(unmatched)} file(s) added to the media library; {len(matched)} matched to shots by code.",
+            f"{len(matched) + len(unmatched)} file(s) added to the media library; {len(matched)} matched to shots.",
         )
     for message in refused:
         messages.error(request, message)
@@ -520,26 +622,41 @@ def on_set(request, workspace_id, shoot_id):
         {
             "id": str(s.id),
             "code": s.code,
+            "kind": s.kind,
+            "kind_name": str(s.get_kind_display()) if s.kind else "",
             "description": s.description,
+            "how": s.how,
+            "who": s.who,
+            "script": s.script,
+            "speaking": s.speaking,
+            "needs": shotlist.needs_of(s),
+            "minutes": shotlist.minutes_for(s),
+            "later": s.later,
+            "clip": s.clip,
             "status": s.status,
             "notes": s.notes,
             "priority": s.priority,
-            "location": s.location,
+            "place": s.place,
             "unplanned": s.is_unplanned,
             "post": (s.post.title if s.post_id else ""),
         }
-        for s in shoot.shots.select_related("post").order_by("position", "code")
+        for s in _described(shoot)
     ]
+    wrap = timezone.make_aware(datetime.combine(shoot.date, shoot.wrap_time)).isoformat() if shoot.wrap_time else None
     response = render(
         request,
         "shoots/on_set.html",
         {
             "workspace": request.workspace,
             "shoot": shoot,
+            "kinds": Shot.Kind.choices,
             "data": {
                 "shoot": str(shoot.id),
                 "title": shoot.title,
                 "shots": shots,
+                "packing": shotlist.packing(shoot, _described(shoot)),
+                "wrap": wrap,
+                "wrap_time": f"{shoot.wrap_time:%H:%M}" if shoot.wrap_time else "",
                 "sync": reverse("shoots:sync", kwargs={"workspace_id": workspace_id, "shoot_id": shoot.id}),
                 "loaded": timezone.now().isoformat(),
             },
@@ -561,7 +678,7 @@ def sync(request, workspace_id, shoot_id):
     if not isinstance(ops, list):
         return JsonResponse({"error": "ops required"}, status=400)
     result = services.apply_ops(shoot, request.user, ops)
-    shots = [{"id": str(s.id), "status": s.status, "notes": s.notes} for s in shoot.shots.all()]
+    shots = [{"id": str(s.id), "status": s.status, "notes": s.notes, "clip": s.clip} for s in shoot.shots.all()]
     return JsonResponse({**result, "shots": shots})
 
 

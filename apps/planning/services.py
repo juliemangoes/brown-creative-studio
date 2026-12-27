@@ -62,7 +62,7 @@ def set_stage(plan: ContentPlan, stage: str, actor=None, *, note: str = "") -> b
 
 
 def combined_label(platform_post=None, *, post=None, plan=None, status=None) -> str:
-    """One label for the calendar: production stage and editorial status, e.g. "Shot needed · Draft"."""
+    """One label for the calendar: production stage and editorial status, e.g. "Shot needed, Draft"."""
     if platform_post is not None:
         post = post or platform_post.post
         status = status or platform_post.status
@@ -71,7 +71,7 @@ def combined_label(platform_post=None, *, post=None, plan=None, status=None) -> 
         plan = ContentPlan.objects.filter(post_id=post.pk).only("stage").first()
     if plan is None or status in STAGE_HIDDEN_STATUSES:
         return status_label
-    return f"{plan.get_stage_display()} · {status_label}"
+    return f"{plan.get_stage_display()}, {status_label}"
 
 
 def _target_datetime(workspace, day: date):
@@ -301,6 +301,7 @@ class Warning:
     tone: str  # warning | danger
     text: str
     url: str = ""
+    subject: str = ""  # the post it is about, shown above the text
 
 
 def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -> list[Warning]:
@@ -309,14 +310,34 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
 
     today = today or timezone.localdate()
     found: list[Warning] = []
+    empty: list[Week] = []  # a run of weeks with nothing at all reads as one gap, not one line per week
+
+    def close_gap() -> None:
+        if not empty:
+            return
+        first, last = empty[0].start, empty[-1].end
+        text = (
+            f"Week of {first:%-d %b}: nothing planned"
+            if len(empty) == 1
+            else f"Nothing planned from {first:%-d %b} to {last:%-d %b} ({len(empty)} weeks)"
+        )
+        found.append(Warning("warning", text))
+        empty.clear()
+
     for wk in weeks:
-        if wk.short and wk.start >= week_start(today):
+        if not (wk.short and wk.start >= week_start(today)):
+            close_gap()
+        elif not wk.items:
+            empty.append(wk)
+        else:
+            close_gap()
             found.append(
                 Warning(
                     "warning",
-                    f"Week of {wk.start:%-d %b}: {len(wk.items)} of about {round(wk.expected)} posts planned.",
+                    f"Week of {wk.start:%-d %b}: {len(wk.items)} of about {round(wk.expected)} posts",
                 )
             )
+    close_gap()
     horizon = [i for wk in weeks for i in wk.items if today <= i.day <= today + timedelta(days=30)]
     if len(horizon) >= 4:
         for name, counter in (
@@ -327,32 +348,23 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
                 top, count = counter.most_common(1)[0]
                 if count / len(horizon) > 0.5:
                     found.append(
-                        Warning(
-                            "warning", f"{count} of the next {len(horizon)} posts share one {name}: {top}. Mix it up."
-                        )
+                        Warning("warning", f"{count} of the next {len(horizon)} posts share one {name}: {top}")
                     )
     for item in horizon:
         url = reverse("planning:post", kwargs={"workspace_id": item.post.workspace_id, "post_id": item.post.id})
         days = (item.day - today).days
         title = item.post.title or item.post.caption[:40] or "Untitled post"
+        # One row per post, however many things it still needs.
+        needs = []
         if days <= 7 and not item.has_media and (not item.plan or item.plan.format != "text"):
-            found.append(
-                Warning(
-                    "danger" if days <= 3 else "warning",
-                    f"“{title}” goes out {item.day:%a %-d %b} with no photo or video yet.",
-                    url,
-                )
-            )
+            needs.append("no photo or video")
         if days <= 3 and item.status in ("draft", "pending_review", "pending_client", "changes_requested"):
-            found.append(
-                Warning(
-                    "danger",
-                    f"“{title}” goes out {item.day:%a %-d %b} and isn't approved yet ({POST_STATUS_LABELS.get(item.status, item.status).lower()}).",
-                    url,
-                )
-            )
+            needs.append("not approved")
+        if needs:
+            tone = "danger" if days <= 3 else "warning"
+            found.append(Warning(tone, f"{item.day:%a %-d %b}: {', '.join(needs)}", url, title))
     found.extend(rights_warnings(horizon))
-    return found
+    return sorted(found, key=lambda w: w.tone != "danger")  # what is due now comes first
 
 
 def rights_warnings(items) -> list[Warning]:
@@ -373,10 +385,11 @@ def rights_warnings(items) -> list[Warning]:
                 out.append(
                     Warning(
                         "danger",
-                        f"The rights to {m.media_asset.filename} end {r.expires_on:%-d %b}, before “{item.post.title or 'this post'}” goes out.",
+                        f"{item.day:%a %-d %b}: rights to {m.media_asset.filename} end {r.expires_on:%-d %b}",
                         reverse(
                             "planning:post", kwargs={"workspace_id": item.post.workspace_id, "post_id": item.post.id}
                         ),
+                        item.post.title or "Untitled post",
                     )
                 )
     return out

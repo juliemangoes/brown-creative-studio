@@ -1,12 +1,12 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load ds %}
 {% block title %}Clients · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full">
     {% url 'clients:create' as new_url %}
     {% if can_add %}
-    {% include "ds/_page_header.html" with title="Clients" description="Every client, where they are in the pipeline, and what needs attention." action_url=new_url action_label="Add client" %}
+    {% include "ds/_page_header.html" with title="Clients" action_url=new_url action_label="Add client" %}
     {% else %}
-    {% include "ds/_page_header.html" with title="Clients" description="Every client, where they are in the pipeline, and what needs attention." %}
+    {% include "ds/_page_header.html" with title="Clients" %}
     {% endif %}
 
     <nav class="segmented mb-4" aria-label="Saved views">
@@ -18,8 +18,8 @@
     </nav>
 
     {% if rows %}
-    <div class="panel overflow-x-auto">
-        <table class="table">
+    <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Clients">
+        <table class="table table-stack">
             <caption class="sr-only">{{ view_label }}</caption>
             <thead>
                 <tr>
@@ -36,20 +36,20 @@
                 <tr>
                     <td>
                         <a href="{% url 'clients:detail' workspace_id=row.workspace.id %}" class="flex items-center gap-3 min-w-0 group">
-                            {% if row.workspace.icon %}<img src="{{ row.workspace.icon.url }}" alt="" class="client-mark">{% else %}<span class="client-mark" aria-hidden="true">{{ row.workspace.name|make_list|first|upper }}</span>{% endif %}
+                            {% if row.workspace.icon %}<img src="{{ row.workspace.icon.url }}" alt="" class="client-mark">{% else %}<span class="client-mark" data-tone="{% tone row.workspace.name %}" aria-hidden="true">{{ row.workspace.name|make_list|first|upper }}</span>{% endif %}
                             <span class="min-w-0">
                                 <span class="block font-medium text-ink group-hover:underline truncate">{{ row.workspace.name }}</span>
                                 {% if row.profile.industry %}<span class="block text-13 text-ink-muted truncate">{{ row.profile.industry }}</span>{% endif %}
                             </span>
                         </a>
                     </td>
-                    <td><span class="status status-{{ row.stage_tone }}">{{ row.profile.get_stage_display }}</span></td>
-                    <td class="text-13 text-ink-muted">{% for s in row.services %}{{ s.get_kind_display }}{% if not forloop.last %}, {% endif %}{% empty %}None yet{% endfor %}</td>
+                    <td data-cell="end"><span class="status status-{{ row.stage_tone }}">{{ row.profile.get_stage_display }}</span></td>
+                    <td class="text-13 text-ink-muted" data-cell="skip">{% for s in row.services %}{{ s.get_kind_display }}{% if not forloop.last %}, {% endif %}{% empty %}None yet{% endfor %}</td>
                     <td>
                         <span class="status status-{{ row.health.tone }}">{{ row.health.label }}</span>
                     </td>
-                    <td class="num">{{ row.planned }}{% if row.retainer.posts_per_month %} <span class="text-ink-muted">of {{ row.retainer.posts_per_month }}</span>{% endif %}</td>
-                    <td class="num whitespace-nowrap">{% if row.retainer %}{{ row.retainer.currency }} {{ row.retainer.monthly_fee|floatformat:"2g" }}{% else %}<span class="text-ink-muted">None</span>{% endif %}</td>
+                    <td class="num" data-label="Planned">{{ row.planned }}{% if row.retainer.posts_per_month %} <span class="text-ink-muted">of {{ row.retainer.posts_per_month }}</span>{% endif %}</td>
+                    <td class="num whitespace-nowrap" data-label="Retainer">{% if row.retainer %}{{ row.retainer.currency }} {{ row.retainer.monthly_fee|floatformat:"2g" }}{% else %}<span class="text-ink-muted">None</span>{% endif %}</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -57,9 +57,9 @@
     </div>
     {% else %}
         {% if view_key == "active" and can_add %}
-        {% include "ds/_state.html" with kind="empty" title="No active clients yet" body="Add a client to start their onboarding, plan content and invite them to the portal. Leads and proposals live in their own view." action_url=new_url action_label="Add client" %}
+        {% include "ds/_state.html" with kind="empty" title="No active clients yet" body="Add a client to start their onboarding." action_url=new_url action_label="Add client" %}
         {% else %}
-        {% include "ds/_state.html" with kind="empty" title="No clients in this view" body="Try another saved view above, or add a client." %}
+        {% include "ds/_state.html" with kind="empty" title="No clients in this view" body="Try another view." %}
         {% endif %}
     {% endif %}
 </div>

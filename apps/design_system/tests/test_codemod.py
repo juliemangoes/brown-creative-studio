@@ -95,7 +95,7 @@ def test_white_text_without_a_background_is_flagged_for_review():
         ('class="rounded-[4px]"', 'class="rounded-control"'),
         ('class="rounded-[14px]"', 'class="rounded-panel"'),
         ('class="w-8 h-8 rounded-full"', 'class="w-8 h-8 rounded-full"'),
-        ('class="px-4 py-2 rounded-full"', 'class="px-4 py-2 rounded-control"'),
+        ('class="px-4 py-2 rounded-full"', 'class="px-4 py-2 rounded-full"'),
         ('class="rounded-none"', 'class="rounded-none"'),
     ],
 )

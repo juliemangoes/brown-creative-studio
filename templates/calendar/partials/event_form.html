@@ -24,14 +24,14 @@
 
         <div class="grid grid-cols-2 gap-3">
             <div>
-                <label class="block text-12 font-semibold text-ink mb-1">Start Date</label>
+                <label class="block text-12 font-semibold text-ink mb-1">Start date</label>
                 <input type="date" name="start_date"
                        value="{% if event %}{{ event.start_date|date:'Y-m-d' }}{% endif %}"
                        required
                        class="form-datetime">
             </div>
             <div>
-                <label class="block text-12 font-semibold text-ink mb-1">End Date</label>
+                <label class="block text-12 font-semibold text-ink mb-1">End date</label>
                 <input type="date" name="end_date"
                        value="{% if event %}{{ event.end_date|date:'Y-m-d' }}{% endif %}"
                        required
@@ -67,7 +67,7 @@
             <form x-data hx-post="{% url 'calendar:event_delete' workspace_id=workspace.id event_id=event.id %}" hx-swap="none" class="inline"
                   @submit="if(!confirm('Delete this event?')) $event.preventDefault()">
                 {% csrf_token %}
-                <button type="submit" class="text-12 text-danger hover:text-danger font-medium">Delete Event</button>
+                <button type="submit" class="text-12 text-danger hover:text-danger font-medium">Delete event</button>
             </form>
             {% else %}
             <div></div>

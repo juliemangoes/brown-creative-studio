@@ -12,7 +12,7 @@ Uses Alpine.js for client-side category filtering.
             <div class="flex-shrink-0 lg:w-48 flex flex-col justify-center">
                 <span class="text-12 font-semibold text-success tracking-wide">Featured templates</span>
                 <h2 class="text-20 font-bold text-ink mt-1" style="letter-spacing: -0.01em;">Our top picks</h2>
-                <p class="text-14 text-ink-muted mt-1">Helpful starting points to plan your next post.</p>
+                
             </div>
             <!-- Featured cards -->
             <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -35,7 +35,7 @@ Uses Alpine.js for client-side category filtering.
         {% for cat in template_categories %}
         <button type="button"
                 @click="activeCategory = '{{ cat.slug }}'"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold rounded-control border whitespace-nowrap transition-all duration-150 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold rounded-full border whitespace-nowrap transition-all duration-150 cursor-pointer"
                 :class="activeCategory === '{{ cat.slug }}'
                     ? 'bg-ink-muted text-canvas border-ink-muted'
                     : 'bg-surface text-ink-muted border-hairline hover:border-control hover:text-ink'">

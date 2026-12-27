@@ -35,6 +35,7 @@ def _section(request):
         f"{label} ({unread})" if unread else label,
         reverse("conversations_portal:index"),
         order=90,
+        count=unread,
     )
 
 

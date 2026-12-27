@@ -10,7 +10,7 @@
         <p class="text-12 text-ink-muted line-clamp-1">{{ tpl.description }}</p>
         {% endif %}
         {% if tpl.template_data.caption %}
-        <p class="text-12 text-ink-muted mt-1 line-clamp-1 font-mono">{{ tpl.template_data.caption|truncatechars:80 }}</p>
+        <p class="text-12 text-ink-muted mt-1 line-clamp-1 tabular-nums">{{ tpl.template_data.caption|truncatechars:80 }}</p>
         {% endif %}
     </a>
     {% empty %}

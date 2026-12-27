@@ -1,0 +1,83 @@
+{# One recommendation on the board (apps/research/board.py). `side` turns the tile over to its evidence or to the plan form. #}
+<li id="item-{{ item.id }}" class="idea idea-{{ t.kind|default:'text' }}{% if t.lead %} idea-lead{% endif %}" x-data="{ side: '' }" :class="side === 'plan' && 'idea-plain'">
+    <div class="flex items-center justify-between gap-3">
+        <p class="meta">{% if item.group == "client" %}This client{% elif item.group == "niche" %}In the niche{% else %}Emerging{% endif %}{% if d.by %}, {{ d.by }}{% endif %}</p>
+        {% if item.is_hypothesis %}<span class="status status-warning">Hypothesis</span>{% else %}<span class="signal" data-level="{{ item.confidence }}"><i></i><i></i><i></i>{{ item.get_confidence_display }}<span class="sr-only"> confidence</span></span>{% endif %}
+    </div>
+
+    <div class="idea-face" x-show="side === ''">
+        {% if t.kind == "lift" and t.lead %}
+        <div class="min-w-0 flex flex-col">
+            <h2 class="idea-name">{{ d.name }}</h2>
+            <p class="idea-figure">+{{ d.pct }}%</p>
+            <p class="text-14">engagement per post against “{{ d.base_name }}”</p>
+            {% if item.evidence %}<div class="max-sm:hidden order-last mt-auto pt-6"><p class="meta">Best posts</p><ul class="text-14 mt-1 space-y-1">{% for e in item.evidence %}<li class="truncate">{{ e.label }}</li>{% endfor %}</ul></div>{% endif %}
+            {% if item.suggested_hook and item.suggested_hook != d.name %}<p class="meta mt-3">Try “{{ item.suggested_hook }}”</p>{% endif %}
+        </div>
+        <div class="duel" aria-hidden="true">
+            <div><div class="duel-track"><span style="height: {{ t.base_height }}%"><b>{{ d.base }}</b></span></div><em>{{ d.base_name }}</em></div>
+            <div data-win="true"><div class="duel-track"><span style="height: 100%"><b>{{ d.value }}</b></span></div><em>{{ d.name }}</em></div>
+        </div>
+        <p class="sr-only">{{ item.observed }}</p>
+        {% elif t.kind == "lift" %}
+        <h2 class="idea-name">{{ d.name }}</h2>
+        <p class="idea-figure">+{{ d.pct }}%</p>
+        <div class="versus" aria-hidden="true">
+            <div data-win="true"><span class="versus-bar"><i style="width: 100%"></i></span><b>{{ d.value }}</b></div>
+            <div><span class="versus-bar"><i style="width: {{ t.base_height }}%"></i></span><b>{{ d.base }}</b></div>
+        </div>
+        <p class="meta">Engagement per post, against “{{ d.base_name }}”</p>
+        <p class="sr-only">{{ item.observed }}</p>
+        {% elif t.kind == "quote" %}
+        <h2 class="idea-quote">“{{ d.quote }}”</h2>
+        <p class="text-14">{{ d.who|default:"A competitor" }}{% if d.note %}, {{ d.note }}{% endif %}</p>
+        {% elif t.kind == "share" %}
+        <div class="flex items-center gap-4">
+            <svg class="share-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="{{ t.share }} 100" data-on="true"/></svg>
+            <p class="idea-figure">{{ d.count }}<small> of {{ d.of }}</small></p>
+        </div>
+        <h2 class="idea-name">{{ d.name }}</h2>
+        <p class="meta">Saved examples, last 60 days</p>
+        {% elif t.kind == "trend" %}
+        <h2 class="idea-name">{{ item.title }}</h2>
+        {% if t.ticks %}<div class="mt-auto"><p class="idea-figure">{{ t.days_left }}<small> day{{ t.days_left|pluralize }} left, roughly</small></p>
+        <div class="ticks" aria-hidden="true">{% for on in t.ticks %}<i{% if on %} data-on="true"{% endif %}></i>{% endfor %}</div></div>{% endif %}
+        <p class="meta">{{ d.who }}{% if d.note %}, {{ d.note }}{% endif %}</p>
+        {% else %}
+        <h2 class="idea-name">{{ item.title }}</h2>
+        <p class="text-14">{{ item.observed }}</p>
+        {% endif %}
+        {% for w in item.warnings %}<p class="text-13 rounded-control px-3 py-2 bg-danger-soft text-danger">{{ w }}</p>{% endfor %}
+        {% if item.outcome %}<p class="flex flex-wrap items-center gap-2"><span class="status status-{% if item.outcome == 'above' %}success{% elif item.outcome == 'below' %}warning{% else %}neutral{% endif %}">Result: {% if item.outcome == 'above' %}above the usual{% elif item.outcome == 'below' %}below the usual{% else %}about the usual{% endif %}</span><span class="meta">{{ item.outcome_detail.engagement }} per post, usually {{ item.outcome_detail.usual }}</span></p>
+        {% elif item.post and item.outcome_detail.reason %}<p class="meta">{{ item.outcome_detail.reason }}</p>{% endif %}
+    </div>
+
+    <div class="space-y-3 text-13" x-show="side === 'evidence'" x-cloak>
+        <h2 class="text-14 font-medium">{{ item.title }}</h2>
+        {% if t.kind == "lift" %}<p>{{ d.posts }} posts against {{ d.base_posts }}, last 90 days.</p>{% endif %}
+        {% if item.evidence %}<ul class="space-y-2">{% for e in item.evidence %}<li>{% if e.url %}<a href="{{ e.url }}" class="link" target="_blank" rel="noopener noreferrer">{{ e.label|truncatechars:70 }}<span class="sr-only"> (opens in a new tab)</span></a>{% else %}<span class="font-medium">{{ e.label|truncatechars:70 }}</span>{% endif %}<span class="meta block">{{ e.source }}, {{ e.date }}</span></li>{% endfor %}</ul>{% endif %}
+        {% if item.why_fits %}<p>{{ item.why_fits }}{% if item.ai_drafted %} <span class="tag">AI draft</span>{% endif %}</p>{% endif %}
+        {% if item.suggested_hook and not t.kind == "quote" %}<p>Try “{{ item.suggested_hook }}”</p>{% endif %}
+        <p class="meta">{% if item.suggested_format %}Format: {{ item.suggested_format }}. {% endif %}{% if item.expires_on %}May stop working by {{ item.expires_on|date:"j M" }}.{% endif %}</p>
+    </div>
+
+    {% if can_manage and item.status == "new" %}
+    <form method="post" x-show="side === 'plan'" x-cloak action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='plan' %}" class="space-y-3">{% csrf_token %}
+        <p class="text-14 font-medium">{{ item.title }}</p>
+        <div class="field"><label for="date-{{ item.id }}" class="label">Plan for</label><input id="date-{{ item.id }}" x-ref="date" type="date" name="target_date" value="{{ plan_date|date:'Y-m-d' }}" class="input"></div>
+        <label class="flex items-center gap-2 text-14"><input type="checkbox" name="draft_caption" value="1" class="checkbox"> Draft a caption with AI</label>
+        <div class="flex gap-1"><button type="submit" class="btn btn-primary btn-sm">Plan a post</button><button type="button" class="btn btn-quiet btn-sm" @click="side = ''">Cancel</button></div>
+    </form>
+    {% endif %}
+
+    <div class="idea-foot" x-show="side !== 'plan'">
+        {% if can_manage and item.status == "new" %}
+        <button type="button" class="btn {% if t.lead %}btn-highlight{% else %}btn-secondary btn-sm{% endif %}" @click="side = 'plan'; $nextTick(() => $refs.date.focus())">Plan a post<span class="sr-only">: {{ item.title }}</span></button>
+        <form method="post" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='idea' %}">{% csrf_token %}<button type="submit" class="btn-icon" title="Save idea" aria-label="Save idea: {{ item.title }}">{% include "studio/shell/_icon.html" with name="bookmark" %}</button></form>
+        <form method="post" action="{% url 'research:item_action' workspace_id=workspace.id item_id=item.id action='dismiss' %}">{% csrf_token %}<button type="submit" class="btn-icon" title="Dismiss" aria-label="Dismiss: {{ item.title }}">{% include "studio/shell/_icon.html" with name="close" %}</button></form>
+        {% elif item.post %}<a href="{% url 'planning:post' workspace_id=workspace.id post_id=item.post_id %}" class="btn btn-secondary btn-sm">Open the post<span class="sr-only">: {{ item.title }}</span></a>
+        {% elif item.idea %}<span class="meta">In the idea bank</span>
+        {% elif item.status == "dismissed" %}<span class="status status-neutral">Dismissed</span>{% endif %}
+        <button type="button" class="idea-turn" @click="side = side ? '' : 'evidence'" :aria-expanded="side === 'evidence'" aria-expanded="false"><span x-text="side ? 'Back' : '{% if item.evidence %}Evidence{% else %}Details{% endif %}'">{% if item.evidence %}Evidence{% else %}Details{% endif %}</span><span class="sr-only">: {{ item.title }}</span></button>
+    </div>
+</li>

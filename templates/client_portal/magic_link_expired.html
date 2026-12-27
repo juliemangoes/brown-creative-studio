@@ -12,29 +12,19 @@
     <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center px-4" style="background: var(--surface-1); font-family: var(--font-body);">
-    <div class="w-full max-w-sm text-center">
-        <div class="rounded-panel border p-8" style="background: var(--surface-0); border-color: var(--border); box-shadow: var(--shadow-lg);">
-            <!-- Icon -->
-            <div class="w-14 h-14 mx-auto rounded-panel flex items-center justify-center mb-5" style="background: var(--warning-50);">
-                <svg class="w-7 h-7" style="color: var(--warning-500);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-
-            <h1 class="text-16 font-bold tracking-tight mb-2" style="color: var(--text-primary); font-family: var(--font-display);">
+<body class="min-h-screen flex flex-col bg-surface text-ink">
+    <main class="auth-main flex-1">
+        <div class="auth-column">
+            <p class="wordmark">{{ SITE_NAME }}</p>
+            <h1 class="page-title">
                 {% translate "This link has expired" %}
             </h1>
-            <p class="text-14 leading-relaxed mb-6" style="color: var(--text-secondary);">
+            <p class="text-16 text-ink-muted mt-3 mb-8">
                 {% translate "Sign-in links are valid for 30 days. Ask your account manager for a new link." %}
             </p>
 
-            <div class="rounded-panel p-4 mb-4" style="background: var(--surface-1); border: 1px solid var(--border);">
-                <p class="text-13 font-medium" style="color: var(--text-primary);">{% translate "Need a new link?" %}</p>
-                <p class="text-12 mt-1" style="color: var(--text-tertiary);">
-                    {% translate "Ask the studio to send you a fresh sign-in link." %}
-                </p>
             </div>
-        </div>
-    </div>
-{% include "about/_public_footer.html" %}
+    </main>
+    {% include "about/_public_footer.html" %}
 </body>
 </html>

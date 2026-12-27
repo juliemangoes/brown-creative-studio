@@ -99,9 +99,8 @@ def _own(workspace, today: date) -> tuple[list[dict], list[str]]:
                 "group": ResearchItem.Group.CLIENT,
                 "title": f"More “{best['group']}” ({label})",
                 "observed": (
-                    f"Posts with {label} “{best['group']}” averaged {best['average']:,.0f} engagement over "
-                    f"{best['posts']} posts, against {baseline['average']:,.0f} for “{baseline['group']}” "
-                    f"({baseline['posts']} posts), in the last {OWN_DAYS} days."
+                    f"{best['average']:,.0f} engagement per post over {best['posts']} posts. “{baseline['group']}”: "
+                    f"{baseline['average']:,.0f} over {baseline['posts']}. Last {OWN_DAYS} days."
                 ),
                 "evidence": [
                     {
@@ -120,6 +119,17 @@ def _own(workspace, today: date) -> tuple[list[dict], list[str]]:
                 else "",
                 "expires_on": today + timedelta(days=30),
                 "pattern": {"metric": metric, "by": breakdown["by"], "group": best["group"]},
+                "display": {
+                    "kind": "lift",
+                    "name": best["group"],
+                    "by": label,
+                    "value": round(best["average"]),
+                    "posts": best["posts"],
+                    "base_name": baseline["group"],
+                    "base": round(baseline["average"]),
+                    "base_posts": baseline["posts"],
+                    "pct": round((best["average"] / baseline["average"] - 1) * 100),
+                },
             }
         )
     if not items:
@@ -151,8 +161,7 @@ def _niche(workspace, today: date) -> tuple[list[dict], list[str]]:
             {
                 "group": ResearchItem.Group.NICHE,
                 "title": f"{fmt.title()} keeps coming up in the niche",
-                "observed": f"{count} of the {len(saved)} examples saved from competitors and reference accounts in "
-                f"the last {NICHE_DAYS} days are {fmt}.",
+                "observed": f"{count} of the {len(saved)} examples saved in the last {NICHE_DAYS} days.",
                 "evidence": [_swipe_evidence(s) for s in examples],
                 "sample_size": len(saved),
                 "confidence": ResearchItem.Confidence.LOW if len(saved) < 10 else ResearchItem.Confidence.MEDIUM,
@@ -160,6 +169,7 @@ def _niche(workspace, today: date) -> tuple[list[dict], list[str]]:
                 "suggested_hook": next((s.hook for s in examples if s.hook), ""),
                 "expires_on": today + timedelta(days=30),
                 "pattern": {"metric": "engagement", "by": "format", "group": fmt.title()},
+                "display": {"kind": "share", "name": fmt.title(), "count": count, "of": len(saved)},
             }
         )
     hooks = [s for s in saved if s.hook]
@@ -179,6 +189,7 @@ def _niche(workspace, today: date) -> tuple[list[dict], list[str]]:
                 "suggested_hook": best.hook,
                 "expires_on": best.expires_on or today + timedelta(days=21),
                 "pattern": {"metric": "engagement"},
+                "display": {"kind": "quote", "quote": best.hook, "who": best.account, "note": best.metric_note},
             }
         )
     if not items:
@@ -219,6 +230,12 @@ def _emerging(workspace, profile, today: date) -> tuple[list[dict], list[str], l
                 "suggested_hook": s.hook,
                 "expires_on": s.expires_on or s.observed_on + timedelta(days=14),
                 "pattern": {"metric": "engagement"},
+                "display": {
+                    "kind": "trend",
+                    "who": s.source_name or s.get_whose_display(),
+                    "note": s.metric_note,
+                    "seen": s.observed_on.isoformat(),
+                },
             }
         )
     try:
@@ -239,6 +256,7 @@ def _emerging(workspace, profile, today: date) -> tuple[list[dict], list[str], l
                 "suggested_format": t.kind.title() if t.kind == "format" else "",
                 "expires_on": t.expires_on,
                 "pattern": {"metric": "engagement"},
+                "display": {"kind": "trend", "who": t.source, "note": "", "seen": t.observed_on.isoformat()},
                 "test_data": t.is_test_data,
             }
         )

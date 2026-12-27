@@ -11,13 +11,18 @@ from django.http import FileResponse, Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import content_disposition_header
+from django.utils.timesince import timeuntil
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.members.models import WorkspaceMembership
 from apps.studio.decorators import in_studio_time, studio_staff_required
 from apps.studio.files import PrivateFile, load_signed
 from apps.studio.permissions import is_client_membership
-from apps.studio.today import build_today, stall_days
+from apps.studio.today import build_today, stall_days, waiting_approvals
+
+
+def _greeting(hour: int) -> str:
+    return "Good morning" if hour < 12 else "Good afternoon" if hour < 18 else "Good evening"
 
 
 @studio_staff_required
@@ -30,14 +35,38 @@ def today(request, workspace_id=None):
             raise PermissionDenied
         selected = request.workspace
     data = build_today(request.user, request.org, selected)
+    now = timezone.now()
     return render(
         request,
         "studio/today.html",
         {
             "today": data,
-            "now": timezone.now(),
+            "now": now,
+            # One unit is enough on the card: "in 7 hours".
+            "next_in": timeuntil(data.next_post.due, now, depth=1) if data.next_post else "",
+            "greeting": _greeting(timezone.localtime().hour),
+            "first_name": (request.user.name or "").split(" ")[0],
             "today_date": timezone.localdate(),
             "stall_days": stall_days(),
+            "studio_tz": settings.STUDIO_TIME_ZONE,
+        },
+    )
+
+
+@studio_staff_required
+@in_studio_time
+def approvals(request):
+    """Everything waiting for approval, across the clients this person works on (never as a client)."""
+    items = waiting_approvals(request.user, request.org)
+    return render(
+        request,
+        "studio/approvals.html",
+        {
+            "columns": [
+                {"title": "With the studio", "items": [i for i in items if i.waiting_on != "Client"]},
+                {"title": "With the client", "items": [i for i in items if i.waiting_on == "Client"]},
+            ],
+            "total": len(items),
             "studio_tz": settings.STUDIO_TIME_ZONE,
         },
     )

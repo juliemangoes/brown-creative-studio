@@ -1,23 +1,21 @@
 {% extends "client_portal/portal_base.html" %}{% load i18n %}
 {% block title %}{% translate "Calendar" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-8">
-    <header><h1 class="display-title">{% translate "Calendar" %}</h1><p class="text-ink-muted mt-1">{% translate "Approved and scheduled content, and what went out recently. Posts waiting for you are in Approvals." %}</p></header>
-    <nav class="flex items-center justify-between gap-3" aria-label="{% translate 'Weeks' %}">
-        <a href="?from={{ prev }}" class="btn btn-quiet btn-sm">← {% translate "Earlier" %}</a>
-        <span class="tabular-nums text-ink-muted">{{ first|date:"j M" }} – {{ last|date:"j M Y" }}</span>
-        <a href="?from={{ next }}" class="btn btn-quiet btn-sm">{% translate "Later" %} →</a>
+<div class="space-y-3">
+    <header><h1 class="page-title">{% translate "Calendar" %}</h1></header>
+    <nav class="pager" aria-label="{% translate 'Weeks' %}">
+        <a href="?from={{ prev }}" class="btn-icon" aria-label="{% translate 'Earlier' %}"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
+        <span class="pager-label tabular-nums">{{ first|date:"j M" }} – {{ last|date:"j M Y" }}</span>
+        <a href="?from={{ next }}" class="btn-icon" aria-label="{% translate 'Later' %}"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
     </nav>
     {% for day, posts in days %}
-    <section aria-labelledby="d-{{ day|date:'Ymd' }}" class="space-y-2">
-        <h2 id="d-{{ day|date:'Ymd' }}" class="section-title">{% if day == today %}{% translate "Today" %}{% else %}{{ day|date:"l j F" }}{% endif %}</h2>
-        <ul class="panel divide-y divide-hairline">
+    <section aria-labelledby="d-{{ day|date:'Ymd' }}" class="day-card">
+        <h2 id="d-{{ day|date:'Ymd' }}" class="day-card-date"{% if day == today %} data-today="true"{% endif %}><span class="day-card-num" aria-hidden="true">{{ day|date:"j" }}</span><span>{% if day == today %}{% translate "Today" %}{% else %}{{ day|date:"l" }}{% endif %}<span class="sr-only"> {{ day|date:"j" }}</span> <span class="block meta">{{ day|date:"F" }}</span></span></h2>
+        <ul class="divide-y divide-hairline min-w-0">
             {% for item in posts %}
-            <li class="px-5 py-3 flex items-start justify-between gap-3">
-                <div class="min-w-0 flex items-start gap-3">
-                    {% with media=item.post.media_attachments.all|first %}{% if media and media.media_asset.media_type == "image" %}<img src="{{ media.media_asset.file.url }}" alt="" class="w-12 h-12 rounded-control object-cover flex-shrink-0">{% endif %}{% endwith %}
-                    <div class="min-w-0"><p class="font-medium">{{ item.post.title|default:item.post.caption|truncatechars:70 }}</p><p class="meta">{{ item.time|time:"H:i" }} · {{ item.platforms|join:", " }}</p></div>
-                </div>
+            <li class="py-3 flex items-center gap-3">
+                {% with media=item.post.media_attachments.all|first %}{% if media and media.media_asset.media_type == "image" %}<img src="{{ media.media_asset.file.url }}" alt="" class="w-12 h-12 rounded-control object-cover flex-shrink-0">{% endif %}{% endwith %}
+                <div class="min-w-0 flex-1"><p class="font-medium">{{ item.post.title|default:item.post.caption|truncatechars:70 }}</p><p class="meta">{{ item.time|time:"H:i" }}, {{ item.platforms|join:", " }}</p></div>
                 {% if item.status == "published" %}<span class="status status-success">{% translate "Published" %}</span>{% elif item.status == "approved" %}<span class="status status-info">{% translate "Approved" %}</span>{% else %}<span class="status status-accent">{% translate "Scheduled" %}</span>{% endif %}
             </li>
             {% endfor %}

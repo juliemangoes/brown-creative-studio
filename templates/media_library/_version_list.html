@@ -32,11 +32,11 @@
       {% if version.change_description %}
       <p class="text-12 mt-0.5 truncate" style="color: var(--text-secondary, var(--text-secondary));">{{ version.change_description }}</p>
       {% endif %}
-      <p class="text-12 mt-0.5" style="color: var(--text-ghost, var(--text-secondary));">{{ version.created_at|date:"M j, Y g:i A" }}</p>
+      <p class="text-12 mt-0.5" style="color: var(--text-ghost, var(--text-secondary));">{{ version.created_at|date:"j M Y, H:i" }}</p>
     </div>
 
     {% if asset.current_version_id != version.id and not asset.is_shared %}
-    <button class="text-12 font-semibold px-2.5 py-1 rounded-control flex-shrink-0 ml-version-restore"
+    <button class="text-12 font-semibold px-2.5 py-1 rounded-full flex-shrink-0 ml-version-restore"
             style="color: var(--primary, var(--accent));"
             hx-post="{% url 'media_library:version_restore' workspace_id=workspace.id asset_id=asset.id version_id=version.id %}"
             hx-target="#version-list-{{ asset.id }}"

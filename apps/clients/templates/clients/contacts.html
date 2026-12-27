@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Contacts · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
 
     <section class="panel" aria-labelledby="contacts-title">
@@ -10,8 +10,8 @@
             {% if can_edit %}<button type="button" class="btn btn-primary btn-sm" @click="panel = 'new'">Add contact</button>{% endif %}
         </div>
         {% if rows %}
-        <div class="overflow-x-auto">
-            <table class="table">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Contacts">
+            <table class="table table-stack">
                 <thead><tr><th scope="col">Name</th><th scope="col">Email and phone</th><th scope="col">Role</th><th scope="col">Portal</th>{% if can_edit %}<th scope="col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                 <tbody>
                     {% for contact, form in rows %}
@@ -25,8 +25,8 @@
                                 {% if contact.is_billing %}<span class="status status-neutral">Receives invoices</span>{% endif %}
                             </div>
                         </td>
-                        <td class="text-14">{% if contact.user_id %}<span class="status status-success">Has access</span>{% else %}<span class="text-ink-muted">Not invited</span>{% endif %}</td>
-                        {% if can_edit %}<td class="text-right"><button type="button" class="btn btn-quiet btn-sm" @click="panel = '{{ contact.pk }}'">Edit<span class="sr-only"> {{ contact.name }}</span></button></td>{% endif %}
+                        <td class="text-14" data-cell="end">{% if contact.user_id %}<span class="status status-success">Has access</span>{% else %}<span class="text-ink-muted">Not invited</span>{% endif %}</td>
+                        {% if can_edit %}<td class="text-right" data-cell="action"><button type="button" class="btn btn-secondary btn-sm" @click="panel = '{{ contact.pk }}'">Edit<span class="sr-only"> {{ contact.name }}</span></button></td>{% endif %}
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -36,7 +36,7 @@
         <div class="panel-body">{% include "ds/_state.html" with kind="empty" title="No contacts yet" body="Add the people you work with at this client: who approves content and who receives invoices." %}</div>
         {% endif %}
     </section>
-    <p class="meta mt-3">Portal access is managed in <a href="{% url 'workspaces:settings' workspace_id=workspace.id %}" class="link">client settings</a>. Contact details here are for the studio only.</p>
+    <p class="meta mt-3"><a href="{% url 'workspaces:settings' workspace_id=workspace.id %}" class="link">Manage portal access</a></p>
 
     {% if can_edit %}
     <template x-teleport="body">

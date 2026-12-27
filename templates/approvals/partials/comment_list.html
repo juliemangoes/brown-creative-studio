@@ -11,17 +11,17 @@
             <div class="flex items-center gap-2 mb-0.5">
                 <span class="text-13 font-semibold text-ink">{{ comment.author.display_name }}</span>
                 {% if comment.visibility == 'internal' %}
-                <span class="text-12 font-semibold uppercase tracking-wider text-warning bg-warning-soft px-1.5 py-0.5 rounded-control">Internal</span>
+                <span class="text-12 font-semibold text-warning bg-warning-soft px-1.5 py-0.5 rounded-control">Internal</span>
                 {% endif %}
                 <span class="text-12 text-ink-muted ml-auto">{{ comment.created_at|timesince }} ago</span>
             </div>
-            {% if comment.pin %}<p class="meta">{{ comment.pin.media_asset.filename }} · {{ comment.pin.label }}</p>{% endif %}{# Brown Creative Studio: pins (CHANGES.md) #}
+            {% if comment.pin %}<p class="meta">{{ comment.pin.media_asset.filename }}, {{ comment.pin.label }}</p>{% endif %}{# Brown Creative Studio: pins (CHANGES.md) #}
             <p class="text-14 text-ink-muted leading-relaxed whitespace-pre-wrap">{{ comment.body }}</p>
 
             {% if comment.attachment %}
             <div class="mt-2">
-                {# Served by a view, not MEDIA_URL: an internal comment's attachment must not be
-                   fetchable by anyone holding the URL. See PUBLIC_MEDIA_PREFIXES in config/urls.py. #}
+                {% comment %} Served by a view, not MEDIA_URL: an internal comment's attachment must not be
+                   fetchable by anyone holding the URL. See PUBLIC_MEDIA_PREFIXES in config/urls.py. {% endcomment %}
                 <img src="{% url 'approvals:comment_attachment' workspace_id=workspace.id post_id=post.id comment_id=comment.id %}" alt="Attachment" class="max-w-xs rounded-control border border-hairline">
             </div>
             {% endif %}

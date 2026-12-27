@@ -11,11 +11,11 @@ Shows all draft platform posts in a table. Loaded via HTMX into #tab-content.
         <thead>
             <tr class="border-b border-hairline text-left">
                 <th class="pl-4 w-8"></th>
-                <th class="px-4 py-3 text-12 font-semibold text-ink-muted uppercase tracking-wider">Media</th>
-                <th class="px-4 py-3 text-12 font-semibold text-ink-muted uppercase tracking-wider">Caption</th>
-                <th class="px-4 py-3 text-12 font-semibold text-ink-muted uppercase tracking-wider">Platform</th>
-                <th class="px-4 py-3 text-12 font-semibold text-ink-muted uppercase tracking-wider">Author</th>
-                <th class="px-4 py-3 text-12 font-semibold text-ink-muted uppercase tracking-wider">Last Updated</th>
+                <th class="px-4 py-3 text-12 font-semibold text-ink-muted">Media</th>
+                <th class="px-4 py-3 text-12 font-semibold text-ink-muted">Caption</th>
+                <th class="px-4 py-3 text-12 font-semibold text-ink-muted">Platform</th>
+                <th class="px-4 py-3 text-12 font-semibold text-ink-muted">Author</th>
+                <th class="px-4 py-3 text-12 font-semibold text-ink-muted">Last updated</th>
                 <th class="px-4 py-3 w-10"></th>
             </tr>
         </thead>
@@ -74,7 +74,7 @@ Shows all draft platform posts in a table. Loaded via HTMX into #tab-content.
                 <td class="px-4 py-3 text-12 text-ink-muted tabular-nums whitespace-nowrap">
                     {{ pp.post.updated_at|timesince }} ago
                     {% if pp.post.proposed_publish_at %}
-                    <span class="block text-12 text-accent" title="Proposed publishing time">Proposed Publishing {% timezone display_timezone %}{{ pp.post.proposed_publish_at|date:"M j, g:i A" }}{% endtimezone %}</span>
+                    <span class="block text-12 text-accent" title="Proposed publishing time">Proposed Publishing {% timezone display_timezone %}{{ pp.post.proposed_publish_at|date:"j M, H:i" }}{% endtimezone %}</span>
                     {% endif %}
                 </td>
                 <td class="px-4 py-3 text-right" @click.stop>
@@ -89,15 +89,12 @@ Shows all draft platform posts in a table. Loaded via HTMX into #tab-content.
     {% include "calendar/partials/_no_channels_empty_state.html" %}
     {% else %}
     <div class="text-center py-20 px-6">
-        <div class="w-16 h-16 mx-auto rounded-panel bg-sunken flex items-center justify-center mb-4">
-            <svg class="w-7 h-7 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </div>
         <p class="text-14 font-medium text-ink-muted mb-1">No drafts</p>
         <p class="text-12 text-ink-muted mb-5 max-w-[240px] mx-auto">Draft posts will appear here as you create them</p>
         <a href="{% url 'composer:compose' workspace_id=workspace.id %}"
-           class="inline-flex items-center gap-1.5 px-5 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150">
+           class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Create Post
+            Create post
         </a>
     </div>
     {% endif %}

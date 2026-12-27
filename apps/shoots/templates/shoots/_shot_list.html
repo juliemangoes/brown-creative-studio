@@ -1,0 +1,64 @@
+{% comment %}The shot list in one of three views: by post, in filming order, or what is said.{% endcomment %}
+{% url 'shoots:detail' workspace_id=workspace.id shoot_id=shoot.id as here %}
+<section aria-labelledby="shots-title" class="space-y-3">
+    <h2 id="shots-title" class="sr-only">Shot list</h2>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav class="segmented" aria-label="Shot list views">
+            <a href="{{ here }}" class="segment"{% if view == "posts" %} aria-current="page"{% endif %}>By post</a>
+            <a href="{{ here }}?view=order" class="segment"{% if view == "order" %} aria-current="page"{% endif %}>Filming order</a>
+            <a href="{{ here }}?view=script" class="segment"{% if view == "script" %} aria-current="page"{% endif %}>Script</a>
+        </nav>
+        {% if can_manage %}<div class="flex gap-2">
+            {% if view == "order" and shots %}<form method="post" action="{% url 'shoots:shots_order' workspace_id=workspace.id shoot_id=shoot.id %}">{% csrf_token %}<input type="hidden" name="tidy" value="1"><input type="hidden" name="view" value="order"><button type="submit" class="btn btn-secondary">Tidy the order</button></form>{% endif %}
+            <button type="button" class="btn btn-secondary" @click="panel = 'shot'; ShotList.add()">{% include "studio/shell/_icon.html" with name="plus" %}Add a shot</button>
+        </div>{% endif %}
+    </div>
+
+    {% if not shots %}
+    <div class="panel panel-body">{% include "ds/_state.html" with kind="empty" title="No shots yet" body="Start from the planned posts below, or add a shot." %}</div>
+
+    {% elif view == "posts" %}
+    {% for group in posts %}
+    <article class="panel">
+        <div class="panel-header shot-head">
+            <div class="min-w-0">
+                <h3 class="section-title">{% if group.post %}<a href="{% url 'planning:post' workspace_id=workspace.id post_id=group.post.id %}" class="hover:underline">{{ group.post.title|default:"Untitled post"|truncatechars:60 }}</a>{% else %}Other shots{% endif %}</h3>
+                {% if group.post %}<p class="meta">{% if group.post.content_plan.format %}{{ group.post.content_plan.get_format_display }}{% endif %}{% with d=group.post.scheduled_at|default:group.post.proposed_publish_at %}{% if d %}{% if group.post.content_plan.format %}, {% endif %}goes out {{ d|date:"D j M" }}{% endif %}{% endwith %}</p>{% endif %}
+            </div>
+            <div class="shot-kinds">{% for k in group.kinds %}{% include "shoots/_kind.html" with kind=k.kind label=k.label n=k.n %}{% endfor %}</div>
+        </div>
+        <ul class="shots">{% for shot in group.shots %}{% include "shoots/_shot_row.html" %}{% endfor %}</ul>
+        {% if group.gaps or can_manage %}<div class="shot-foot">
+            <p class="text-13 text-warning">{{ group.gaps|join:". " }}{% if group.gaps %}.{% endif %}</p>
+            {% if can_manage %}<button type="button" class="btn btn-quiet btn-sm" @click="panel = 'shot'; ShotList.add('{{ group.post.id|default:'' }}')">Add a shot<span class="sr-only"> for {{ group.post.title|default:"no post" }}</span></button>{% endif %}
+        </div>{% endif %}
+    </article>
+    {% endfor %}
+
+    {% elif view == "order" %}
+    <div class="space-y-3" data-order="{% url 'shoots:shots_order' workspace_id=workspace.id shoot_id=shoot.id %}">
+    {% for group in places %}
+    <article class="panel">
+        <div class="panel-header"><h3 class="section-title">{% if group.later %}Record later{% else %}{{ group.place|default:"No place yet" }}{% endif %}</h3><span class="chip">{{ group.shots|length }} shot{{ group.shots|length|pluralize }}, {{ group.label }}</span></div>
+        <ol class="shots"{% if can_manage and not group.later %} data-place="{{ group.place }}"{% endif %}>{% for shot in group.shots %}{% include "shoots/_shot_row.html" with movable=True show_post=True %}{% endfor %}</ol>
+    </article>
+    {% endfor %}
+    </div>
+    <p class="sr-only" role="status" data-order-status></p>
+
+    {% else %}
+    {% for shot in spoken %}
+    <article class="panel panel-body">
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">{% include "shoots/_kind.html" with kind=shot.kind label=shot.get_kind_display n=None %}
+                <div class="min-w-0"><h3 class="shot-title">{% if shot.who %}{{ shot.who }}{% else %}{{ shot.get_kind_display|default:"Lines" }}{% endif %}</h3><p class="meta">{{ shot.code }}, {{ shot.description }}{% if shot.later %}, recorded later{% endif %}</p></div></div>
+            <div class="shot-end">{% if shot.speaking %}<span class="chip">About {{ shot.speaking }} s</span>{% endif %}
+                {% if can_manage %}<button type="button" class="btn btn-secondary btn-sm" @click="panel = 'shot'; ShotList.edit('{{ shot.id }}', 'script')">{% if shot.script %}Edit{% else %}Write{% endif %}<span class="sr-only"> what is said in {{ shot.code }}</span></button>{% endif %}</div>
+        </div>
+        {% if shot.script %}<p class="script-text">{{ shot.script }}</p>{% else %}<p class="text-14 text-warning mt-3">Not written yet</p>{% endif %}
+    </article>
+    {% empty %}
+    <div class="panel panel-body">{% include "ds/_state.html" with kind="empty" title="Nothing to say yet" body="Lines to camera and voice-overs appear here." %}</div>
+    {% endfor %}
+    {% endif %}
+</section>

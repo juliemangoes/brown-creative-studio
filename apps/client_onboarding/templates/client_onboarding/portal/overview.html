@@ -2,9 +2,9 @@
 {% load i18n %}
 {% block title %}{% translate "Getting started" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
-<div class="space-y-8">
+<div class="space-y-3">
     <header>
-        <h1 class="display-title">{% if run.status == "completed" %}{% translate "You're all set" %}{% else %}{% translate "Getting started" %}{% endif %}</h1>
+        <h1 class="page-title">{% if run.status == "completed" %}{% translate "You're all set" %}{% else %}{% translate "Getting started" %}{% endif %}</h1>
         {% if run.status == "completed" %}
         <p class="text-ink-muted mt-2">{% translate "Thank you. Onboarding is complete and the studio has everything it needs to start." %}</p>
         {% else %}
@@ -38,7 +38,7 @@
     <section aria-labelledby="timeline-title">
         <h2 id="timeline-title" class="section-title mb-3">{% translate "What happens next" %}</h2>
         <ol class="panel divide-y divide-hairline">
-            {% for item in run.timeline %}<li class="flex items-center justify-between gap-3 px-5 py-3"><span>{{ item.label }}</span><span class="meta">{{ item.when }}</span></li>{% endfor %}
+            {% for item in run.timeline %}<li class="flex items-center justify-between gap-3 py-3"><span>{{ item.label }}</span><span class="meta">{{ item.when }}</span></li>{% endfor %}
         </ol>
     </section>
     {% endif %}

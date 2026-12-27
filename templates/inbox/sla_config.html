@@ -11,7 +11,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </a>
         <div>
-            <h2 class="text-20 font-semibold text-ink tracking-tight">SLA Settings</h2>
+            <h2 class="page-title">SLA Settings</h2>
             <p class="text-14 text-ink-muted mt-0.5">Set response time targets for your inbox.</p>
         </div>
     </div>
@@ -55,9 +55,9 @@
 
             <div class="flex items-center gap-3 mt-8 pt-5 border-t border-hairline">
                 <button type="submit"
-                        class="inline-flex items-center gap-1.5 px-5 py-2 text-13 font-semibold text-on-accent rounded-control transition-all duration-150 cursor-pointer"
+                        class="inline-flex items-center gap-1.5 px-5 py-2 text-13 font-semibold text-on-accent rounded-full transition-all duration-150 cursor-pointer"
                         style="background: var(--primary); box-shadow: var(--shadow-primary);">
-                    Save Settings
+                    Save settings
                 </button>
                 <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
                    class="text-13 font-medium text-ink-muted hover:text-ink transition-colors">Cancel</a>

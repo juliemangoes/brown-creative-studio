@@ -1,33 +1,33 @@
 {% extends "base.html" %}
 {% block title %}{{ invoice }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+<div class="w-full" x-data="{ panel: null }">
+    <header class="page-head">
         <div>
-            <p class="meta mb-1"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Billing</a></p>
+            <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ invoice.get_kind_display }} {{ invoice.number|default:"(draft)" }}</h1>
-            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=invoice %}<span class="meta">{{ invoice.get_purpose_display }}{% if invoice.viewed_at %} · viewed by the client {{ invoice.viewed_at|date:"j M, H:i" }}{% endif %}</span></div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=invoice %}<span class="meta">{{ invoice.get_purpose_display }}{% if invoice.viewed_at %}, viewed by the client {{ invoice.viewed_at|date:"j M, H:i" }}{% endif %}</span></div>
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{% url 'billing:invoice_pdf' workspace_id=workspace.id invoice_id=invoice.id %}" class="btn btn-secondary">PDF</a>
             {% if can_manage %}
             {% if invoice.status == "draft" %}
             <form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}">{% csrf_token %}<input type="hidden" name="action" value="send"><button type="submit" class="btn btn-primary">Send to the client</button></form>
-            {% elif invoice.is_open %}
+            {% elif invoice.is_open and not invoice.is_credit_note %}
             <button type="button" class="btn btn-primary" @click="panel = 'payment'">Record a payment</button>
             {% endif %}
             {% endif %}
         </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 space-y-3 min-w-0">
             {% include "billing/_document.html" %}
             {% if can_manage and invoice.status == "draft" %}
             <section class="panel panel-body" aria-labelledby="add-line-title">
                 <h2 id="add-line-title" class="section-title mb-3">Add a line</h2>
                 <form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">{% csrf_token %}<input type="hidden" name="action" value="add_line">
-                    <div class="field sm:col-span-6"><label class="label" for="line-item">From the catalog</label><select id="line-item" name="catalog_item" class="select"><option value="">Write my own</option>{% for item in catalog %}<option value="{{ item.id }}">{{ item.name }} · {{ item.currency }} {{ item.unit_price }} {{ item.get_unit_display }}</option>{% endfor %}</select></div>
+                    <div class="field sm:col-span-6"><label class="label" for="line-item">From the catalog</label><select id="line-item" name="catalog_item" class="select"><option value="">Write my own</option>{% for item in catalog %}<option value="{{ item.id }}">{{ item.name }} · {{ item.currency }} {{ item.unit_price|floatformat:"2g" }} {{ item.get_unit_display }}</option>{% endfor %}</select></div>
                     <div class="field sm:col-span-6"><label class="label" for="line-desc">Description</label><input id="line-desc" name="description" class="input" placeholder="Leave empty to use the catalog name"></div>
                     <div class="field"><label class="label" for="line-qty">Qty</label><input id="line-qty" name="quantity" class="input" inputmode="decimal" value="1"></div>
                     <div class="field sm:col-span-2"><label class="label" for="line-price">Unit price</label><input id="line-price" name="unit_price" class="input" inputmode="decimal" placeholder="From the catalog"></div>
@@ -53,15 +53,15 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-3 min-w-0">
             {% if payments %}
             <section class="panel" aria-labelledby="payments-title">
                 <div class="panel-header"><h2 id="payments-title" class="section-title">Payments</h2></div>
                 <ul class="divide-y divide-hairline">
                     {% for p in payments %}
-                    <li class="px-5 py-3 space-y-1">
-                        <div class="flex items-center justify-between gap-2"><span class="font-medium tabular-nums">{{ p.currency }} {{ p.amount }}</span>{% include "billing/_status.html" with obj=p %}</div>
-                        <p class="meta">{{ p.get_method_display }} · {{ p.received_on|date:"j M Y" }}{% if p.reference %} · ref. {{ p.reference }}{% endif %}{% if p.provider == "mock" %} · test payment{% endif %}</p>
+                    <li class="py-3 space-y-1">
+                        <div class="flex items-center justify-between gap-2"><span class="font-medium tabular-nums">{{ p.currency }} {{ p.amount|floatformat:"2g" }}</span>{% include "billing/_status.html" with obj=p %}</div>
+                        <p class="meta">{{ p.get_method_display }}, {{ p.received_on|date:"j M Y" }}{% if p.reference %}, ref. {{ p.reference }}{% endif %}{% if p.provider == "mock" %}, test payment{% endif %}</p>
                         {% for proof in p.proofs.all %}<a href="{{ proof.signed_url }}" class="link text-13">Receipt ({{ proof.file_format|upper }}, {{ proof.size_label }})</a>{% endfor %}
                         {% if p.rejection_reason %}<p class="text-13 text-danger">{{ p.rejection_reason }}</p>{% endif %}
                         {% if can_manage and p.status == "pending" %}
@@ -80,7 +80,6 @@
             {% if invoice.status != "draft" %}
             <section class="panel panel-body space-y-3" aria-labelledby="share-title">
                 <h2 id="share-title" class="section-title">Client access</h2>
-                <p class="text-14 text-ink-muted">Billing contacts see it in the portal. People without a portal login can use this link:</p>
                 <input class="input" readonly value="{{ share_url }}" aria-label="Share link" @focus="$el.select()">
             </section>
             {% endif %}
@@ -106,7 +105,7 @@
             </section>
             {% endif %}
             {% if invoice.tax_document %}<p class="meta">Tax document: {{ invoice.tax_document.get_status_display }} {{ invoice.tax_document.official_number }}{% if invoice.tax_document.is_test %} (test, not valid for tax){% endif %}</p>{% endif %}
-            {% if credit_notes %}<section class="panel panel-body"><h2 class="section-title mb-2">Credit notes</h2><ul class="space-y-1">{% for cn in credit_notes %}<li><a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=cn.id %}" class="link">{{ cn.number|default:"Draft" }}</a> · {{ cn.currency }} {{ cn.total }} {% include "billing/_status.html" with obj=cn %}</li>{% endfor %}</ul></section>{% endif %}
+            {% if credit_notes %}<section class="panel panel-body"><h2 class="section-title mb-2">Credit notes</h2><ul class="space-y-1">{% for cn in credit_notes %}<li><a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=cn.id %}" class="link">{{ cn.number|default:"Draft" }}</a>, {{ cn.currency }} {{ cn.total|floatformat:"2g" }} {% include "billing/_status.html" with obj=cn %}</li>{% endfor %}</ul></section>{% endif %}
             {% if invoice.internal_notes and invoice.status != "draft" %}<section class="panel panel-body"><h2 class="section-title mb-1">Internal notes</h2><p class="text-14 whitespace-pre-line">{{ invoice.internal_notes }}</p></section>{% endif %}
         </aside>
     </div>

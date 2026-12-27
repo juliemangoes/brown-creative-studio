@@ -1,0 +1,41 @@
+{% comment %}Add or edit one shot. Filled in by shotlist.js. Context: shot_form, shoot, people, statuses, view.{% endcomment %}
+<form method="post" id="shot-form" class="side-panel shot-form" role="dialog" aria-modal="true" aria-labelledby="shot-form-title" data-add="{% url 'shoots:shot_add' workspace_id=workspace.id shoot_id=shoot.id %}" action="{% url 'shoots:shot_add' workspace_id=workspace.id shoot_id=shoot.id %}">
+    {% csrf_token %}<input type="hidden" name="view" value="{{ view }}">
+    <div class="side-panel-header"><div><p class="meta">{{ shoot.title }}</p><h2 id="shot-form-title" class="text-20 font-semibold">Add a shot</h2></div>
+        <button type="button" class="btn-icon" @click="panel = null" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="side-panel-body space-y-5">
+        <fieldset><legend class="label">Type</legend>
+            <div class="kind-picker">{% for c in shot_form.kind %}<label class="kind-option" for="{{ c.id_for_label }}">{{ c.tag }}{% include "shoots/_kind.html" with kind=c.data.value label=c.choice_label n=None %}<span>{{ c.choice_label }}</span></label>{% endfor %}</div>
+        </fieldset>
+        <div class="field"><label class="label" for="{{ shot_form.description.id_for_label }}">{{ shot_form.description.label }}</label>{{ shot_form.description }}<p class="help" data-only-add>One per line adds several.</p></div>
+        <div class="field for-words"><label class="label" for="{{ shot_form.script.id_for_label }}">{{ shot_form.script.label }}</label>{{ shot_form.script }}<p class="help" data-speaking aria-live="polite"></p></div>
+        <label class="for-audio flex items-center gap-2 text-14" for="{{ shot_form.later.id_for_label }}">{{ shot_form.later }} {{ shot_form.later.label }}</label>
+        <div class="field"><label class="label" for="{{ shot_form.post.id_for_label }}">{{ shot_form.post.label }}</label>{{ shot_form.post }}</div>
+        <div class="for-camera grid grid-cols-2 gap-3">
+            <div class="field"><label class="label" for="{{ shot_form.framing.id_for_label }}">Framing</label>{{ shot_form.framing }}</div>
+            <div class="field"><label class="label" for="{{ shot_form.movement.id_for_label }}">Movement</label>{{ shot_form.movement }}</div>
+            <div class="field"><label class="label" for="{{ shot_form.orientation.id_for_label }}">Orientation</label>{{ shot_form.orientation }}</div>
+            <div class="field"><label class="label" for="{{ shot_form.seconds.id_for_label }}">{{ shot_form.seconds.label }}</label>{{ shot_form.seconds }}</div>
+            <label class="for-video col-span-2 flex items-center gap-2 text-14" for="{{ shot_form.slow_motion.id_for_label }}">{{ shot_form.slow_motion }} Slow motion</label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="field"><label class="label" for="{{ shot_form.location.id_for_label }}">{{ shot_form.location.label }}</label>{{ shot_form.location }}</div>
+            <div class="field"><label class="label" for="{{ shot_form.who.id_for_label }}">{{ shot_form.who.label }}</label>{{ shot_form.who }}</div>
+        </div>
+        <div class="field"><label class="label" for="{{ shot_form.needs.id_for_label }}">{{ shot_form.needs.label }}</label>{{ shot_form.needs }}</div>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="field"><label class="label" for="{{ shot_form.minutes.id_for_label }}">{{ shot_form.minutes.label }}</label>{{ shot_form.minutes }}</div>
+            <div class="field"><label class="label" for="{{ shot_form.priority.id_for_label }}">Priority</label>{{ shot_form.priority }}</div>
+        </div>
+        <div class="field"><label class="label" for="{{ shot_form.notes.id_for_label }}">{{ shot_form.notes.label }}</label>{{ shot_form.notes }}</div>
+        <div class="field" data-only-edit hidden><label class="label" for="shot-status">Status</label><select id="shot-status" name="status" class="select" disabled>{% for v, l in statuses %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+        <datalist id="shot-places">{% for p in shoot.locations %}<option value="{{ p }}"></option>{% endfor %}</datalist>
+        <datalist id="shot-people">{% for p in people %}<option value="{{ p }}"></option>{% endfor %}</datalist>
+    </div>
+    <div class="side-panel-footer">
+        <button type="submit" form="shot-remove" class="btn btn-danger-quiet mr-auto" data-only-edit hidden>Remove</button>
+        <button type="button" class="btn btn-quiet" @click="panel = null">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-submit>Add</button>
+    </div>
+</form>
+<form method="post" id="shot-remove" onsubmit="return confirm('Remove this shot from the list?')">{% csrf_token %}<input type="hidden" name="delete" value="1"><input type="hidden" name="view" value="{{ view }}"></form>

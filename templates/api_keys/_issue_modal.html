@@ -43,8 +43,7 @@ reveal modal on top of the freshly-rendered list page.
                                 hx-trigger="change"
                                 hx-target="#workspace-options-target"
                                 hx-include="this"
-                                class="input-focus w-full pl-3 pr-10 py-2 text-14 rounded-control outline-none transition-colors"
-                                style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
+                                class="select w-full">
                             <option value="">Pick a workspace…</option>
                             {% for ws in issuance.workspaces %}
                             <option value="{{ ws.id }}">{{ ws.name }}</option>
@@ -67,12 +66,12 @@ reveal modal on top of the freshly-rendered list page.
 
                 <div class="flex items-center justify-end gap-3 px-6 pt-5 pb-6 flex-shrink-0">
                     <button type="button" @click="showIssueModal = false"
-                            class="btn-neutral px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
+                            class="btn-neutral px-4 py-2 text-14 font-medium rounded-full cursor-pointer"
                             style="background: var(--neutral-100); color: var(--text-primary);">
                         Cancel
                     </button>
                     <button type="submit"
-                            class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                            class="btn-primary-hover px-5 py-2 text-14 font-medium rounded-full cursor-pointer"
                             style="background: var(--primary); color: var(--on-accent);">
                         Generate
                     </button>

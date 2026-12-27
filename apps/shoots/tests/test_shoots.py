@@ -321,7 +321,7 @@ def test_today_shows_upcoming_shoot_days_and_posts_without_a_shoot(client, studi
     _plan(studio, "Needs a shoot", offset=9, stage=ContentPlan.Stage.SHOT_NEEDED)
     client.force_login(studio["owner"])
     body = client.get(reverse("studio:today")).content.decode()
-    assert "Brunch shoot" in body and "Missing:" in body and "No crew" in body
+    assert "Brunch shoot" in body and "No crew" in body
     assert "Needs a shoot" in body
     shoot.crew.add(studio["freelancer"])
     client.force_login(studio["freelancer"])

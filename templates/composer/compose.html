@@ -46,21 +46,16 @@
 
     /* Platform account checkbox pill - compact for header row */
     .acct-pill {
-        display: flex; align-items: center; gap: 6px;
-        padding: 5px 10px; border-radius: 9999px;
-        border: 1.5px solid var(--hairline);
-        background: var(--surface);
-        cursor: pointer; user-select: none;
-        transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
-        white-space: nowrap;
+        display: flex; align-items: center; gap: 8px;
+        padding: 5px 12px 5px 10px; border-radius: var(--radius-control);
+        border: 1px solid var(--hairline-strong); background: var(--surface);
+        font-size: 0.875rem; font-weight: 500;
+        cursor: pointer; user-select: none; white-space: nowrap;
     }
     .acct-pill:hover { border-color: var(--control-border); background: var(--canvas); }
-    .acct-pill.selected {
-        border-color: var(--accent); background: var(--accent-soft);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
-    }
+    .acct-pill.selected { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
     .acct-pill .checkmark {
-        width: 16px; height: 16px; border-radius: var(--radius-control);
+        width: 16px; height: 16px; border-radius: calc(var(--radius-control) / 2);
         border: 1.5px solid var(--control-border); flex-shrink: 0;
         display: flex; align-items: center; justify-content: center;
         transition: all 150ms ease;
@@ -277,22 +272,24 @@
 </style>
 {% endblock %}
 
+{% block page_mode %}page-fill{% endblock %}
+{% block bottom_bar %}{# Full screen on phones: the actions of the post are along the bottom, Back leaves. #}{% endblock %}
 {% block content %}
-<div class="composer-main flex flex-col flex-1"
+<div class="composer-main card-fill flex flex-col"
      x-data="composerApp()"
      @keydown.meta.s.prevent="saveDraft()"
      @keydown.ctrl.s.prevent="saveDraft()">
 
     <!-- Page header -->
-    <div class="flex items-center gap-3 px-4 sm:px-6 py-3 border-b border-hairline flex-shrink-0">
+    <div class="gutter flex items-center gap-3 py-3 border-b border-hairline flex-shrink-0">
         <button aria-label="Back" @click="if (document.referrer && document.referrer.startsWith(location.origin)) { history.back(); } else { location.href='{% url 'composer:create_landing' workspace_id=workspace.id %}'; }"
-                class="inline-flex items-center justify-center w-8 h-8 rounded-control border border-hairline text-ink-muted hover:text-ink hover:border-control hover:bg-sunken transition-all duration-150 cursor-pointer">
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-hairline text-ink-muted hover:text-ink hover:border-control hover:bg-sunken transition-all duration-150 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <h1 class="text-16 font-semibold text-ink" style="letter-spacing: -0.01em;">{% if is_edit %}Edit{% else %}Create{% endif %}</h1>
+        <h1 class="text-20 tracking-tight text-ink">{% if is_edit %}Edit post{% else %}New post{% endif %}</h1>
         <!-- Preview toggle (mobile only) -->
         <button type="button" @click="showPreviewPanel = true"
-                class="lg:hidden ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-hairline text-ink-muted text-12 font-semibold hover:border-control hover:bg-sunken transition-all duration-150 cursor-pointer">
+                class="lg:hidden ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline text-ink-muted text-12 font-semibold hover:border-control hover:bg-sunken transition-all duration-150 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Preview</span>
             <span x-show="selectedAccounts.length > 0"
@@ -309,7 +306,7 @@
     <!-- ════════════════════════════════════════════════════════════
          CENTER PANEL - Caption Editor + Actions
          ════════════════════════════════════════════════════════════ -->
-    <div class="panel-center flex flex-col bg-canvas min-h-0">
+    <div class="panel-center flex flex-col bg-surface min-h-0">
         <form id="composer-form"
               hx-post="{% if post %}{% url 'composer:save_post_edit' workspace_id=workspace.id post_id=post.id %}{% else %}{% url 'composer:save_post' workspace_id=workspace.id %}{% endif %}"
               hx-swap="none"
@@ -324,7 +321,7 @@
             <input type="hidden" name="account_scope" value="{{ account_scope }}">
             {% endif %}
 
-            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 panel-scroll relative" style="z-index: 0;">
+            <div class="gutter flex-1 overflow-y-auto py-5 space-y-5 panel-scroll relative" style="z-index: 0;">
 
                 <!-- Platform account pills -->
                 <div class="flex items-center gap-2 flex-wrap">
@@ -412,7 +409,7 @@
                         <p class="text-12 text-ink-muted">This post is <span class="font-semibold">{{ post.get_status_display|default:post.status }}</span> and read-only. Use <span class="font-semibold">Clone</span> to repost an editable copy.</p>
                     </div>
                     <button type="button"
-                            class="text-12 font-semibold px-3 py-1.5 rounded-control bg-ink text-canvas hover:bg-ink flex-shrink-0 cursor-pointer"
+                            class="text-12 font-semibold px-3 py-1.5 rounded-full bg-ink text-canvas hover:bg-ink flex-shrink-0 cursor-pointer"
                             hx-post="{% url 'composer:clone_post' workspace_id=workspace.id post_id=post.id %}"
                             title="Create an editable draft copy">
                         Clone
@@ -436,7 +433,7 @@
 
                 <!-- Title (conditional - only when YouTube/Pinterest selected) -->
                 <div x-show="anyPlatformNeedsTitle" x-transition x-cloak>
-                    <label class="block text-14 font-semibold text-ink-muted uppercase tracking-wider mb-2"
+                    <label class="block text-14 font-semibold text-ink-muted mb-2"
                            x-text="titleLabel">Title</label>
                     <input type="text" name="title"
                            class="w-full text-14 font-medium text-ink px-4 py-3 rounded-panel border border-hairline bg-surface outline-none transition-all duration-150 focus:border-accent focus:ring-2 focus:ring-accent-line"
@@ -459,13 +456,13 @@
                 <!-- Caption with inline media -->
                 <div x-data="{ showTemplatePicker: false }">
                     <div class="flex items-center justify-between mb-2">
-                        <label class="text-14 font-semibold text-ink-muted uppercase tracking-wider"
+                        <label class="text-14 font-semibold text-ink-muted"
                                x-text="captionLabel">Caption</label>
                         <div class="flex items-center gap-2 relative">
                             {% if post and is_edit %}
                             <div x-data="{ showSaveTemplate: false }">
                                 <button type="button" @click="showSaveTemplate = !showSaveTemplate"
-                                        class="text-12 font-semibold py-1.5 px-3 rounded-control border border-hairline text-ink-muted hover:border-control hover:text-ink transition-colors flex items-center gap-1">
+                                        class="text-12 font-semibold py-1.5 px-3 rounded-full border border-hairline text-ink-muted hover:border-control hover:text-ink transition-colors flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
                                     Save as Template
                                 </button>
@@ -485,7 +482,7 @@
                                                         headers: { 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value, 'Content-Type': 'application/x-www-form-urlencoded' },
                                                         body: 'template_name=' + encodeURIComponent(tplName) + '&template_description=' + encodeURIComponent(tplDesc)
                                                     }).then(() => { showSaveTemplate = false; tplName = ''; tplDesc = ''; });">
-                                            Save Template
+                                            Save template
                                         </button>
                                     </div>
                                 </div>
@@ -493,9 +490,9 @@
                             {% endif %}
                             <button type="button"
                                     @click="showTemplatePicker = !showTemplatePicker; if (showTemplatePicker) $nextTick(() => htmx.trigger($refs.templatePicker, 'load-picker'))"
-                                    class="text-12 font-semibold py-1.5 px-3 rounded-control border border-hairline text-ink-muted hover:border-control hover:text-ink transition-colors flex items-center gap-1">
+                                    class="text-12 font-semibold py-1.5 px-3 rounded-full border border-hairline text-ink-muted hover:border-control hover:text-ink transition-colors flex items-center gap-1">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                Use Template
+                                Use template
                             </button>
                             <!-- Template picker modal -->
                             <!-- hx-swap="innerHTML" is explicit because composer-form ancestor sets hx-swap="none" -->
@@ -553,7 +550,7 @@
                             <button type="button" @click="showMediaPicker = true"
                                     class="text-12 font-medium text-ink-muted hover:text-accent transition-colors flex items-center gap-1.5 cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                                Media Library
+                                Media library
                             </button>
                             <span class="text-12 tabular-nums font-medium"
                                   :class="captionOverLimit() ? 'text-danger' : 'text-ink-muted'"
@@ -582,7 +579,7 @@
                             <span class="text-12 font-semibold text-ink-muted" x-text="charLimits[accId]?.name + ' - Video Settings'"></span>
                         </div>
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Publish as</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">Publish as</label>
                             <select :name="'facebook_post_type_' + accId"
                                     x-model="facebookPostType"
                                     :disabled="charLimits[accId]?.platform !== 'facebook' || !hasSingleVideoAttached"
@@ -620,8 +617,8 @@
                         </p>
                         <!-- Select Board -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">
-                                Select Board <span class="text-danger">*</span>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">
+                                Select board <span class="text-danger">*</span>
                             </label>
                             <select :name="'pin_board_id_' + accId"
                                     class="w-full text-14 px-3 py-2 rounded-control border border-hairline bg-surface outline-none focus:border-accent focus:ring-2 focus:ring-accent-line transition-all"
@@ -638,7 +635,7 @@
                         </div>
                         <!-- Destination Link -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Destination Link</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">Destination link</label>
                             <input type="url"
                                    :name="'pin_link_url_' + accId"
                                    :value="platformExtras[accId]?.link_url || ''"
@@ -649,7 +646,7 @@
                         </div>
                         <!-- Tag Products -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Tag Products</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">Tag products</label>
                             <input type="text"
                                    :name="'pin_tag_products_' + accId"
                                    :value="platformExtras[accId]?.tag_products || ''"
@@ -690,7 +687,7 @@
                                 </label>
                                 <!-- Alt Text -->
                                 <div>
-                                    <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Alt Text</label>
+                                    <label class="block text-12 font-semibold text-ink-muted mb-1">Alt text</label>
                                     <textarea :name="'pin_alt_text_' + accId"
                                               placeholder="Describe this pin for accessibility…"
                                               maxlength="500"
@@ -701,7 +698,7 @@
                                 <!-- Video Cover Image (only when video media is attached) -->
                                 <template x-if="mediaItems && mediaItems.some(m => m.is_video)">
                                     <div>
-                                        <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Video Cover Image</label>
+                                        <label class="block text-12 font-semibold text-ink-muted mb-1">Video cover image</label>
                                         <input type="hidden"
                                                :name="'pin_cover_image_asset_id_' + accId"
                                                :value="platformExtras[accId]?.cover_image_asset_id || ''">
@@ -712,13 +709,13 @@
                                             </template>
                                             <button type="button"
                                                     @click="openThumbnailPicker(accId)"
-                                                    class="text-12 font-medium px-3 py-1.5 rounded-control border border-hairline text-ink hover:border-accent hover:text-accent transition-all cursor-pointer">
+                                                    class="text-12 font-medium px-3 py-1.5 rounded-full border border-hairline text-ink hover:border-accent hover:text-accent transition-all cursor-pointer">
                                                 <span x-text="platformExtras[accId]?.cover_image_asset_id ? 'Change' : 'Pick from Library'"></span>
                                             </button>
                                             <button type="button"
                                                     @click="triggerThumbnailUpload(accId)"
                                                     :disabled="thumbnailUploading[accId]"
-                                                    class="text-12 font-medium px-3 py-1.5 rounded-control border border-hairline text-ink hover:border-accent hover:text-accent transition-all disabled:opacity-50 cursor-pointer">
+                                                    class="text-12 font-medium px-3 py-1.5 rounded-full border border-hairline text-ink hover:border-accent hover:text-accent transition-all disabled:opacity-50 cursor-pointer">
                                                 <span x-text="thumbnailUploading[accId] ? 'Uploading…' : 'Upload'"></span>
                                             </button>
                                             <input type="file"
@@ -753,7 +750,7 @@
                         </p>
                         <!-- Thumbnail -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1.5">Custom Thumbnail</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1.5">Custom thumbnail</label>
                             <input type="hidden"
                                    :name="'yt_thumbnail_asset_id_' + accId"
                                    :value="platformExtras[accId]?.thumbnail_asset_id || ''">
@@ -789,12 +786,12 @@
                             <button type="button" @click="openThumbnailPicker(accId)"
                                     class="mt-2 text-12 font-medium text-ink-muted hover:text-accent transition-colors flex items-center gap-1.5 cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                                Media Library
+                                Media library
                             </button>
                         </div>
                         <!-- Visibility -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Visibility</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">Visibility</label>
                             <select :name="'yt_privacy_status_' + accId"
                                     class="bb-select w-full text-14 px-3 py-2 rounded-control border border-hairline bg-surface outline-none focus:border-accent focus:ring-2 focus:ring-accent-line transition-all">
                                 <option value="public" :selected="(platformExtras[accId]?.privacy_status || 'public') === 'public'">Public</option>
@@ -823,13 +820,13 @@
                                            :checked="platformExtras[accId]?.self_declared_made_for_kids"
                                            class="w-4 h-4 mt-0.5 rounded-control border-control text-accent focus:ring-accent-line">
                                     <span class="text-14 text-ink">
-                                        Made for Kids
+                                        Made for kids
                                         <span class="block text-12 text-ink-muted font-normal">Required by COPPA - mark if this video is directed at children under 13</span>
                                     </span>
                                 </label>
                                 <!-- Tags -->
                                 <div>
-                                    <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">Tags</label>
+                                    <label class="block text-12 font-semibold text-ink-muted mb-1">Tags</label>
                                     <input type="text"
                                            :name="'yt_tags_' + accId"
                                            :value="(platformExtras[accId]?.tags || []).join(', ')"
@@ -923,7 +920,7 @@
                         </p>
                         <!-- Privacy: TikTok requires an explicit choice from the creator's allowed options -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1">
+                            <label class="block text-12 font-semibold text-ink-muted mb-1">
                                 Who can see this post <span class="text-danger">*</span>
                             </label>
                             <!-- Custom dropdown (not a native <select>): native <option>s never
@@ -1009,7 +1006,7 @@
                         </div>
                         <!-- Cover: TikTok takes a frame timestamp, not an uploaded image -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1.5">Cover</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1.5">Cover</label>
                             <input type="hidden"
                                    :name="'tiktok_video_cover_timestamp_ms_' + accId"
                                    :value="platformExtras[accId]?.video_cover_timestamp_ms ?? ''">
@@ -1043,7 +1040,7 @@
                              TikTok requires an independent checkbox per interaction,
                              greyed out individually when disabled in creator settings. -->
                         <div>
-                            <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1.5">Allow users to:</label>
+                            <label class="block text-12 font-semibold text-ink-muted mb-1.5">Allow users to:</label>
                             <div class="space-y-2">
                                 <label class="flex items-center gap-2" :class="tt?.comment_disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'">
                                     <input type="checkbox" :name="'tiktok_allow_comment_' + accId" value="true"
@@ -1153,7 +1150,7 @@
                 <div class="flex flex-wrap gap-1.5" x-show="selectedAccounts.length > 0">
                     <template x-for="accId in selectedAccounts" :key="'toggle-' + accId">
                         <button type="button"
-                                class="inline-flex items-center gap-1 px-2.5 py-1 text-12 font-medium rounded-control border transition-all duration-150 cursor-pointer"
+                                class="inline-flex items-center gap-1 px-2.5 py-1 text-12 font-medium rounded-full border transition-all duration-150 cursor-pointer"
                                 :class="overrides[accId] ? 'border-accent-line bg-accent-soft text-accent' : 'border-hairline bg-surface text-ink-muted hover:text-ink-muted hover:border-control'"
                                 @click="overrides[accId] = !overrides[accId]"
                                 x-show="!overrides[accId]">
@@ -1177,7 +1174,7 @@
                         <!-- Title override (only for platforms that need it) -->
                         <template x-if="charLimits[accId]?.needs_title">
                             <div class="mb-3">
-                                <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-1"
+                                <label class="block text-12 font-semibold text-ink-muted mb-1"
                                        x-text="(charLimits[accId]?.title_label || 'Title') + ' Override'"></label>
                                 <input type="text" :name="'override_title_' + accId"
                                        class="w-full text-14 px-3 py-2 rounded-control border border-hairline bg-surface outline-none focus:border-accent focus:ring-2 focus:ring-accent-line transition-all"
@@ -1196,7 +1193,7 @@
 
                 <!-- First Comment (conditional - only when a platform supporting comments is selected) -->
                 <div x-show="anyPlatformSupportsFirstComment" x-transition x-cloak>
-                    <label class="block text-14 font-semibold text-ink-muted uppercase tracking-wider mb-2">First Comment</label>
+                    <label class="block text-14 font-semibold text-ink-muted mb-2">First comment</label>
                     <textarea name="first_comment"
                               class="comment-editor"
                               placeholder="First comment posted after the main post…"
@@ -1210,14 +1207,13 @@
                 <!-- Content Category -->
                 {% if categories %}
                 <div>
-                    <label class="block text-12 font-semibold text-ink-muted uppercase tracking-wider mb-2">Category</label>
-                    <select name="category"
-                            class="w-full text-14 px-4 py-2.5 rounded-panel border border-hairline bg-surface text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent-line transition-all duration-150">
+                    <label class="label" for="post-category">Category</label>
+                    <select id="post-category" name="category" class="select">
                         <option value="">No category</option>
                         {% for cat in categories %}
                         <option value="{{ cat.id }}" {% if post and post.category_id == cat.id %}selected{% endif %}
                                 style="padding-left: 24px;">
-                            ● {{ cat.name }}
+                            {{ cat.name }}
                         </option>
                         {% endfor %}
                     </select>
@@ -1268,8 +1264,8 @@
                     },
                 }" @click.away="tagDropdownOpen = false">
                     <div class="flex items-center gap-2 mb-2">
-                        <label class="text-14 font-semibold text-ink-muted uppercase tracking-wider">Tags</label>
-                        <span class="text-12 font-semibold text-ink-muted bg-sunken px-2 py-0.5 rounded-control uppercase tracking-wider">Internal team only</span>
+                        <label class="label mb-0">Tags</label>
+                        <span class="tag">Internal</span>
                     </div>
                     <input type="hidden" name="tags" :value="tags.join(',')">
 
@@ -1351,12 +1347,12 @@
                                        placeholder="Tag name...">
                                 <div class="flex justify-end gap-2 mt-4">
                                     <button type="button" @click="showCreateTagModal = false; newTagName = ''"
-                                            class="px-4 py-2 text-14 font-medium text-ink-muted hover:bg-sunken rounded-control cursor-pointer transition-colors">
+                                            class="px-4 py-2 text-14 font-medium text-ink-muted hover:bg-sunken rounded-full cursor-pointer transition-colors">
                                         Cancel
                                     </button>
                                     <button type="button"
                                             @click="if(newTagName.trim()) { _persistTag(newTagName.trim()); showCreateTagModal = false; newTagName = ''; }"
-                                            class="px-4 py-2 text-14 font-semibold text-on-accent rounded-control transition-colors"
+                                            class="px-4 py-2 text-14 font-semibold text-on-accent rounded-full transition-colors"
                                             style="background: var(--primary);"
                                             :class="newTagName.trim() ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'">
                                         Create
@@ -1371,8 +1367,8 @@
                 {% if can_view_internal_notes %}
                 <div>
                     <div class="flex items-center gap-2 mb-2">
-                        <label class="text-14 font-semibold text-ink-muted uppercase tracking-wider">Notes</label>
-                        <span class="text-12 font-semibold text-ink-muted bg-sunken px-2 py-0.5 rounded-control uppercase tracking-wider">Internal team only</span>
+                        <label class="label mb-0">Notes</label>
+                        <span class="tag">Internal</span>
                     </div>
                     <textarea name="internal_notes"
                               class="w-full text-14 font-normal px-4 py-3 rounded-panel border border-dashed border-hairline bg-canvas/80 text-ink-muted outline-none focus:border-control transition-all duration-150 resize-none"
@@ -1403,9 +1399,9 @@
                 {% if not post_is_readonly %}
                 <!-- Save Draft -->
                 <button type="submit" name="action" value="save_draft"
-                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-ink-muted hover:text-ink rounded-control hover:bg-sunken transition-all duration-150 cursor-pointer flex-shrink-0">
+                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-ink-muted hover:text-ink rounded-full hover:bg-sunken transition-all duration-150 cursor-pointer flex-shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                    <span class="hidden sm:inline">Save draft</span>
+                    <span class="max-sm:sr-only">Save draft</span>
                 </button>
                 {% endif %}
 
@@ -1413,10 +1409,10 @@
                 <button type="submit" name="action" value="submit_for_approval"
                         :disabled="selectedAccounts.length === 0"
                         :class="selectedAccounts.length === 0 && 'opacity-50 cursor-not-allowed'"
-                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-accent hover:text-accent rounded-control hover:bg-accent-soft transition-all duration-150 cursor-pointer flex-shrink-0">
+                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-ink rounded-full hover:bg-sunken transition-all duration-150 cursor-pointer flex-shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span class="hidden sm:inline">Submit for approval</span>
-                    <span class="sm:hidden">For Approval</span>
+                    <span class="max-sm:sr-only">Submit for approval</span>
+                    <span class="sm:hidden" aria-hidden="true">For approval</span>
                 </button>
                 {% endif %}
 
@@ -1424,9 +1420,9 @@
                 <button type="submit" name="action" value="resubmit_for_approval"
                         :disabled="selectedAccounts.length === 0"
                         :class="selectedAccounts.length === 0 && 'opacity-50 cursor-not-allowed'"
-                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-accent hover:text-accent rounded-control hover:bg-accent-soft transition-all duration-150 cursor-pointer flex-shrink-0">
+                        class="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2 text-14 font-semibold text-ink rounded-full hover:bg-sunken transition-all duration-150 cursor-pointer flex-shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
-                    <span class="hidden sm:inline">Resubmit</span>
+                    <span class="max-sm:sr-only">Resubmit</span>
                 </button>
                 {% endif %}
 
@@ -1437,16 +1433,16 @@
                     <button type="button" id="publish-mode-btn"
                             :disabled="selectedAccounts.length === 0"
                             :class="selectedAccounts.length === 0 && 'opacity-50 cursor-not-allowed'"
-                            class="inline-flex items-center gap-1.5 pl-2 sm:pl-3 pr-1.5 sm:pr-2 py-2 text-14 font-semibold text-accent bg-accent-soft rounded-l-control hover:bg-accent-soft border border-accent-line border-r-0 transition-all duration-150 cursor-pointer">
+                            class="inline-flex items-center gap-1.5 pl-2 sm:pl-3 pr-1.5 sm:pr-2 py-2 text-14 font-semibold text-ink bg-sunken rounded-l-full hover:bg-hairline border border-transparent border-r-0 transition-all duration-150 cursor-pointer">
                         <svg id="publish-mode-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span id="publish-mode-label" class="hidden sm:inline">Next available</span>
+                        <span id="publish-mode-label" class="max-sm:sr-only">Next available</span>
                         <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <!-- Action button (right) -->
                     <button type="submit" id="publish-action-btn" name="action" value="add_to_queue"
                             :disabled="selectedAccounts.length === 0"
                             :class="selectedAccounts.length === 0 && 'opacity-50 cursor-not-allowed'"
-                            class="inline-flex items-center gap-1.5 pl-3 sm:pl-4 pr-3 sm:pr-5 py-2 text-14 font-semibold text-on-accent bg-accent rounded-r-control hover:bg-accent-hover border border-accent hover:border-accent transition-all duration-150 cursor-pointer">
+                            class="inline-flex items-center gap-1.5 pl-3 sm:pl-4 pr-3 sm:pr-5 py-2 text-14 font-semibold text-on-accent bg-accent rounded-r-full hover:bg-accent-hover border border-accent hover:border-accent transition-all duration-150 cursor-pointer">
                         <span id="publish-action-label">Add to queue</span>
                     </button>
 
@@ -1462,7 +1458,7 @@
                                         <svg class="w-4 h-4 text-info" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     </div>
                                     <div>
-                                        <div class="text-14 font-semibold text-ink">Next Available</div>
+                                        <div class="text-14 font-semibold text-ink">Next available</div>
                                         <div class="text-12 text-ink-muted mt-0.5">Place in next available slot</div>
                                     </div>
                                 </button>
@@ -1502,7 +1498,7 @@
                                         <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     </div>
                                     <div>
-                                        <div class="text-14 font-semibold text-ink">Set Date and Time</div>
+                                        <div class="text-14 font-semibold text-ink">Set date and time</div>
                                         <div class="text-12 text-ink-muted mt-0.5">Choose a specific time</div>
                                     </div>
                                 </button>
@@ -1511,7 +1507,7 @@
                             <!-- Schedule sub-view -->
                             <div id="publish-schedule-view" class="hidden p-4">
                                 <div class="flex items-center gap-2 mb-4">
-                                    <button type="button" id="publish-schedule-back" class="w-6 h-6 rounded-control hover:bg-sunken flex items-center justify-center transition-colors">
+                                    <button type="button" id="publish-schedule-back" class="w-6 h-6 rounded-full hover:bg-sunken flex items-center justify-center transition-colors">
                                         <svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                                     </button>
                                     <span class="text-14 font-semibold text-ink">Schedule post</span>
@@ -1534,14 +1530,8 @@
 
                                 <div id="schedule-error" class="hidden text-12 text-danger mt-1"></div>
 
-                                {% if not post_is_scheduled %}
-                                <p class="mt-3 text-12 text-ink-muted leading-relaxed">
-                                    Saving as a draft keeps this as a <span class="font-medium text-ink-muted">proposed</span> time. Use <span class="font-medium text-ink-muted">Set Schedule</span> to publish at this time.
-                                </p>
-                                {% endif %}
-
                                 <button type="button" id="publish-schedule-confirm" class="mt-4 w-full py-2 text-14 font-semibold text-on-accent bg-accent rounded-control hover:bg-accent-hover transition-colors cursor-pointer">
-                                    Set Schedule
+                                    Set schedule
                                 </button>
                             </div>
                     </div>
@@ -1622,7 +1612,7 @@
             {% endif %}
 
             <!-- Approval timeline -->
-            <h4 class="text-12 font-semibold text-ink-muted uppercase tracking-wider mb-2">Approval History</h4>
+            <h4 class="text-12 font-semibold text-ink-muted mb-2">Approval history</h4>
             <div class="space-y-2 mb-4">
                 {% for action in approval_history %}
                 <div class="flex items-start gap-2">
@@ -1638,7 +1628,7 @@
 
             <!-- Comments -->
             {% if post_comments or post %}
-            <h4 class="text-12 font-semibold text-ink-muted uppercase tracking-wider mb-2">Comments</h4>
+            <h4 class="text-12 font-semibold text-ink-muted mb-2">Comments</h4>
             <div id="composer-comments">
                 {% include "approvals/partials/comment_list.html" with comments=post_comments post=post %}
             </div>
@@ -1677,17 +1667,17 @@
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          class="panel-right-backdrop"></div>
-    <div class="panel-right border-l border-hairline bg-canvas lg:bg-canvas flex flex-col"
+    <div class="panel-right border-l border-hairline bg-surface flex flex-col"
          :class="{ 'is-open': showPreviewPanel }">
         <div class="px-4 py-3 border-b border-hairline flex items-center justify-between">
-            <h3 class="text-12 font-semibold text-ink-muted uppercase tracking-wider">Preview</h3>
+            <h2 class="text-14 font-semibold">Preview</h2>
             <div class="flex items-center gap-2">
                 <span class="text-12 text-ink-muted tabular-nums"
                       x-show="selectedAccounts.length > 0"
                       x-text="selectedAccounts.length + (selectedAccounts.length === 1 ? ' platform' : ' platforms')">
                 </span>
-                <button type="button" @click="showPreviewPanel = false"
-                        class="lg:hidden w-7 h-7 rounded-control text-ink-muted hover:text-ink-muted hover:bg-sunken flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" aria-label="Close preview" @click="showPreviewPanel = false"
+                        class="lg:hidden w-7 h-7 rounded-full text-ink-muted hover:text-ink-muted hover:bg-sunken flex items-center justify-center transition-colors cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -1721,9 +1711,9 @@
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100">
             <div class="px-4 sm:px-6 py-4 border-b border-hairline flex items-center justify-between">
-                <h2 class="text-16 font-semibold text-ink">Media Library</h2>
+                <h2 class="text-16 font-semibold text-ink">Media library</h2>
                 <button @click="showMediaPicker = false"
-                        class="w-8 h-8 rounded-control border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer">
+                        class="w-8 h-8 rounded-full border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -1752,9 +1742,9 @@
         <div class="absolute inset-0 bg-ink/40" @click="showThumbnailPicker = false"></div>
         <div class="relative bg-surface rounded-panel shadow-menu border border-hairline w-[calc(100vw-1rem)] sm:w-[640px] mx-2 sm:mx-0 max-h-[85vh] sm:max-h-[70vh] overflow-hidden">
             <div class="px-4 sm:px-6 py-4 border-b border-hairline flex items-center justify-between">
-                <h2 class="text-16 font-semibold text-ink">Select Thumbnail</h2>
+                <h2 class="text-16 font-semibold text-ink">Select thumbnail</h2>
                 <button @click="showThumbnailPicker = false"
-                        class="w-8 h-8 rounded-control border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer">
+                        class="w-8 h-8 rounded-full border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -1794,7 +1784,7 @@
                     <p class="text-12 text-ink-muted truncate">Free high-resolution photos &middot; add one or many</p>
                 </div>
                 <button @click="closeUnsplashModal()"
-                        class="ml-auto w-8 h-8 rounded-control border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer flex-shrink-0">
+                        class="ml-auto w-8 h-8 rounded-full border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer flex-shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -1806,12 +1796,12 @@
                            placeholder="Search free high-resolution photos…"
                            class="flex-1 text-14 bg-transparent outline-none border-none placeholder-ink-muted text-ink">
                     <button type="button" @click="unsplashActiveChip = ''; searchUnsplash()"
-                            class="px-4 py-2 rounded-control bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer flex-shrink-0">Search</button>
+                            class="px-4 py-2 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer flex-shrink-0">Search</button>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     <template x-for="chip in unsplashChips" :key="chip">
                         <button type="button" @click="selectUnsplashChip(chip)"
-                                class="px-3 py-1 rounded-control text-12 font-medium transition-colors cursor-pointer"
+                                class="px-3 py-1 rounded-full text-12 font-medium transition-colors cursor-pointer"
                                 :class="unsplashActiveChip === chip ? 'bg-ink text-canvas' : 'border border-hairline text-ink-muted hover:border-control hover:bg-sunken'"
                                 x-text="chip"></button>
                     </template>
@@ -1847,11 +1837,11 @@
                       x-text="unsplashSelectedCount ? unsplashSelectedCount + (unsplashSelectedCount === 1 ? ' photo selected' : ' photos selected') : 'Select photos to add'"></span>
                 <div class="ml-auto flex items-center gap-2">
                     <button type="button" @click="closeUnsplashModal()"
-                            class="px-4 py-2 rounded-control text-14 font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer">Cancel</button>
+                            class="px-4 py-2 rounded-full text-14 font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer">Cancel</button>
                     <button type="button"
                             :disabled="!unsplashSelectedCount || unsplashImporting"
                             @click="importUnsplashPhotos()"
-                            class="px-5 py-2 rounded-control bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="px-5 py-2 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             x-text="unsplashImporting ? 'Adding…' : (unsplashSelectedCount > 1 ? 'Add ' + unsplashSelectedCount + ' images' : 'Add images')"></button>
                 </div>
             </div>
@@ -1882,7 +1872,7 @@
                     <p class="text-12 text-ink-muted">Scrub to the frame you want, then grab it</p>
                 </div>
                 <button @click="closeFramePicker()"
-                        class="w-8 h-8 rounded-control border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer flex-shrink-0">
+                        class="w-8 h-8 rounded-full border border-hairline text-ink-muted hover:text-ink-muted hover:border-control flex items-center justify-center transition-all duration-150 cursor-pointer flex-shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -1894,7 +1884,7 @@
                            muted playsinline preload="metadata"
                            @loadedmetadata="frameDuration = $el.duration"
                            @timeupdate="frameCurrentTime = $el.currentTime"></video>
-                    <span class="absolute top-3 right-3 px-2 py-1 rounded-control bg-scrim/70 text-on-scrim text-12 font-mono tabular-nums"
+                    <span class="absolute top-3 right-3 px-2 py-1 rounded-control bg-scrim/70 text-on-scrim text-12 tabular-nums"
                           x-text="formatTimecode(frameCurrentTime) + ' / ' + formatTimecode(frameDuration)"></span>
                 </div>
                 <input type="range" min="0" :max="frameDuration || 0" step="0.04"
@@ -1919,15 +1909,15 @@
             <div class="px-4 sm:px-6 py-4 border-t border-hairline flex items-center gap-3 flex-shrink-0">
                 <p x-show="frameError" class="text-12 text-danger flex-1" x-text="frameError"></p>
                 <span x-show="!frameError" class="text-14 text-ink-muted">
-                    Frame at <span class="font-mono font-semibold text-ink tabular-nums" x-text="formatTimecode(frameCurrentTime)"></span>
+                    Frame at <span class="tabular-nums font-semibold text-ink" x-text="formatTimecode(frameCurrentTime)"></span>
                 </span>
                 <div class="ml-auto flex items-center gap-2">
                     <button type="button" @click="closeFramePicker()"
-                            class="px-4 py-2 rounded-control text-14 font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer">Cancel</button>
+                            class="px-4 py-2 rounded-full text-14 font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer">Cancel</button>
                     <button type="button"
                             :disabled="frameCapturing"
                             @click="captureFrame()"
-                            class="px-5 py-2 rounded-control bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5">
+                            class="px-5 py-2 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-14 font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5">
                         <svg x-show="!frameCapturing" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span x-text="frameCapturing ? 'Saving…' : 'Use this frame'"></span>
                     </button>
@@ -1952,7 +1942,7 @@
 
     <!-- Error toast -->
     <div x-show="formError" x-cloak
-         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-panel text-14 font-medium shadow-menu"
+         class="above-bar fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-panel text-14 font-medium shadow-menu"
          style="background: var(--error-500, var(--danger)); color: var(--on-accent);"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 translate-y-4"
@@ -1989,15 +1979,12 @@
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95">
                 <div class="text-center">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-danger-soft flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </div>
                     <h3 class="text-16 font-semibold text-ink mb-1">Delete post?</h3>
-                    <p class="text-14 text-ink-muted mb-6">This action cannot be undone. The post and all associated data will be permanently removed.</p>
+                    <p class="text-14 text-ink-muted mb-6">This can't be undone.</p>
                 </div>
                 <div class="flex gap-3">
                     <button @click="showDeleteModal = false"
-                            class="flex-1 px-4 py-2 text-14 font-semibold text-ink bg-sunken rounded-control hover:bg-hairline transition-colors cursor-pointer">
+                            class="flex-1 px-4 py-2 text-14 font-semibold text-ink bg-sunken rounded-full hover:bg-hairline transition-colors cursor-pointer">
                         Cancel
                     </button>
                     <button :disabled="deleting"

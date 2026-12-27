@@ -1,24 +1,24 @@
 {% extends "layouts/workspace_settings.html" %}
 {% block title %}Settings - {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-2xl">
-    <h2 class="text-20 font-semibold mb-8" style="color: var(--text-primary);">General</h2>
+<h2 class="page-title mb-3">General</h2>
+<div class="panel panel-body max-w-3xl">
 
     <!-- Workspace Name section -->
     <form method="POST" class="mb-10">
         {% csrf_token %}
         <div class="flex items-end gap-4">
             <div class="flex-1">
-                <label for="name" class="block text-14 font-semibold mb-2" style="color: var(--text-primary);">Workspace Name</label>
+                <label for="name" class="block text-14 font-semibold mb-2" style="color: var(--text-primary);">Workspace name</label>
                 <input type="text" id="name" name="name" value="{{ workspace.name }}" required maxlength="100"{% if not can_edit_settings %} disabled{% endif %}
                        class="input-focus w-full px-3 py-2 text-14 rounded-control outline-none transition-colors"
                        style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
             </div>
             {% if can_edit_settings %}
             <button type="submit"
-                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
-                Save Changes
+                Save changes
             </button>
             {% endif %}
         </div>
@@ -34,7 +34,7 @@
         <input type="hidden" name="upload_icon" value="1">
         <input type="hidden" name="delete_icon" :value="(!preview && hasExisting) ? '1' : '0'">
 
-        <div class="flex items-center justify-between mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
             <div class="flex items-center gap-4">
                 <!-- Logo preview or default placeholder -->
                 <template x-if="preview">
@@ -67,7 +67,7 @@
             <label class="btn-surface-neutral-50 inline-flex items-center gap-2 px-4 py-2 text-14 font-medium rounded-control cursor-pointer"
                    style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Upload Logo
+                Upload logo
                 <input type="file" name="icon" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" x-ref="fileInput"
                        @change="if ($el.files[0]) { preview = URL.createObjectURL($el.files[0]); fileName = $el.files[0].name; hasExisting = true; $el.closest('form').requestSubmit(); }">
             </label>
@@ -80,18 +80,18 @@
 
     <!-- Archive / Restore Workspace section -->
     <div x-data="{ showArchiveModal: false }">
-        <div class="flex items-start justify-between gap-4 mb-10">
+        <div class="flex max-sm:flex-col items-start justify-between gap-4 mb-10">
             <div>
                 <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary);">
                     {% if workspace.is_archived %}Restore this workspace{% else %}Archive this workspace{% endif %}
                 </h3>
                 <p class="text-14" style="color: var(--text-secondary); max-width: 480px;">
                     {% if workspace.is_archived %}
-                    This workspace is currently archived. Restoring it will make it visible in the sidebar and accessible to all members again.
+                    Archived. Restoring brings it back for everyone.
                     {% elif can_archive %}
-                    Archiving hides this workspace from the sidebar and prevents new posts. All existing data is preserved and the workspace can be restored at any time.
+                    Hides it and stops new posts. You can restore it.
                     {% else %}
-                    You cannot archive the last active workspace in the organization. Create another workspace first.
+                    The last active workspace can't be archived.
                     {% endif %}
                 </p>
             </div>
@@ -101,16 +101,15 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="unarchive_workspace">
                 <button type="submit"
-                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
+                        class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0"
                         style="background: var(--neutral-100); color: var(--text-primary);">
-                    Restore Workspace
+                    Restore workspace
                 </button>
             </form>
             {% elif can_archive %}
             <button type="button" @click="showArchiveModal = true"
-                    class="btn-amber px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
-                    style="background: var(--warning-soft); color: var(--warning);">
-                Archive Workspace
+                    class="btn btn-secondary shrink-0">
+                Archive workspace
             </button>
 
             <!-- Archive confirmation modal -->
@@ -132,12 +131,12 @@
                         </div>
                         <div class="px-6 py-5">
                             <p class="text-14" style="color: var(--text-secondary);">
-                                Are you sure you want to archive <strong>{{ workspace.name }}</strong>? The workspace will be hidden from the sidebar and no new posts can be created. All existing data will be preserved.
+                                Are you sure you want to archive <strong>{{ workspace.name }}</strong>? The workspace will be hidden from the client list and no new posts can be created. All existing data will be preserved.
                             </p>
                         </div>
                         <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                             <button type="button" @click="showArchiveModal = false"
-                                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer"
                                     style="background: var(--neutral-100); color: var(--text-primary);">
                                 Cancel
                             </button>
@@ -145,7 +144,7 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="archive_workspace">
                                 <button type="submit"
-                                        class="btn-opacity px-5 py-2 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                        class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-full cursor-pointer whitespace-nowrap"
                                         style="background: var(--warning); color: var(--on-accent);">
                                     Yes, archive this workspace
                                 </button>
@@ -160,23 +159,22 @@
 
     <!-- Delete Workspace section -->
     <div x-data="{ showDeleteModal: false }">
-        <div class="flex items-start justify-between gap-4">
+        <div class="flex max-sm:flex-col items-start justify-between gap-4">
             <div>
                 <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary);">Delete this workspace</h3>
                 <p class="text-14" style="color: var(--text-secondary); max-width: 480px;">
                     {% if can_delete %}
-                    Permanently delete this workspace and all of its data. This includes all posts, connected social accounts, media assets, and workspace memberships. This action cannot be undone.
+                    Deletes its posts, accounts and media for good.
                     {% else %}
-                    You cannot delete the last active workspace in the organization. Create another workspace first.
+                    The last active workspace can't be deleted.
                     {% endif %}
                 </p>
             </div>
 
             {% if can_delete %}
             <button type="button" @click="showDeleteModal = true"
-                    class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
-                    style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
-                Delete Workspace
+                    class="btn btn-danger-quiet shrink-0">
+                Delete workspace
             </button>
             {% endif %}
         </div>
@@ -215,7 +213,7 @@
                     </div>
                     <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                         <button type="button" @click="showDeleteModal = false"
-                                class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-full cursor-pointer"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
@@ -223,7 +221,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="action" value="delete_workspace">
                             <button type="submit"
-                                    class="btn-opacity px-5 py-2 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                    class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-full cursor-pointer whitespace-nowrap"
                                     style="background: var(--error-500, var(--danger)); color: var(--on-accent);">
                                 Yes, delete this workspace
                             </button>

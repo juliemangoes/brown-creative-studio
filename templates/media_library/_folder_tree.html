@@ -22,7 +22,7 @@
     <!-- Folder actions (visible on hover) -->
     <div class="hidden group-hover:flex items-center gap-0.5">
       <button @click.prevent="folderDeleteName = '{{ folder.name }}'; folderDeleteUrl = '{% url 'media_library:folder_delete' workspace_id=workspace.id folder_id=folder.id %}'; folderToDelete = '{{ folder.id }}'"
-              class="btn-text-hover-primary w-5 h-5 rounded-control flex items-center justify-center"
+              class="btn-text-hover-primary w-5 h-5 rounded-full flex items-center justify-center"
               style="color: var(--text-ghost);">
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -41,7 +41,7 @@
       <span class="truncate flex-1">{{ subfolder.name }}</span>
       <div class="hidden group-hover:flex items-center gap-0.5">
         <button @click.prevent="folderDeleteName = '{{ subfolder.name }}'; folderDeleteUrl = '{% url 'media_library:folder_delete' workspace_id=workspace.id folder_id=subfolder.id %}'; folderToDelete = '{{ subfolder.id }}'"
-                class="w-5 h-5 rounded-control flex items-center justify-center"
+                class="w-5 h-5 rounded-full flex items-center justify-center"
                 style="color: var(--text-ghost);">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -86,12 +86,12 @@
     </p>
     <div class="flex gap-2">
       <button type="button" @click="folderToDelete = null"
-              class="btn-surface-2 flex-1 px-4 py-2 text-14 font-medium rounded-control transition-colors cursor-pointer"
+              class="btn-surface-2 flex-1 px-4 py-2 text-14 font-medium rounded-full transition-colors cursor-pointer"
               style="color: var(--text-secondary, var(--text-secondary)); border: 1px solid var(--border, var(--hairline));">
         Cancel
       </button>
       <button type="button"
-              class="btn-error-darker flex-1 px-4 py-2 text-14 font-semibold text-on-accent rounded-control transition-colors cursor-pointer"
+              class="btn-error-darker flex-1 px-4 py-2 text-14 font-semibold text-on-accent rounded-full transition-colors cursor-pointer"
               style="background: var(--error-500, var(--danger));"
               @click="htmx.ajax('POST', folderDeleteUrl, {target: '#folder-tree', swap: 'innerHTML'}); folderToDelete = null">
         Delete

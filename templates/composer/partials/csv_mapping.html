@@ -4,7 +4,7 @@
     <div class="bg-surface rounded-panel border border-hairline p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-12 font-bold text-on-accent" style="background: var(--primary);">2</div>
-            <h2 class="text-14 font-semibold text-ink">Map Columns</h2>
+            <h2 class="text-14 font-semibold text-ink">Map columns</h2>
         </div>
 
         <form hx-post="{% url 'composer:csv_preview' workspace_id=workspace.id %}"
@@ -47,8 +47,8 @@
                  })">
                 {% for field in field_choices %}
                 <div>
-                    <label class="block text-12 font-semibold text-ink-muted mb-1 uppercase tracking-wide">{{ field }}</label>
-                    <select name="map_{{ field }}" class="form-input w-full text-12 py-1.5">
+                    <label class="block text-12 font-semibold text-ink-muted mb-1">{{ field }}</label>
+                    <select name="map_{{ field }}" class="select w-full">
                         <option value="">- Skip -</option>
                         {% for header in headers %}
                         <option value="{{ forloop.counter0 }}">{{ header }}</option>

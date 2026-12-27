@@ -2627,3 +2627,110 @@ msgstr "Puede revocar este acceso cuando quiera desde %(site)s."
 #: templates/oauth2_provider/authorize.html:48
 msgid "Something went wrong"
 msgstr "Algo salió mal"
+
+msgid "On hold"
+msgstr "En pausa"
+
+msgid "Show less"
+msgstr "Ver menos"
+
+msgid "Show more"
+msgstr "Ver más"
+
+msgid "Waiting for you"
+msgstr "Esperando su respuesta"
+
+msgid "Needs you"
+msgstr "Requiere su atención"
+
+msgid "Nothing is waiting for you."
+msgstr "No hay nada pendiente de su parte."
+
+msgid "See all"
+msgstr "Ver todo"
+
+msgid "Menu"
+msgstr "Menú"
+
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Hola, %(name)s"
+
+msgid "Hello"
+msgstr "Hola"
+
+msgid "Also waiting for you"
+msgstr "También le espera"
+
+msgid "More"
+msgstr "Más"
+
+msgid "Items"
+msgstr "Conceptos"
+
+msgid "Sources"
+msgstr "Fuentes"
+
+msgid "Source code"
+msgstr "Código fuente"
+
+msgid "Terms"
+msgstr "Términos"
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "Main"
+msgstr "Principal"
+
+#: apps/clients/forms.py
+msgid "Not set"
+msgstr "Sin definir"
+
+#: apps/clients/forms.py
+msgid "Choose"
+msgstr "Elija"
+
+#: apps/shoots/models.py
+msgid "A-roll"
+msgstr "Toma principal (A-roll)"
+
+#: apps/shoots/models.py
+msgid "B-roll"
+msgstr "Tomas de apoyo (B-roll)"
+
+#: apps/shoots/models.py
+msgid "Voice-over"
+msgstr "Voz en off"
+
+#: apps/shoots/models.py
+msgid "Sound"
+msgstr "Sonido"
+
+#: apps/shoots/models.py
+msgid "Wide"
+msgstr "Plano general"
+
+#: apps/shoots/models.py
+msgid "Medium"
+msgstr "Plano medio"
+
+#: apps/shoots/models.py
+msgid "Close-up"
+msgstr "Primer plano"
+
+#: apps/shoots/models.py
+msgid "Extreme close-up"
+msgstr "Plano detalle"
+
+#: apps/shoots/models.py
+msgid "Overhead"
+msgstr "Cenital"
+
+#: apps/shoots/models.py
+msgid "Point of view"
+msgstr "Punto de vista"
+
+#: apps/shoots/models.py
+msgid "What to say"
+msgstr "Lo que hay que decir"

@@ -1,9 +1,9 @@
-<div class="flex items-center justify-between mb-3">
-    <a href="{{ base_url }}?{{ current_query }}&amp;month={{ month_prev }}" class="btn btn-quiet btn-sm">← Previous</a>
-    <h3 class="section-title">{{ month_first|date:"F Y" }}</h3>
-    <a href="{{ base_url }}?{{ current_query }}&amp;month={{ month_next }}" class="btn btn-quiet btn-sm">Next →</a>
+<div class="pager">
+    <a href="{{ base_url }}?{{ current_query }}&amp;month={{ month_prev }}" class="btn-icon" aria-label="Previous month"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
+    <h3 class="pager-label section-title">{{ month_first|date:"F Y" }}</h3>
+    <a href="{{ base_url }}?{{ current_query }}&amp;month={{ month_next }}" class="btn-icon" aria-label="Next month"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
 </div>
-<div class="panel overflow-x-auto">
+<div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Task calendar">
     <div class="month-grid min-w-[44rem]">
         <div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Mon</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Tue</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Wed</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Thu</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Fri</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Sat</div><div class="month-cell meta font-medium" aria-hidden="true" style="min-height:auto">Sun</div>
         {% for week in month_weeks %}{% for day, day_tasks in week %}

@@ -6,15 +6,7 @@
 {% block extra_head %}
 <style>
     /* Inbox-specific layout: remove parent padding, fill height */
-    .inbox-shell { margin: -0.75rem; display: flex; flex-direction: column; height: calc(100% + 1.5rem); }
-    .inbox-shell { overflow: hidden; }
-    :has(> .inbox-shell) { overflow: visible !important; }
-    @media (min-width: 640px) {
-        .inbox-shell { margin: -1rem; height: calc(100% + 2rem); }
-    }
-    @media (min-width: 1024px) {
-        .inbox-shell { margin: -1.5rem; height: calc(100% + 3rem); }
-    }
+    .inbox-shell { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
 
     /* Split panel */
     .inbox-split { display: flex; flex: 1; min-height: 0; }
@@ -42,22 +34,17 @@
         cursor: pointer; transition: background var(--dur-fast) ease;
         position: relative;
     }
-    .inbox-row:hover { background: var(--surface-1); }
-    .inbox-row.is-active { background: var(--primary-soft); border-left: 3px solid var(--primary); padding-left: 13px; }
+    .inbox-row:hover { background: var(--sunken); }
+    .inbox-row.is-active { background: var(--sunken); }
     .inbox-row.is-unread .inbox-row-sender { font-weight: 700; color: var(--text-primary); }
     .inbox-row.is-unread .inbox-row-preview { color: var(--text-primary); }
     .inbox-row.is-unread::before {
         content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
-        width: 6px; height: 6px; border-radius: 50%; background: var(--primary);
+        width: 6px; height: 6px; border-radius: 50%; background: var(--chart-now);
     }
 
     /* Badges */
-    .badge-pill {
-        display: inline-flex; align-items: center; gap: 3px;
-        font-size: 0.75rem; font-weight: 600; padding: 2px 7px;
-        border-radius: var(--radius-full); letter-spacing: 0.01em;
-        white-space: nowrap;
-    }
+    .badge-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 500; padding: 1px 5px; border-radius: var(--radius-control); white-space: nowrap; }
     .badge-sentiment-positive { background: var(--success-50); color: var(--success-700); }
     .badge-sentiment-neutral  { background: var(--surface-2); color: var(--text-tertiary); }
     .badge-sentiment-negative { background: var(--error-50); color: var(--error-700); }
@@ -66,24 +53,13 @@
     .badge-status-open    { background: var(--warning-50); color: var(--warning-700); }
     .badge-status-resolved { background: var(--success-50); color: var(--success-700); }
     .badge-status-archived { background: var(--surface-2); color: var(--text-ghost); }
-    .badge-sla-overdue { background: var(--error-50); color: var(--error-700); animation: pulse-badge 2s ease infinite; }
-    @keyframes pulse-badge { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
-
-    /* View tabs */
-    .inbox-tab {
-        font-size: 0.8125rem; font-weight: 500; padding: 6px 14px;
-        border-radius: var(--radius-full); color: var(--text-secondary);
-        transition: all var(--dur-fast) ease; cursor: pointer;
-        text-decoration: none; white-space: nowrap;
-    }
-    .inbox-tab:hover { background: var(--surface-1); color: var(--text-primary); }
-    .inbox-tab.active { background: var(--primary-soft); color: var(--accent); font-weight: 600; }
+    .badge-sla-overdue { background: var(--error-50); color: var(--error-700); }
 
     /* Filter controls */
     .filter-select {
         font-size: 0.75rem; font-weight: 500; color: var(--text-secondary);
-        background: var(--surface-1); border: 1px solid var(--border);
-        border-radius: var(--radius-md); padding: 4px 24px 4px 8px;
+        background: var(--surface); border: 1px solid var(--hairline-strong);
+        border-radius: var(--radius-control); padding: 4px 24px 4px 8px;
         transition: all var(--dur-fast) ease; cursor: pointer;
         appearance: none;
         background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2378716C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -109,7 +85,7 @@
     @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
     /* SLA countdown */
-    .sla-countdown { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+    .sla-countdown { font-variant-numeric: tabular-nums; font-size: 0.75rem; font-weight: 500; }
     .sla-ok { color: var(--text-tertiary); }
     .sla-warn { color: var(--warning-700); }
     .sla-overdue { color: var(--error-700); }
@@ -122,14 +98,15 @@
 </style>
 {% endblock %}
 
+{% block page_mode %}page-fill{% endblock %}
 {% block content %}
 <div class="inbox-shell" x-data="inboxController()">
 
     <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-3 border-b border-hairline flex-shrink-0">
-        <div class="flex items-center gap-3 sm:gap-4">
-            <h1 class="text-16 font-semibold text-ink" style="letter-spacing: -0.01em;">Inbox</h1>
-            <div class="flex items-center gap-1 bg-canvas rounded-full p-0.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 gutter pt-2 pb-4 flex-shrink-0">
+        <div class="flex items-center gap-3 sm:gap-4 max-sm:contents">
+            <h1 class="page-title">Inbox</h1>
+            <div class="segmented max-sm:order-last max-sm:w-full max-sm:[&>a]:flex-1 max-sm:[&>a]:justify-center">
                 <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
                    class="inbox-tab {% if current_view == 'all' %}active{% endif %}"
                    hx-get="{% url 'inbox:feed' workspace_id=workspace.id %}?view=all"
@@ -141,7 +118,7 @@
                    hx-get="{% url 'inbox:feed' workspace_id=workspace.id %}?view=mine"
                    hx-target="#inbox-message-list"
                    hx-swap="innerHTML"
-                   hx-push-url="true">My Queue</a>
+                   hx-push-url="true">Mine</a>
                 <a href="{% url 'inbox:feed' workspace_id=workspace.id %}?view=unassigned"
                    class="inbox-tab {% if current_view == 'unassigned' %}active{% endif %}"
                    hx-get="{% url 'inbox:feed' workspace_id=workspace.id %}?view=unassigned"
@@ -152,14 +129,14 @@
         </div>
         <div class="flex items-center gap-2">
             <a href="{% url 'inbox:saved_replies' workspace_id=workspace.id %}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-ink-muted bg-surface border border-hairline rounded-control hover:border-control hover:bg-sunken transition-all duration-150"
-               title="Saved Replies">
+               class="btn btn-secondary"
+               title="Saved replies">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-                <span class="hidden sm:inline">Saved Replies</span>
+                <span class="hidden sm:inline">Saved replies</span>
             </a>
             {% if sla_config %}
             <a href="{% url 'inbox:sla_config' workspace_id=workspace.id %}"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-ink-muted bg-surface border border-hairline rounded-control hover:border-control hover:bg-sunken transition-all duration-150"
+               class="btn btn-secondary"
                title="SLA Settings">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span class="hidden sm:inline">SLA</span>
@@ -169,7 +146,7 @@
     </div>
 
     <!-- Split Layout -->
-    <div class="inbox-split">
+    <div class="inbox-split card-fill">
 
         <!-- Left: Message List -->
         <div class="inbox-list-pane" :data-mobile-hidden="activePanel === 'detail' ? '' : undefined">
@@ -185,7 +162,7 @@
             <!-- Bulk action bar -->
             <div x-show="selectedCount > 0" x-cloak class="bulk-bar">
                 <span x-text="selectedCount + ' selected'"></span>
-                <button @click="bulkAction('mark_read')">Mark Read</button>
+                <button @click="bulkAction('mark_read')">Mark read</button>
                 <button @click="bulkAction('resolve')">Resolve</button>
                 <button @click="bulkAction('archive')">Archive</button>
                 <button @click="closeBulk()" class="ml-auto" style="border: none;">
@@ -207,8 +184,7 @@
             </div>
             <!-- Empty state shown when no message is selected -->
             <div class="inbox-empty-detail">
-                <svg class="w-12 h-12" style="color: var(--neutral-300);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                <p class="text-14 font-medium" style="color: var(--text-tertiary);">Select a message to view details</p>
+                <p class="text-14 font-medium" style="color: var(--text-tertiary);">Choose a message to read it</p>
             </div>
         </div>
 

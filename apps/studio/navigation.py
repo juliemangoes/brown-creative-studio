@@ -1,7 +1,7 @@
-"""The studio's left rail, client switcher and command menu, built from one registry.
+"""The studio's sections, client switcher and command menu, built from one registry.
 
 Each section names the URL it opens for one client and for "All clients".
-A section appears only when its URL exists, so a module lights up in the rail
+A section appears only when its URL exists, so a module lights up in the bar
 the moment its app is installed (Today in Phase 2, Shoots in Phase 4, …)
 without touching the shell templates. Permission keys are the existing
 BrightBean workspace permissions (``apps.members.models``).
@@ -32,7 +32,14 @@ def _app(*names: str) -> Callable[[str, str, str], bool]:
 
 
 PRIMARY: tuple[Section, ...] = (
-    Section("today", "Today", "today", client_url="studio:today_client", all_url="studio:today", match=_app("studio")),
+    Section(
+        "today",
+        "Today",
+        "today",
+        client_url="studio:today_client",
+        all_url="studio:today",
+        match=lambda app, url, tab: app == "studio" and url != "approvals",
+    ),
     Section(
         "clients",
         "Clients",
@@ -80,7 +87,12 @@ PRIMARY: tuple[Section, ...] = (
         "approvals",
         client_url="calendar:calendar",
         client_query="?mode=list&tab=approvals",
-        match=lambda app, url, tab: (app == "calendar" and tab == "approvals") or app in ("approvals", "reviews"),
+        all_url="studio:approvals",
+        match=lambda app, url, tab: (
+            (app == "calendar" and tab == "approvals")
+            or app in ("approvals", "reviews")
+            or (app == "studio" and url == "approvals")
+        ),
     ),
     Section(
         "publishing",
@@ -128,7 +140,7 @@ PRIMARY: tuple[Section, ...] = (
     ),
 )
 
-# BrightBean features that are not in the brief's rail but must stay reachable.
+# BrightBean features that are not in the brief's list but must stay reachable.
 SECONDARY: tuple[Section, ...] = (
     Section(
         "ideas",
@@ -146,6 +158,20 @@ SECONDARY: tuple[Section, ...] = (
         match=_app("media_library", "media_library_org", "assets"),
     ),
     Section("inbox", "Inbox", "inbox", client_url="inbox:feed", permission="use_inbox", match=_app("inbox")),
+)
+
+
+# The pill across the top, in order. Everything else is under "More", except the inbox, which has its own button.
+TOP: tuple[str, ...] = ("today", "calendar", "approvals", "clients", "projects", "reports", "billing")
+
+# The bar along the bottom on phones, before "Menu": the first four of these the person can open.
+BOTTOM: tuple[str, ...] = ("today", "calendar", "approvals", "clients", "projects", "reports")
+
+# How the drawer on smaller screens groups the sections: the day, the content, the business around it.
+DRAWER_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("", ("today", "inbox")),
+    ("Content", ("calendar", "approvals", "publishing", "ideas", "research", "shoots", "media")),
+    ("Studio", ("clients", "projects", "reports", "billing", "settings")),
 )
 
 

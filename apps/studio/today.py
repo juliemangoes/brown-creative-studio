@@ -115,6 +115,60 @@ class Today:
     manual_posts: list = field(default_factory=list)  # ManualPublishTask waiting to be posted by hand
     publish_problems: list = field(default_factory=list)  # (platform_post, issues) due within a day
     reports_to_approve: list = field(default_factory=list)  # Report waiting for approval (apps.reports)
+    published: tuple[int, int] = (0, 0)  # posts published in the last 7 days, and in the 7 before
+    now: datetime = field(default_factory=timezone.now)
+
+    @property
+    def next_post(self) -> PostItem | None:
+        """The next post going out, for the card at the top of the page."""
+        return next((item for items in self.upcoming.values() for item in items), None)
+
+    @property
+    def next_image(self) -> str:
+        """The first picture of the next post, if it has one."""
+        if self.next_post is None:
+            return ""
+        for media in self.next_post.post.media_attachments.select_related("media_asset"):
+            asset = media.media_asset
+            if asset.thumbnail:
+                return asset.thumbnail.url
+            if asset.is_image and asset.file:
+                return asset.file.url
+        return ""
+
+    @property
+    def schedule(self) -> list[tuple]:
+        """The next few posts with their day; the calendar has the rest."""
+        return [(day, item) for day, items in self.upcoming.items() for item in items][:6]
+
+    @property
+    def problem_posts(self) -> list[dict]:
+        """``publish_problems`` with one row per post: its platforms and each different message once."""
+        rows: OrderedDict = OrderedDict()
+        for pp, problems in self.publish_problems:
+            row = rows.setdefault(pp.post_id, {"post": pp.post, "due": pp.due, "platforms": [], "messages": []})
+            row["platforms"].append(pp.social_account.get_platform_display())
+            row["messages"] += [i.message for i in problems if i.message not in row["messages"]]
+        return list(rows.values())
+
+    @property
+    def busiest(self) -> int:
+        return max((len(items) for _, items in self.week), default=0)
+
+    @property
+    def late_approvals(self) -> int:
+        return sum(1 for a in self.approvals if a.overdue)
+
+    @property
+    def published_change(self) -> int:
+        return self.published[0] - self.published[1]
+
+    @property
+    def week(self) -> list[tuple]:
+        """The next seven days, empty ones included, for the week at the top of the page."""
+        first = timezone.localdate(self.now)
+        days = [first + timedelta(days=n) for n in range(7)]
+        return [(day, self.upcoming.get(day, [])) for day in days]
 
     @property
     def attention_count(self) -> int:
@@ -128,7 +182,7 @@ class Today:
             + len(self.overdue_invoices)
             + self.payments_to_confirm
             + len(self.manual_posts)
-            + len(self.publish_problems)
+            + len(self.problem_posts)
             + len(self.reports_to_approve)
             + sum(1 for b in self.brand_signoffs if b.status == "changes_requested")
             + sum(1 for g in self.gaps if g["signal"].tone == "danger")
@@ -193,10 +247,35 @@ def approvals(workspace_ids, now) -> list[ApprovalItem]:
     return rows
 
 
+def waiting_approvals(user, organization, now=None) -> list[ApprovalItem]:
+    """Every post waiting for approval in the clients ``user`` works on as studio staff."""
+    ids = [m.workspace_id for m in staff_memberships(user, organization)]
+    return approvals(ids, now or timezone.now())
+
+
+def published_counts(workspace_ids, now) -> tuple[int, int]:
+    """Posts published in the last seven days and in the seven before, one per post however many platforms."""
+    week = timedelta(days=7)
+
+    def count(start, end):
+        return (
+            _platform_posts(workspace_ids)
+            .filter(status="published", published_at__gte=start, published_at__lt=end)
+            .order_by()
+            .values("post_id")
+            .distinct()
+            .count()
+        )
+
+    return count(now - week, now), count(now - 2 * week, now - week)
+
+
 def upcoming(workspace_ids, now, days=7):
+    # Whole days: from now to the end of the seventh day, so the week on Today has no half column.
+    until = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=days)
     qs = (
         _platform_posts(workspace_ids)
-        .filter(status__in=UPCOMING_STATUSES, scheduled_at__gte=now, scheduled_at__lt=now + timedelta(days=days))
+        .filter(status__in=UPCOMING_STATUSES, scheduled_at__gte=now, scheduled_at__lt=until)
         .order_by("scheduled_at", "created_at")  # platforms in the order they were added
     )
     by_day: OrderedDict = OrderedDict()
@@ -469,6 +548,7 @@ def build_today(user, organization, selected=None, now=None) -> Today:
     return Today(
         workspaces=workspaces,
         selected=selected,
+        published=published_counts(ids, now),
         approvals=approvals(ids, now),
         upcoming=by_day,
         upcoming_count=count,
@@ -485,4 +565,5 @@ def build_today(user, organization, selected=None, now=None) -> Today:
         manual_posts=manual_posts(memberships, ids),
         publish_problems=publish_problems(memberships, ids, now),
         reports_to_approve=reports_to_approve(memberships, ids),
+        now=now,
     )
