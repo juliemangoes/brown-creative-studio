@@ -4,12 +4,12 @@
 <div x-data="{ showInviteModal: false }">
     <!-- Header -->
     <div class="flex items-center justify-between mb-6">
-        <h2 class="text-20 font-semibold" style="color: var(--text-primary);">Team Members</h2>
+        <h2 class="page-title">Team members</h2>
         {% if is_admin %}
         <button @click="showInviteModal = true"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer whitespace-nowrap">
+                class="btn btn-secondary whitespace-nowrap">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Invite Team Member
+            Invite team member
         </button>
         {% endif %}
     </div>
@@ -34,7 +34,7 @@
     {% if is_admin %}
     <div style="background: var(--surface-0); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden;">
         <div class="px-6 py-4" style="border-bottom: 1px solid var(--border);">
-            <h3 class="text-14 font-semibold" style="color: var(--text-primary);">Pending Invitations</h3>
+            <h3 class="text-14 font-semibold" style="color: var(--text-primary);">Pending invitations</h3>
         </div>
         <div id="invitations-list">
             {% for invite in pending_invites %}

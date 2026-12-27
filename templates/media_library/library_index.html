@@ -16,47 +16,21 @@
     border-color: var(--primary, var(--accent));
     background: var(--accent-soft);
   }
-  .ml-asset-card {
-    background: var(--surface-0, var(--surface));
-    border: 1px solid var(--border, var(--hairline));
-    border-radius: var(--radius-xl, 0.75rem);
-    transition: all var(--dur-base, 200ms) var(--ease-out, ease);
-  }
-  .ml-asset-card:hover {
-    box-shadow: var(--shadow-lg, 0 10px 15px rgba(23,20,18,0.08));
-    border-color: transparent;
-    transform: translateY(-2px);
-  }
+  /* The picture is the thing: no card around it. */
+  .ml-asset-card { background: transparent; border: 0; border-radius: var(--radius-control); }
+  .ml-asset-card:hover img { opacity: 0.9; }
   .ml-folder-item {
     transition: all var(--dur-fast, 150ms) ease;
   }
   .ml-folder-item:hover { background: var(--surface-1, var(--canvas)); }
-  .ml-folder-item.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-  }
+  .ml-folder-item.active { background: var(--sunken); color: var(--text-primary); font-weight: 600; }
   .ml-sidebar {
     background: var(--surface-0, var(--surface));
     border-right: 1px solid var(--border, var(--hairline));
   }
-  .ml-filter-pill {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 9999px;
-    border: 1px solid var(--border, var(--hairline));
-    background: var(--surface-0, var(--surface));
-    color: var(--text-secondary, var(--text-secondary));
-    cursor: pointer;
-    transition: all var(--dur-fast, 150ms) ease;
-  }
-  .ml-filter-pill:hover { border-color: var(--border-hover, var(--control-border)); }
-  .ml-filter-pill.active {
-    background: var(--primary, var(--accent));
-    color: var(--text-inverse, var(--on-accent));
-    border-color: var(--primary, var(--accent));
-  }
+  .ml-filter-pill { font-size: 0.875rem; font-weight: 500; padding: 6px 10px; border-radius: var(--radius-control); color: var(--text-secondary); white-space: nowrap; }
+  .ml-filter-pill:hover { color: var(--text-primary); }
+  .ml-filter-pill.active { background: var(--sunken); color: var(--text-primary); }
   .ml-progress-bar {
     background: var(--surface-2, var(--sunken));
     border-radius: 9999px;
@@ -70,19 +44,16 @@
     transition: width 150ms ease;
   }
   .ml-detail-overlay {
-    background: rgba(23, 20, 18, 0.3);
-    backdrop-filter: blur(4px);
+    background: var(--overlay);
   }
   .ml-type-badge {
     font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-weight: 500;
     padding: 2px 6px;
     border-radius: var(--radius-sm, 0.25rem);
   }
   .ml-thumb-placeholder {
-    background: linear-gradient(135deg, var(--surface-2, var(--sunken)) 0%, var(--surface-1, var(--canvas)) 100%);
+    background: var(--sunken);
   }
   @keyframes ml-shimmer {
     0% { background-position: -200% 0; }
@@ -100,7 +71,7 @@
 
 {% block page_mode %}page-fill{% endblock %}
 {% block content %}
-<div x-data="{ ...mediaLibrary(), folderSidebarOpen: false }" class="flex flex-1 min-h-0 -m-3 sm:-m-4 lg:-m-6 -mb-3 sm:-mb-4 lg:-mb-6">
+<div x-data="{ ...mediaLibrary(), folderSidebarOpen: false }" class="flex flex-1 min-h-0 ">
 
   <!-- Mobile folder sidebar toggle -->
   <button @click="folderSidebarOpen = !folderSidebarOpen"
@@ -117,14 +88,14 @@
        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"></div>
 
   <!-- ═══════ FOLDER SIDEBAR ═══════ -->
-  <div class="ml-sidebar w-56 flex-shrink-0 flex flex-col overflow-y-auto rounded-tl-panel rounded-bl-panel
+  <div class="ml-sidebar w-56 flex-shrink-0 flex flex-col overflow-y-auto 
               fixed inset-y-0 left-0 z-50 transition-transform duration-200
               lg:relative lg:z-auto lg:translate-x-0"
        :class="folderSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
        @click="if (window.innerWidth < 1024 && $event.target.closest('a')) { folderSidebarOpen = false }">
     <div class="p-4">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-12 font-bold uppercase tracking-wider" style="color: var(--text-tertiary, var(--text-secondary));">Folders</span>
+        <span class="text-13 font-medium text-ink-muted">Folders</span>
         <button @click="showNewFolder = true"
                 class="w-6 h-6 flex items-center justify-center rounded-control hover:bg-sunken cursor-pointer transition-colors"
                 style="color: var(--text-tertiary, var(--text-secondary));"
@@ -137,7 +108,7 @@
       <a href="{% url 'media_library:index' workspace_id=workspace.id %}"
          class="ml-folder-item flex items-center gap-2 px-3 py-2 rounded-control text-14 cursor-pointer {% if not current_folder %}active{% endif %}">
         <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2l2 2h6a2 2 0 012 2v2M4 6v10a2 2 0 002 2h12a2 2 0 002-2V10a2 2 0 00-2-2H4z"/></svg>
-        All Media
+        All media
       </a>
 
       <!-- Starred -->
@@ -168,7 +139,7 @@
   <div class="flex-1 flex flex-col overflow-hidden">
 
     <!-- ── Toolbar ── -->
-    <div class="flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-3 border-b rounded-tr-panel" style="border-color: var(--border, var(--hairline)); background: var(--surface-0, var(--surface));">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-3 border-b" style="border-color: var(--border, var(--hairline)); background: var(--surface-0, var(--surface));">
 
       <!-- Search -->
       <div class="relative flex-1 min-w-[160px] sm:max-w-sm">
@@ -229,8 +200,7 @@
 
       <!-- Upload button -->
       <button @click="$refs.fileInput.click()"
-              class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              class="btn btn-primary">
         Upload
       </button>
       <input type="file" x-ref="fileInput" @change="handleFiles($event.target.files)" multiple

@@ -16,7 +16,7 @@
             <h3 class="text-20 font-semibold mt-1">{{ stage.get_key_display }}</h3>
             <p class="mt-2 whitespace-pre-line">{{ stage.client_summary }}</p>
             {% for stage_key, files in stage_files.items %}{% if stage_key == stage.pk and files %}
-            <ul class="flex flex-wrap gap-2 mt-3">{% for f in files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.title }} <span class="uppercase text-ink-muted">{{ f.file_format }}</span></a></li>{% endfor %}</ul>
+            <ul class="flex flex-wrap gap-2 mt-3">{% for f in files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.title }} <span class="text-ink-muted">{{ f.file_format }}</span></a></li>{% endfor %}</ul>
             {% endif %}{% endfor %}
             <div class="flex flex-wrap gap-2 mt-4" x-show="!changes">
                 <form method="post" action="{% url 'brand_portal:sign_off' stage_id=stage.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary">{% translate "Sign off" %}</button></form>
@@ -72,7 +72,7 @@
                     <li class="border border-hairline rounded-panel p-4">
                         <div class="h-32 flex items-center justify-center bg-sunken rounded-control mb-3">{% if logo.preview %}<img src="{% url 'brand_portal:download' asset_id=logo.preview.id %}?inline=1" alt="{{ logo.title }} {{ logo.variant }}" class="max-h-28 max-w-[80%] object-contain" loading="lazy">{% endif %}</div>
                         <p class="font-medium">{{ logo.title }}{% if logo.variant %} <span class="text-ink-muted font-normal">· {{ logo.variant }}</span>{% endif %}</p>
-                        <ul class="flex flex-wrap gap-2 mt-2" aria-label="{% translate 'Download formats' %}">{% for f in logo.files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm uppercase">{{ f.file_format }}<span class="sr-only"> {% translate "download" %}</span></a></li>{% endfor %}</ul>
+                        <ul class="flex flex-wrap gap-2 mt-2" aria-label="{% translate 'Download formats' %}">{% for f in logo.files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.file_format }}<span class="sr-only"> {% translate "download" %}</span></a></li>{% endfor %}</ul>
                     </li>
                     {% endfor %}
                 </ul>
@@ -82,7 +82,7 @@
             {% if brand.fonts or fonts_files %}
             <div><h3 class="text-14 font-medium text-ink-muted mb-2">{% translate "Fonts" %}</h3>
                 <ul class="space-y-1">{% for font in brand.fonts %}<li><span class="font-medium">{{ font.name }}</span>{% if font.usage %}: {{ font.usage }}{% endif %}</li>{% endfor %}</ul>
-                {% if fonts_files %}<ul class="flex flex-wrap gap-2 mt-3">{% for f in fonts_files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.title }} <span class="uppercase text-ink-muted">{{ f.file_format }}</span></a></li>{% endfor %}</ul>{% endif %}
+                {% if fonts_files %}<ul class="flex flex-wrap gap-2 mt-3">{% for f in fonts_files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.title }} <span class="text-ink-muted">{{ f.file_format }}</span></a></li>{% endfor %}</ul>{% endif %}
             </div>
             {% endif %}
         </div>

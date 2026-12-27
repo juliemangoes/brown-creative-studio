@@ -54,9 +54,9 @@
      style="color: var(--text-tertiary, var(--text-secondary));">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
   </a>
-  <h1 class="text-16 font-semibold" style="color: var(--text-primary, var(--text-primary));">Edit - {{ asset.original_filename }}</h1>
+  <h1 class="page-title">Edit - {{ asset.original_filename }}</h1>
   {% if is_shared_library %}
-  <span class="text-12 font-bold px-2.5 py-0.5 rounded-control uppercase tracking-wider"
+  <span class="text-12 font-bold px-2.5 py-0.5 rounded-control"
         style="background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success);">Shared</span>
   {% endif %}
 </div>
@@ -83,11 +83,11 @@
       </button>
       <button @click="rotate(-90)" class="ml-tool-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h1l1-2 2-2h4V2l5 5-5 5V8H7l-1 1-1 2H3v-1z"/></svg>
-        Rotate Left
+        Rotate left
       </button>
       <button @click="rotate(90)" class="ml-tool-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform: scaleX(-1)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h1l1-2 2-2h4V2l5 5-5 5V8H7l-1 1-1 2H3v-1z"/></svg>
-        Rotate Right
+        Rotate right
       </button>
       <button @click="flip('horizontal')" class="ml-tool-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>

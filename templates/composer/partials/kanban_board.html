@@ -8,7 +8,7 @@
         <button x-show="!adding" @click="adding = true; $nextTick(() => $refs.groupInput.focus())"
                 class="flex items-center gap-2 px-3 py-2.5 text-13 font-semibold text-ink-muted hover:text-ink-muted transition-colors rounded-panel hover:bg-sunken w-full">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            New Group
+            New group
         </button>
         <div x-show="adding" x-cloak class="bg-sunken rounded-panel p-3">
             <form @submit.prevent="createGroup(newName); adding = false; newName = ''">

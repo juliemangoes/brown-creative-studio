@@ -4,32 +4,17 @@ from django import template
 
 register = template.Library()
 
-# Presentation metadata per editorial status (dot / background / foreground /
-# border + label), kept here so every approval surface (publish tab, composer
+# Presentation metadata per editorial status (tone + label), kept here so every approval surface (publish tab, composer
 # panel, client portal) renders an identical badge from one source.
 #
-# Brown Creative Studio (CHANGES.md): values are design tokens, so badges follow
-# the light and dark themes. Colour carries meaning (warning = waiting on
+# Brown Creative Studio (CHANGES.md): a tone names one of the shared ``.status``
+# colours, which follow the light and dark themes. Colour carries meaning (warning = waiting on
 # someone, info = scheduled or in flight, success = approved or live, danger =
 # rejected or failed, neutral = parked), and the label always says it in words.
 
 
 def _meta(label, tone):
-    if tone == "neutral":
-        return {
-            "label": label,
-            "dot": "var(--text-secondary)",
-            "bg": "var(--sunken)",
-            "fg": "var(--text-secondary)",
-            "bd": "var(--hairline)",
-        }
-    return {
-        "label": label,
-        "dot": f"var(--{tone})",
-        "bg": f"var(--{tone}-soft)",
-        "fg": f"var(--{tone})",
-        "bd": f"color-mix(in srgb, var(--{tone}) 30%, transparent)",
-    }
+    return {"label": label, "tone": tone}
 
 
 STATUS_META = {
@@ -51,5 +36,5 @@ STATUS_META = {
 
 @register.inclusion_tag("approvals/partials/_status_badge.html")
 def status_badge(status):
-    """Render the editorial-status pill (dot + label) for *status*."""
+    """Render the editorial status (coloured mark + label) for *status*."""
     return {"meta": STATUS_META.get(status, STATUS_META["draft"])}

@@ -839,7 +839,14 @@ span.flatpickr-weekday { font-size: 0.75rem; font-weight: 500; color: var(--text
    height (composer, inbox, media, calendar) sets
    {% block page_mode %}page-fill{% endblock %}.
    ═══════════════════════════════════════════════════════════════ */
-.page { flex: 1 0 auto; display: flex; flex-direction: column; padding: 1.25rem 1rem 3rem; }
-@media (min-width: 640px) { .page { padding: 1.75rem 1.5rem 3rem; } }
-@media (min-width: 1024px) { .page { padding: 2.25rem 2.5rem 4rem; } }
-.page.page-fill { flex: 1 1 0; min-height: 0; padding-bottom: 0; }
+:root { --gutter: 1rem; }
+@media (min-width: 640px) { :root { --gutter: 1.5rem; } }
+@media (min-width: 1024px) { :root { --gutter: 2.5rem; } }
+.page { flex: 1 0 auto; display: flex; flex-direction: column; padding: 1.25rem var(--gutter) 3rem; }
+@media (min-width: 640px) { .page { padding-top: 1.75rem; } }
+@media (min-width: 1024px) { .page { padding-top: 2.25rem; padding-bottom: 4rem; } }
+.page.page-fill { flex: 1 1 0; min-height: 0; padding: 0; }
+/* Header or toolbar inside a full-height page: the page's own left edge. */
+.gutter { padding-inline: var(--gutter); }
+.page-fill > .gutter:first-child { padding-top: 1.25rem; }
+@media (min-width: 1024px) { .page-fill > .gutter:first-child { padding-top: 1.75rem; } }

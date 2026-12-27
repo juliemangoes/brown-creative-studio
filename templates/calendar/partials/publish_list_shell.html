@@ -6,7 +6,7 @@ Tab switching is HTMX partial swaps only - no full page reload.
 
 <div x-data="publishList()" class="flex-1 flex flex-col min-h-0">
     <!-- Tabs + Filters row -->
-    <div class="flex flex-wrap items-center justify-between border-b border-hairline pb-0 -mx-3 sm:-mx-4 lg:-mx-6 px-3 sm:px-4 lg:px-6 gap-y-2">
+    <div class="flex flex-wrap items-center justify-between border-b border-hairline pb-0 gutter gap-y-2">
         <!-- Left: tabs -->
         <div class="flex items-center gap-1 -mb-px overflow-x-auto flex-nowrap">
             <button class="publish-tab" :class="activeTab === 'queue' && 'active'"
@@ -42,7 +42,7 @@ Tab switching is HTMX partial swaps only - no full page reload.
 
     <!-- Tab content area (swapped by HTMX on tab/filter changes). -->
     <!-- Initial tab is rendered server-side to avoid a spinner-then-content shift. -->
-    <div id="tab-content" class="mt-4 flex-1 min-h-0 overflow-y-auto flex justify-center [&>*]:w-full [&>*]:max-w-4xl">
+    <div id="tab-content" class="gutter pt-5 pb-10 flex-1 min-h-0 overflow-y-auto [&>*]:w-full [&>*]:max-w-5xl">
         {% include initial_tab_template %}
     </div>
 </div>

@@ -12,7 +12,7 @@
                 <a href="{% url 'notifications:list' %}" class="text-ink-muted hover:text-ink-muted transition-colors duration-150">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </a>
-                <h2 class="text-20 font-semibold text-ink tracking-tight">Notification Preferences</h2>
+                <h2 class="text-20 font-semibold text-ink tracking-tight">Notification preferences</h2>
             </div>
             <p class="text-14 text-ink-muted mt-1 ml-8">Choose which notifications you receive and how.</p>
         </div>
@@ -24,15 +24,15 @@
         {# Channel toggles matrix #}
         <div class="bg-surface border border-hairline rounded-panel overflow-hidden mb-5">
             <div class="px-5 py-4 border-b border-hairline bg-canvas/50">
-                <h3 class="text-13 font-semibold text-ink">Event Channels</h3>
+                <h3 class="text-13 font-semibold text-ink">Event channels</h3>
                 <p class="text-12 text-ink-muted mt-0.5">Toggle delivery channels for each event type.</p>
             </div>
 
             {# Table header #}
             <div class="grid grid-cols-[1fr_80px_80px_80px] gap-0 px-5 py-2.5 border-b border-hairline bg-canvas/30">
-                <div class="text-12 font-bold text-ink-muted uppercase tracking-widest">Event</div>
+                <div class="text-12 font-bold text-ink-muted">Event</div>
                 {% for ch_value, ch_label in channel_choices %}
-                <div class="text-12 font-bold text-ink-muted uppercase tracking-widest text-center">{{ ch_label }}</div>
+                <div class="text-12 font-bold text-ink-muted text-center">{{ ch_label }}</div>
                 {% endfor %}
             </div>
 
@@ -115,7 +115,7 @@
                             id="quiet-tz"
                             value="{{ quiet_hours.timezone }}"
                             placeholder="e.g. America/New_York"
-                            class="w-full text-13 text-ink bg-canvas border border-hairline rounded-control px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-line focus:border-accent transition-all duration-150 font-mono"
+                            class="w-full text-13 text-ink bg-canvas border border-hairline rounded-control px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent-line focus:border-accent transition-all duration-150 tabular-nums"
                         >
                         <p class="text-12 text-ink-muted mt-1">IANA timezone identifier. Leave as UTC if unsure.</p>
                     </div>
@@ -149,7 +149,7 @@
                 type="submit"
                 class="inline-flex items-center gap-2 px-6 py-2.5 text-13 font-semibold text-on-accent bg-accent rounded-control hover:bg-accent-hover transition-all duration-150"
             >
-                Save Preferences
+                Save preferences
             </button>
         </div>
     </form>

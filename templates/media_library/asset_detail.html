@@ -9,9 +9,9 @@
      style="color: var(--text-tertiary, var(--text-secondary));">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
   </a>
-  <h1 class="text-16 font-semibold" style="color: var(--text-primary, var(--text-primary));">{{ asset.original_filename }}</h1>
+  <h1 class="page-title">{{ asset.original_filename }}</h1>
   {% if asset.is_shared %}
-  <span class="text-12 font-bold px-2.5 py-1 rounded-control uppercase tracking-wider"
+  <span class="text-12 font-bold px-2.5 py-1 rounded-control"
         style="background: var(--accent-teal-soft); color: var(--success);">Shared</span>
   {% endif %}
 </div>

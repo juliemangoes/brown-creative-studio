@@ -4,24 +4,23 @@
     <span class="meta">13 weeks from {{ weeks.0.start|date:"j M" }}</span>
     <a href="?from={{ next }}{% if selected %}&amp;client={{ selected }}{% endif %}" class="btn btn-quiet btn-sm">Later →</a>
 </div>
-<ol class="space-y-3">
+<ol>
     {% for wk in weeks %}
-    <li class="panel">
-        <div class="panel-header">
-            <h3 class="text-14 font-semibold">{% if wk.start <= today and today <= wk.end %}This week{% else %}Week of {{ wk.start|date:"j M" }}{% endif %} <span class="meta font-normal">{{ wk.start|date:"j" }}–{{ wk.end|date:"j M" }}</span></h3>
-            <span class="meta tabular-nums{% if wk.short %} text-warning font-medium{% endif %}">{{ wk.items|length }} post{{ wk.items|length|pluralize }}{% if wk.expected %} of ~{{ wk.expected|floatformat:0 }}{% endif %}</span>
+    <li class="plan-week"{% if wk.start <= today and today <= wk.end %} data-current="true"{% endif %}>
+        <div>
+            <h3 class="text-14 font-semibold">{% if wk.start <= today and today <= wk.end %}This week{% else %}{{ wk.start|date:"j M" }}<span class="sr-only"> to {{ wk.end|date:"j M" }}</span>{% endif %}</h3>
+            <p class="text-13 tabular-nums {% if wk.short %}text-warning{% else %}text-ink-muted{% endif %}">{{ wk.items|length }}{% if wk.expected %} of {{ wk.expected|floatformat:0 }}{% endif %} post{{ wk.items|length|pluralize }}</p>
         </div>
-        {% if wk.key_dates or wk.campaigns %}
-        <div class="pt-3 flex flex-wrap gap-2">
-            {% for key in wk.key_dates %}<span class="status {% if key.kind == 'holiday' %}status-accent{% else %}status-info{% endif %}">{{ key.date|date:"D j" }} · {{ key.title }}{% if show_client and key.workspace %} ({{ key.workspace.name }}){% endif %}</span>{% endfor %}
-            {% for c in wk.campaigns %}<span class="status status-neutral before:hidden"><span class="inline-block w-2 h-2 rounded-full" style="background: {{ c.color }};" aria-hidden="true"></span> {{ c.name }}{% if show_client %} ({{ c.workspace.name }}){% endif %}</span>{% endfor %}
+        <div class="min-w-0">
+            {% if wk.key_dates or wk.campaigns %}
+            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-13 pb-1">
+                {% for key in wk.key_dates %}<li><span class="font-medium">{{ key.title }}</span> <span class="text-ink-muted">{{ key.date|date:"D j" }}{% if show_client and key.workspace %}, {{ key.workspace.name }}{% endif %}</span></li>{% endfor %}
+                {% for c in wk.campaigns %}<li class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-[2px]" style="background: {{ c.color }};" aria-hidden="true"></span>{{ c.name }}{% if show_client %} <span class="text-ink-muted">{{ c.workspace.name }}</span>{% endif %}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if wk.items %}<ul class="divide-y divide-hairline">{% for item in wk.items %}{% include "planning/_item.html" %}{% endfor %}</ul>
+            {% elif not wk.key_dates %}<p class="text-13 text-ink-muted">Nothing planned</p>{% endif %}
         </div>
-        {% endif %}
-        {% if wk.items %}
-        <ul class="py-1 divide-y divide-hairline">{% for item in wk.items %}{% include "planning/_item.html" %}{% endfor %}</ul>
-        {% else %}
-        <p class="py-3 text-14 text-ink-muted">Nothing planned.</p>
-        {% endif %}
     </li>
     {% endfor %}
 </ol>

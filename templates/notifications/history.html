@@ -25,7 +25,7 @@
                 hx-target="#notification-history-list"
                 hx-swap="innerHTML"
                 hx-confirm="Mark all notifications as read?"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-13 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer"
+                class="btn btn-secondary"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 Mark all read
@@ -43,7 +43,7 @@
             class="flex items-center gap-3 flex-wrap"
         >
             <div class="flex items-center gap-2">
-                <label for="filter-event-type" class="text-12 font-semibold text-ink-muted uppercase tracking-wider">Type</label>
+                <label for="filter-event-type" class="text-12 font-semibold text-ink-muted">Type</label>
                 <select
                     name="event_type"
                     id="filter-event-type"
@@ -62,7 +62,7 @@
                 </select>
             </div>
             <div class="flex items-center gap-2">
-                <label for="filter-read-status" class="text-12 font-semibold text-ink-muted uppercase tracking-wider">Status</label>
+                <label for="filter-read-status" class="text-12 font-semibold text-ink-muted">Status</label>
                 <select
                     name="read_status"
                     id="filter-read-status"

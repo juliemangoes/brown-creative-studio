@@ -8,7 +8,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </a>
         <div>
-            <h1 class="text-20 font-bold text-ink tracking-tight">Version History</h1>
+            <h1 class="text-20 font-bold text-ink tracking-tight">Version history</h1>
             <p class="text-14 text-ink-muted mt-0.5">{{ post.caption_snippet }}</p>
         </div>
     </div>
@@ -23,12 +23,12 @@
                 <a href="{% url 'approvals:version_diff' workspace_id=workspace.id post_id=post.id %}?v1={{ v.version_number|add:"-1" }}&v2={{ v.version_number }}"
                    class="flex items-center justify-between px-3 py-2 rounded-control text-14 transition-colors {% if version_new and v.version_number == version_new.version_number %}bg-sunken font-semibold text-ink{% else %}text-ink-muted hover:bg-sunken{% endif %}">
                     <span>v{{ v.version_number }}</span>
-                    <span class="text-12 text-ink-muted">{{ v.created_at|date:"M j, g:i A" }}</span>
+                    <span class="text-12 text-ink-muted">{{ v.created_at|date:"j M, H:i" }}</span>
                 </a>
                 {% else %}
                 <div class="flex items-center justify-between px-3 py-2 rounded-control text-14 {% if version_new and v.version_number == version_new.version_number %}bg-sunken font-semibold text-ink{% else %}text-ink-muted{% endif %}">
                     <span>v1 <span class="text-12 text-ink-muted">(initial)</span></span>
-                    <span class="text-12 text-ink-muted">{{ v.created_at|date:"M j, g:i A" }}</span>
+                    <span class="text-12 text-ink-muted">{{ v.created_at|date:"j M, H:i" }}</span>
                 </div>
                 {% endif %}
                 {% endfor %}

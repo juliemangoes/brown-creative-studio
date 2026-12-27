@@ -5,7 +5,7 @@
 {% block page_header %}
 <div class="flex items-center justify-between mb-4 lg:mb-[25px]">
     <div>
-        <h1 class="text-20 sm:text-24 font-semibold" style="color: var(--text-primary); letter-spacing: -0.01em;">Billing</h1>
+        <h1 class="page-title">Billing</h1>
         <p class="text-14 mt-1" style="color: var(--text-secondary);">
             Intelligence subscription for {{ organization.name }}.
         </p>
@@ -24,17 +24,17 @@
 
     {# ---- Subscription overview ---- #}
     {% if subscription %}
-    <h2 class="text-20 font-semibold mb-6" style="color: var(--text-primary);">Subscription</h2>
+    <h2 class="page-title mb-6">Subscription</h2>
 
     <div class="grid grid-cols-2 gap-x-8 gap-y-5 mb-8">
         <div>
-            <div class="text-12 font-semibold uppercase tracking-wide mb-1.5" style="color: var(--text-tertiary);">Plan</div>
+            <div class="text-12 font-semibold mb-1.5" style="color: var(--text-tertiary);">Plan</div>
             <div class="flex items-center gap-2">
                 <span class="text-14 font-medium capitalize" style="color: var(--text-primary);">{{ subscription.plan_slug|default:"," }}</span>
             </div>
         </div>
         <div>
-            <div class="text-12 font-semibold uppercase tracking-wide mb-1.5" style="color: var(--text-tertiary);">Status</div>
+            <div class="text-12 font-semibold mb-1.5" style="color: var(--text-tertiary);">Status</div>
             <div class="flex items-center gap-2 flex-wrap">
                 {% comment %}
                   Stripe keeps status='active' until the period actually
@@ -67,7 +67,7 @@
         </div>
         {% if cancel_at %}
         <div class="mt-4">
-            <div class="text-12 font-semibold uppercase tracking-wide mb-1.5" style="color: var(--text-tertiary);">Access ends</div>
+            <div class="text-12 font-semibold mb-1.5" style="color: var(--text-tertiary);">Access ends</div>
             <div class="text-14" style="color: var(--text-primary);">{{ cancel_at|date:"F j, Y" }}</div>
             <div class="text-12 mt-1" style="color: var(--text-secondary);">
                 You'll keep full Intelligence access until then, after which the subscription will be canceled and tool calls will stop.
@@ -75,7 +75,7 @@
         </div>
         {% elif subscription.current_period_end %}
         <div class="mt-4">
-            <div class="text-12 font-semibold uppercase tracking-wide mb-1.5" style="color: var(--text-tertiary);">Current period ends</div>
+            <div class="text-12 font-semibold mb-1.5" style="color: var(--text-tertiary);">Current period ends</div>
             <div class="text-14" style="color: var(--text-primary);">{{ subscription.current_period_end|date:"F j, Y" }}</div>
         </div>
         {% endif %}
@@ -88,7 +88,7 @@
             Update your card, view past invoices, or cancel through Stripe's secure customer portal.
         </p>
         <button type="submit"
-                class="inline-flex items-center gap-2 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
+                class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             Manage payment + invoices in Stripe
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -100,7 +100,7 @@
     {% endif %}
 
     {# ---- Billing contact email ---- #}
-    <h2 class="text-20 font-semibold mb-2" style="color: var(--text-primary);">Billing contact</h2>
+    <h2 class="page-title mb-2">Billing contact</h2>
     <p class="text-14 mb-6" style="color: var(--text-secondary);">
         Stripe invoices and failed-payment notices route to this email. Changing it also updates the Stripe Customer's contact email.
     </p>

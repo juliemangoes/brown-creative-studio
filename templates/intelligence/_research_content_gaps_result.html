@@ -6,7 +6,7 @@
     <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-hairline">
         <div class="min-w-0">
             <div class="text-14 font-semibold text-ink truncate">{{ result.niche.name }}</div>
-            <div class="text-12 font-mono text-ink-muted">{{ result.niche.slug }}</div>
+            <div class="text-12 tabular-nums text-ink-muted">{{ result.niche.slug }}</div>
         </div>
         {% if result.gaps %}
         <span class="text-12 flex-shrink-0 px-2 py-0.5 rounded-control bg-sunken text-ink-muted font-medium">{{ result.gaps|length }} gap{{ result.gaps|length|pluralize }}</span>
@@ -45,7 +45,7 @@
                 {% endif %}
 
                 <div class="flex items-center gap-2">
-                    <span class="text-12 uppercase tracking-wide text-ink-muted">Opportunity</span>
+                    <span class="text-12 text-ink-muted">Opportunity</span>
                     <span class="text-16 font-bold tabular-nums px-2 py-0.5 rounded
                                  {% if gap.opportunity_score >= 70 %}bg-success-soft text-success
                                  {% elif gap.opportunity_score >= 40 %}bg-warning-soft text-warning
@@ -57,14 +57,14 @@
 
             {% comment %} Canonical title, what's currently dominating the niche {% endcomment %}
             <div>
-                <div class="text-12 uppercase tracking-wide text-ink-muted mb-1">Current top title</div>
+                <div class="text-12 text-ink-muted mb-1">Current top title</div>
                 <div class="text-14 font-medium text-ink leading-snug">{{ gap.canonical_title }}</div>
             </div>
 
             {% comment %} Why the model thinks this is a gap {% endcomment %}
             {% if gap.explanation %}
             <div class="mt-3 pt-3 border-t border-hairline/70">
-                <div class="text-12 uppercase tracking-wide text-ink-muted mb-1">Why it's a gap</div>
+                <div class="text-12 text-ink-muted mb-1">Why it's a gap</div>
                 <p class="text-12 text-ink leading-relaxed">{{ gap.explanation }}</p>
             </div>
             {% endif %}
@@ -74,7 +74,7 @@
             <div class="mt-3 pt-3 border-t border-hairline/70">
                 <div class="flex items-center gap-1.5 mb-2">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    <div class="text-12 uppercase tracking-wide font-semibold" style="color: var(--primary);">Try these angles</div>
+                    <div class="text-12 font-semibold" style="color: var(--primary);">Try these angles</div>
                 </div>
                 <ul class="space-y-1.5 text-12 text-ink">
                     {% for angle in gap.suggested_angles %}
@@ -97,7 +97,7 @@
             {% if gap.components %}
             <div class="mt-3 pt-3 border-t border-hairline/70">
                 <div class="flex items-center mb-2">
-                    <div class="text-12 uppercase tracking-wide text-ink-muted">Signals</div>
+                    <div class="text-12 text-ink-muted">Signals</div>
                     <span class="intel-tooltip-trigger" tabindex="0">
                         <span class="intel-tooltip-icon" aria-hidden="true">?</span>
                         <span role="tooltip" class="intel-tooltip" data-align="left">
@@ -114,21 +114,21 @@
                         <div class="h-1 rounded-full bg-hairline overflow-hidden">
                             <div class="h-full rounded-full" style="width: {% widthratio c.demand 1 100 %}%; background: var(--primary);"></div>
                         </div>
-                        <div class="text-12 font-mono tabular-nums text-ink text-right">{{ c.demand|pretty_percent:0 }}</div>
+                        <div class="text-12 tabular-nums text-ink text-right">{{ c.demand|pretty_percent:0 }}</div>
                     </div>
                     <div class="grid grid-cols-[80px_1fr_50px] items-center gap-2">
                         <div class="text-12 text-ink-muted">Supply</div>
                         <div class="h-1 rounded-full bg-hairline overflow-hidden">
                             <div class="h-full rounded-full" style="width: {% widthratio c.supply 1 100 %}%; background: var(--primary);"></div>
                         </div>
-                        <div class="text-12 font-mono tabular-nums text-ink text-right">{{ c.supply|pretty_percent:0 }}</div>
+                        <div class="text-12 tabular-nums text-ink text-right">{{ c.supply|pretty_percent:0 }}</div>
                     </div>
                     <div class="grid grid-cols-[80px_1fr_50px] items-center gap-2">
                         <div class="text-12 text-ink-muted">Recency</div>
                         <div class="h-1 rounded-full bg-hairline overflow-hidden">
                             <div class="h-full rounded-full" style="width: {% widthratio c.recency 1 100 %}%; background: var(--primary);"></div>
                         </div>
-                        <div class="text-12 font-mono tabular-nums text-ink text-right">{{ c.recency|pretty_percent:0 }}</div>
+                        <div class="text-12 tabular-nums text-ink text-right">{{ c.recency|pretty_percent:0 }}</div>
                     </div>
                     {% endwith %}
                 </div>
@@ -174,7 +174,7 @@
             {% endcomment %}
             {% if ev.top_competitors %}
             <details class="mt-3 pt-3 border-t border-hairline/70 group/comp">
-                <summary class="cursor-pointer flex items-center gap-1.5 text-12 uppercase tracking-wide text-ink-muted hover:text-ink select-none">
+                <summary class="cursor-pointer flex items-center gap-1.5 text-12 text-ink-muted hover:text-ink select-none">
                     <svg class="w-3 h-3 transition-transform group-open/comp:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                     Top {{ ev.top_competitors|length }} competitor{{ ev.top_competitors|length|pluralize }} ranking now
                 </summary>
@@ -196,7 +196,7 @@
 
             {% if ev.related_queries %}
             <div class="mt-3 pt-3 border-t border-hairline/70">
-                <div class="text-12 uppercase tracking-wide text-ink-muted mb-1.5">Related searches</div>
+                <div class="text-12 text-ink-muted mb-1.5">Related searches</div>
                 <div class="flex flex-wrap gap-1">
                     {% for q in ev.related_queries %}
                     <span class="inline-flex items-center px-1.5 py-0.5 rounded-control text-12 bg-sunken text-ink-muted">{{ q }}</span>

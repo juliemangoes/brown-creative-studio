@@ -6,7 +6,7 @@
 
     {% if pending %}
     <div class="alert-info mb-6" role="status"><p class="font-semibold">Payments to confirm</p>
-        <ul class="mt-1 space-y-0.5">{% for p in pending %}<li>{{ p.currency }} {{ p.amount }} for <a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=p.invoice_id %}" class="link">{{ p.invoice.number }}</a>, uploaded {{ p.created_at|timesince }} ago</li>{% endfor %}</ul>
+        <ul class="mt-1 space-y-0.5">{% for p in pending %}<li>{{ p.currency }} {{ p.amount|floatformat:"2g" }} for <a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=p.invoice_id %}" class="link">{{ p.invoice.number }}</a>, uploaded {{ p.created_at|timesince }} ago</li>{% endfor %}</ul>
     </div>
     {% endif %}
 
@@ -25,8 +25,8 @@
                 <td>{{ inv.title|default:inv.get_purpose_display }}</td>
                 <td class="tabular-nums">{{ inv.issue_date|date:"j M Y"|default:"—" }}</td>
                 <td class="tabular-nums">{% if inv.is_credit_note %}—{% else %}{{ inv.due_date|date:"j M Y"|default:"—" }}{% endif %}</td>
-                <td class="num">{{ inv.currency }} {{ inv.total }}</td>
-                <td class="num">{% if inv.is_credit_note %}—{% else %}{{ inv.balance }}{% endif %}</td>
+                <td class="num">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td>
+                <td class="num">{% if inv.is_credit_note %}—{% else %}{{ inv.balance|floatformat:"2g" }}{% endif %}</td>
                 <td>{% include "billing/_status.html" with obj=inv %}</td>
             </tr>
             {% endfor %}
@@ -43,7 +43,7 @@
             <ul class="divide-y divide-hairline">
                 {% for p in proposals %}
                 <li class="py-3 flex items-center justify-between gap-3">
-                    <div class="min-w-0"><a href="{% url 'billing:proposal' workspace_id=workspace.id proposal_id=p.id %}" class="link text-14 font-medium">{{ p.title }}</a><p class="meta">{{ p.number|default:"Draft" }}{% if p.sent_at %} · sent {{ p.sent_at|date:"j M" }}{% endif %} · {{ p.currency }} {{ p.one_off_total }}{% if p.monthly_total %} + {{ p.monthly_total }}/month{% endif %}</p></div>
+                    <div class="min-w-0"><a href="{% url 'billing:proposal' workspace_id=workspace.id proposal_id=p.id %}" class="link text-14 font-medium">{{ p.title }}</a><p class="meta">{{ p.number|default:"Draft" }}{% if p.sent_at %} · sent {{ p.sent_at|date:"j M" }}{% endif %} · {{ p.currency }} {{ p.one_off_total|floatformat:"2g" }}{% if p.monthly_total %} + {{ p.monthly_total|floatformat:"2g" }}/month{% endif %}</p></div>
                     {% include "billing/_status.html" with obj=p %}
                 </li>
                 {% empty %}<li class="py-3 text-14 text-ink-muted">No proposals yet.</li>{% endfor %}

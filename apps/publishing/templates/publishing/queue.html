@@ -5,9 +5,7 @@
 <div class="w-full max-w-6xl">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div class="min-w-0">
-            
             <h1 class="page-title">Publishing</h1>
-            <p class="text-14 text-ink-muted mt-1 max-w-2xl">{% if all_clients %}Studio time{% else %}Client time{% endif %}</p>
         </div>
     </header>
 
@@ -17,10 +15,10 @@
     </nav>
 
     {% if not direct_post %}
-    <p class="panel panel-body text-14 mb-6"><span class="font-medium">TikTok is posted by hand.</span> When a TikTok post is nearly due it moves to Manual action needed and the assigned person is notified. They download the video, copy the caption, post it in TikTok and paste the live link here.</p>
+    <p class="text-14 text-ink-muted mb-6 max-w-2xl">TikTok is posted by hand: when a post is nearly due, the assigned person is told, posts it in TikTok and pastes the live link here.</p>
     {% endif %}
 
-    <div class="space-y-6">
+    <div class="space-y-10">
         {% for key, label, rows in groups %}
         <section class="panel" id="{{ key }}" aria-labelledby="{{ key }}-title">
             <div class="panel-header"><h2 id="{{ key }}-title" class="section-title">{{ label }}{% if key == "published" %} <span class="meta font-normal">last 14 days</span>{% elif key == "failed" %} <span class="meta font-normal">last 30 days</span>{% endif %}</h2></div>
@@ -35,11 +33,11 @@
             <div class="panel-header"><h2 id="checks-title" class="section-title">Before it goes out <span class="meta font-normal">next {{ check_hours }} hours</span></h2></div>
             <ul class="divide-y divide-hairline">
                 {% for pp, problems in checks %}
-                <li class="py-3">
-                    {% if all_clients %}<p class="meta">{{ pp.post.workspace.name }}</p>{% endif %}
-                    <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="text-14 font-medium link">{{ pp.post.title|default:"Untitled post" }}</a>
-                    <p class="meta">{{ pp.social_account.get_platform_display }} · {{ pp.due|date:"D j M, H:i" }}</p>
-                    <ul class="mt-1 space-y-1">{% for issue in problems %}<li class="text-14 {% if issue.severity == 'danger' %}text-danger{% else %}text-ink{% endif %}">{{ issue.message }}</li>{% endfor %}</ul>
+                <li class="work-row"><div class="min-w-0">
+                    <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="work-title">{{ pp.post.title|default:"Untitled post" }}</a>
+                    <p class="meta">{% if all_clients %}{{ pp.post.workspace.name }}, {% endif %}{{ pp.social_account.get_platform_display }}</p></div>
+                    <p class="text-13 tabular-nums">{{ pp.due|date:"D j M, H:i" }}</p>
+                    <ul class="space-y-1 col-span-2">{% for issue in problems %}<li class="text-13 {% if issue.severity == 'danger' %}text-danger{% else %}text-ink{% endif %}">{{ issue.message }}</li>{% endfor %}</ul>
                 </li>
                 {% empty %}
                 <li class="py-3 text-14 text-ink-muted">Every post due in the next {{ check_hours }} hours is connected, approved and has its media.</li>

@@ -3,23 +3,12 @@
 
 {% block title %}Create - {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 
-{% comment %}Header is rendered inside the content block to avoid overlap with the -m-6 layout{% endcomment %}
-
 {% block extra_head %}
 <style>
     /* Tab switcher (matches publish-tab pattern) */
-    .create-tab {
-        padding: 10px 16px; border-radius: 0;
-        font-size: 0.8125rem; font-weight: 600;
-        color: var(--text-secondary); background: transparent;
-        border: none; cursor: pointer;
-        transition: all 150ms ease;
-        position: relative;
-        border-bottom: 2px solid transparent;
-        margin-bottom: -1px;
-    }
-    .create-tab:hover { color: var(--text-primary); border-bottom-color: var(--control-border); }
-    .create-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .create-tab { padding: 0.625rem 0; margin: 0 1.25rem -1px 0; font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; }
+    .create-tab:hover { color: var(--text-primary); }
+    .create-tab.active { color: var(--text-primary); border-bottom-color: var(--text-primary); }
 
     /* Kanban board */
     .kanban-column {
@@ -392,24 +381,24 @@
 
 {% block page_mode %}page-fill{% endblock %}
 {% block content %}
-<div x-data="kanbanBoard()" class="-m-6"
+<div x-data="kanbanBoard()" class="flex-1 min-h-0 overflow-y-auto"
      @use-builtin-template.window="openTemplate($event.detail.id)">
 
     <!-- Page header -->
-    <div class="w-full min-h-[60px] inline-flex flex-row justify-between items-center px-6 pt-6 pb-0 mb-6">
-        <h1 class="text-24 font-semibold text-ink" style="letter-spacing: -0.01em;">Create</h1>
+    <div class="gutter flex justify-between items-center gap-4 pt-7 mb-5">
+        <h1 class="page-title">Ideas</h1>
 
         <!-- + New Idea -->
         <button x-show="activeTab === 'ideas'" x-cloak
                 @click="showCreateModal = true; createSelectedGroup = _defaultGroupId"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
+                class="btn btn-primary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            New Idea
+            New idea
         </button>        
     </div>
 
     <!-- Toolbar -->
-    <div class="px-6 pb-0 flex items-center gap-4 border-b border-hairline">
+    <div class="gutter flex items-center gap-4 border-b border-hairline">
 
         <!-- Tab switcher -->
         <div class="flex items-center gap-1 -mb-px">
@@ -509,7 +498,7 @@
     </div>
 
     <!-- Tab content -->
-    <div class="p-6">
+    <div class="gutter py-6">
         <!-- Ideas tab -->
         <div x-show="activeTab === 'ideas'">
             <div id="kanban-board">
@@ -519,8 +508,7 @@
 
         <!-- Templates tab -->
         <div x-show="activeTab === 'templates'" x-cloak
-             class="overflow-y-auto -mx-6 -mb-6 px-6 pb-6"
-             style="max-height: calc(100vh - 160px);">
+             class="pb-6">
             {% include "composer/partials/template_gallery.html" %}
         </div>
 
@@ -584,7 +572,7 @@
 
                 <!-- Header -->
                 <div class="idea-modal-header">
-                    <h2 class="text-16 font-semibold" style="color: var(--text-primary);">Create Idea</h2>
+                    <h2 class="text-16 font-semibold" style="color: var(--text-primary);">Create idea</h2>
                     <div class="flex items-center gap-2">
                         <!-- Column selector dropdown -->
                         <div class="relative" @click.away="createGroupDropdownOpen = false">
@@ -743,14 +731,14 @@
                             :class="(createMediaUploadCount > 0 || isCreateSaving) && 'opacity-50 cursor-not-allowed'"
                             class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                             style="background: var(--neutral-100); color: var(--text-primary);">
-                        Create Post
+                        Create post
                     </button>
                     <button type="submit"
                             :disabled="createMediaUploadCount > 0 || isCreateSaving"
                             :class="(createMediaUploadCount > 0 || isCreateSaving) && 'opacity-50 cursor-not-allowed'"
                             class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                             style="background: var(--neutral-100); color: var(--text-primary);">
-                        Save Idea
+                        Save idea
                     </button>
                 </div>
             </form>
@@ -781,7 +769,7 @@
 
                 <!-- Header -->
                 <div class="idea-modal-header">
-                    <h2 class="text-16 font-semibold" style="color: var(--text-primary);">Edit Idea</h2>
+                    <h2 class="text-16 font-semibold" style="color: var(--text-primary);">Edit idea</h2>
                     <div class="flex items-center gap-2">
                         <!-- Column selector dropdown -->
                         <div class="relative" @click.away="editGroupDropdownOpen = false">
@@ -918,14 +906,14 @@
                             :class="(editMediaUploadCount > 0 || isEditSaving) && 'opacity-50 cursor-not-allowed'"
                             class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                             style="background: var(--neutral-100); color: var(--text-primary);">
-                        Create Post
+                        Create post
                     </button>
                     <button type="submit"
                             :disabled="editMediaUploadCount > 0 || isEditSaving"
                             :class="(editMediaUploadCount > 0 || isEditSaving) && 'opacity-50 cursor-not-allowed'"
                             class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                             style="background: var(--neutral-100); color: var(--text-primary);">
-                        Save Idea
+                        Save idea
                     </button>
                 </div>
             </form>
@@ -958,11 +946,6 @@
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
                  @click.stop>
-                <div class="mx-auto mb-3 w-10 h-10 rounded-full bg-danger-soft flex items-center justify-center">
-                    <svg class="w-5 h-5 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
-                    </svg>
-                </div>
                 <h3 class="text-16 font-semibold text-ink mb-1">Delete idea?</h3>
                 <p class="text-14 text-ink-muted mb-5">This can't be undone.</p>
                 <div class="flex gap-3">
@@ -1061,7 +1044,7 @@
                                 class="btn-primary-tint inline-flex items-center border gap-1.5 px-4 py-2 text-14 font-semibold rounded-control cursor-pointer"
                                 style="background: var(--accent-soft); color: var(--primary);border-color: var(--primary); ">
                             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                            Use Template
+                            Use template
                         </button>
                     </div>
                 </div>

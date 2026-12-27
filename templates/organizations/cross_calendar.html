@@ -173,7 +173,7 @@
                 <svg class="org-filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 <select class="org-filter-select has-icon"
                         @change="window.location.href='?view={{ view_type }}&date={{ target_date|date:'Y-m-d' }}{% for sid in selected_workspace_ids %}&workspace={{ sid }}{% endfor %}{% if request.GET.channel %}&channel={{ request.GET.channel }}{% endif %}{% if request.GET.tag %}&tag={{ request.GET.tag }}{% endif %}' + ($event.target.value ? '&status=' + $event.target.value : '')">
-                    <option value="">All Posts</option>
+                    <option value="">All posts</option>
                     {% for value, label in status_choices %}
                     <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
                     {% endfor %}
@@ -222,7 +222,7 @@
                     <a href="?view={{ view_type }}&date={{ target_date|date:'Y-m-d' }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.channel %}&channel={{ request.GET.channel }}{% endif %}{% if request.GET.tag %}&tag={{ request.GET.tag }}{% endif %}"
                        class="block px-3 py-1.5 text-12 font-medium transition-colors no-underline
                               {% if not selected_workspace_ids %}text-accent bg-accent-soft{% else %}text-ink-muted hover:bg-sunken{% endif %}">
-                        All Workspaces
+                        All workspaces
                     </a>
                     <div class="border-t border-hairline my-1"></div>
                     {% for ws in workspaces %}
@@ -242,7 +242,7 @@
 
     <!-- Workspace color legend -->
     <div class="px-6 py-2 bg-canvas border-b border-hairline flex items-center gap-4 flex-wrap">
-        <span class="text-12 font-semibold text-ink-muted uppercase tracking-wide">Workspaces:</span>
+        <span class="text-12 font-semibold text-ink-muted">Workspaces:</span>
         {% for ws in workspaces %}
         <span class="inline-flex items-center gap-1.5 text-12 text-ink-muted">
             <span class="w-2.5 h-2.5 rounded-full" style="background: {{ ws.primary_color|default:'var(--accent)' }};"></span>
@@ -258,7 +258,7 @@
         <!-- Day headers -->
         <div class="grid grid-cols-7 text-center mb-1">
             {% for day_name in day_names %}
-            <div class="text-12 font-semibold text-ink-muted uppercase tracking-wide py-2">{{ day_name }}</div>
+            <div class="text-12 font-semibold text-ink-muted py-2">{{ day_name }}</div>
             {% endfor %}
         </div>
 

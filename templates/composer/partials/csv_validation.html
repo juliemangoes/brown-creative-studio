@@ -3,7 +3,7 @@
     <div class="bg-surface rounded-panel border border-hairline p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-12 font-bold text-on-accent" style="background: var(--primary);">3</div>
-            <h2 class="text-14 font-semibold text-ink">Validation Results</h2>
+            <h2 class="text-14 font-semibold text-ink">Validation results</h2>
         </div>
 
         <!-- Summary -->
@@ -26,7 +26,7 @@
         <div class="mb-5 max-h-64 overflow-y-auto rounded-control border border-danger/30">
             {% for err in errors %}
             <div class="flex items-start gap-2 px-3 py-2 text-12 {% if not forloop.last %}border-b border-danger/30{% endif %} bg-danger-soft/50">
-                <span class="font-mono font-semibold text-danger flex-shrink-0">Row {{ err.row }}</span>
+                <span class="tabular-nums font-semibold text-danger flex-shrink-0">Row {{ err.row }}</span>
                 <div class="text-danger">
                     {% for e in err.errors %}
                     <span>{{ e }}{% if not forloop.last %}; {% endif %}</span>
@@ -54,7 +54,7 @@
                     {% endif %}
                 </div>
                 <button type="submit" class="btn-brand text-14 py-2 px-5">
-                    Confirm Import
+                    Confirm import
                 </button>
             </div>
         </form>

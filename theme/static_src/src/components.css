@@ -508,3 +508,22 @@
     .week-day > .meta { font-size: 0.8125rem; margin-top: 0.75rem; }
   }
 }
+
+@layer components {
+  /* A row may end in a small form or menu instead of one link. */
+  .work-row > .btn-cell { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; grid-column: 2; grid-row: 1; }
+  @media (min-width: 768px) { .work-row > .btn-cell { grid-column: 4; } }
+
+  /* The plan: one ruled line per week, dates on the left edge. */
+  .plan-week { display: grid; gap: 0.25rem 1.5rem; border-top: 1px solid var(--text-primary); padding: 0.75rem 0 1.25rem; }
+  .plan-week:not(:has(.plan-item)) { padding-bottom: 0.75rem; border-top-color: var(--hairline); }
+  .plan-week[data-current="true"] { border-top-color: var(--brand); box-shadow: inset 0 2px 0 var(--brand); }
+  .plan-item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.125rem 0.75rem; padding: 0.5rem 0; align-items: baseline; }
+  .plan-item > :nth-child(n + 3) { grid-column: 2; }
+  @media (min-width: 640px) {
+    .plan-week { grid-template-columns: 6.5rem minmax(0, 1fr); }
+    .plan-item:first-child { padding-top: 0; }
+    .plan-item { grid-template-columns: 3rem minmax(0, 1.3fr) minmax(0, 1fr) 8.5rem; }
+    .plan-item > :nth-child(n + 3) { grid-column: auto; }
+  }
+}

@@ -63,7 +63,7 @@
             </div>
             <div class="flex items-center gap-3 mt-1.5">
                 <span class="text-12 text-ink-muted font-medium tabular-nums">{{ n.created_at|timesince }} ago</span>
-                <span class="text-12 font-semibold uppercase tracking-wider text-ink-muted">{{ n.get_event_type_display }}</span>
+                <span class="text-12 font-semibold text-ink-muted">{{ n.get_event_type_display }}</span>
                 {% if not n.is_read %}
                 <button
                     hx-post="{% url 'notifications:mark_as_read' n.id %}"

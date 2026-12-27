@@ -9,14 +9,14 @@
      {% endif %}>
 
   <!-- Thumbnail -->
-  <div class="relative aspect-square overflow-hidden rounded-t-panel">
+  <div class="relative aspect-square overflow-hidden rounded-control">
     {% if asset.thumbnail %}
       <img src="{{ asset.thumbnail.url }}" alt="{{ asset.original_filename }}"
-           class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+           class="w-full h-full object-cover"
            loading="lazy">
     {% elif asset.file_type == 'image' or asset.file_type == 'gif' %}
       <img src="{{ asset.file.url }}" alt="{{ asset.original_filename }}"
-           class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+           class="w-full h-full object-cover"
            loading="lazy">
     {% elif asset.processing_status == 'pending' or asset.processing_status == 'processing' %}
       <div class="w-full h-full ml-shimmer flex items-center justify-center">
@@ -37,24 +37,14 @@
       </div>
     {% endif %}
 
-    <!-- Type badge -->
-    <span class="ml-type-badge absolute top-2 left-2
-      {% if asset.file_type == 'image' %}{% elif asset.file_type == 'video' %}{% elif asset.file_type == 'gif' %}{% else %}{% endif %}"
-      style="{% if asset.file_type == 'video' %}background: color-mix(in srgb, var(--danger) 90%, transparent); color: var(--on-accent);{% elif asset.file_type == 'gif' %}background: color-mix(in srgb, var(--accent) 90%, transparent); color: var(--on-accent);{% elif asset.file_type == 'document' %}background: color-mix(in srgb, var(--info) 90%, transparent); color: var(--on-accent);{% else %}background: rgba(255,255,255,0.9); color: var(--text-secondary, var(--text-secondary));{% endif %}">
-      {{ asset.file_type|upper }}
-    </span>
-
-    {% if asset.is_shared %}
-    <span class="ml-type-badge absolute top-2 right-2"
-          style="background: color-mix(in srgb, var(--success) 90%, transparent); color: var(--on-accent);">
-      SHARED
-    </span>
+    {% if asset.file_type != 'image' or asset.is_shared %}
+    <span class="tag absolute top-2 left-2 bg-surface">{% if asset.file_type != 'image' %}{{ asset.get_file_type_display }}{% if asset.is_shared %}, shared{% endif %}{% else %}Shared{% endif %}</span>
     {% endif %}
 
     <!-- Star button -->
-    <button @click.stop
-            class="absolute bottom-2 right-2 w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            style="background: rgba(255,255,255,0.9); box-shadow: var(--shadow-sm);"
+    <button @click.stop aria-label="{% if asset.is_starred %}Remove star from{% else %}Star{% endif %} {{ asset.original_filename }}"
+            class="absolute bottom-2 right-2 w-7 h-7 rounded-control flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            style="background: var(--surface);"
             hx-post="{% url 'media_library:asset_star' workspace_id=workspace.id asset_id=asset.id %}"
             hx-swap="outerHTML"
             hx-target="closest .ml-asset-card">
@@ -74,8 +64,8 @@
   </div>
 
   <!-- Info -->
-  <div class="px-3 py-2.5">
-    <p class="text-12 font-medium truncate" style="color: var(--text-primary, var(--text-primary));">{{ asset.original_filename }}</p>
-    <p class="text-12 mt-0.5" style="color: var(--text-ghost, var(--text-secondary));">{{ asset.human_file_size }}{% if asset.width and asset.height %} &middot; {{ asset.width }}&times;{{ asset.height }}{% endif %}</p>
+  <div class="pt-2">
+    <p class="text-13 font-medium truncate" style="color: var(--text-primary, var(--text-primary));">{{ asset.original_filename }}</p>
+    <p class="text-12 mt-0.5" style="color: var(--text-ghost, var(--text-secondary));">{{ asset.human_file_size }}{% if asset.width and asset.height %}, {{ asset.width }}&times;{{ asset.height }}{% endif %}</p>
   </div>
 </div>

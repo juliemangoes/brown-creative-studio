@@ -16,12 +16,12 @@
                 <button type="button" @click="visibility = 'external'"
                         :class="visibility === 'external' ? 'bg-ink text-canvas' : 'bg-sunken text-ink-muted hover:bg-hairline'"
                         class="px-2.5 py-1 text-12 font-semibold rounded-control transition-colors">
-                    Visible to Client
+                    Visible to client
                 </button>
                 <button type="button" @click="visibility = 'internal'"
                         :class="visibility === 'internal' ? 'bg-warning text-on-accent' : 'bg-sunken text-ink-muted hover:bg-hairline'"
                         class="px-2.5 py-1 text-12 font-semibold rounded-control transition-colors">
-                    Internal Only
+                    Internal only
                 </button>
             </div>
             <input type="hidden" name="visibility" :value="visibility">

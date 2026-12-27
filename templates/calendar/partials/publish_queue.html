@@ -25,7 +25,7 @@ Shows all scheduled platform posts grouped by date. Loaded via HTMX into #tab-co
                 <!-- Left: time + source -->
                 <div class="w-20 shrink-0 pt-3 text-right">
                     <div class="text-14 font-semibold text-ink tabular-nums">
-                        {% timezone display_timezone %}{{ pp.effective_at|date:"g:i A" }}{% endtimezone %}
+                        {% timezone display_timezone %}{{ pp.effective_at|date:"H:i" }}{% endtimezone %}
                     </div>
                     <div class="text-12 text-ink-muted mt-0.5 flex items-center justify-end gap-1">
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -108,15 +108,12 @@ Shows all scheduled platform posts grouped by date. Loaded via HTMX into #tab-co
     {% include "calendar/partials/_no_channels_empty_state.html" %}
     {% else %}
     <div class="text-center py-20 px-6">
-        <div class="w-16 h-16 mx-auto rounded-panel bg-sunken flex items-center justify-center mb-4">
-            <svg class="w-7 h-7 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
         <p class="text-14 font-medium text-ink-muted mb-1">No queued posts</p>
         <p class="text-12 text-ink-muted mb-5 max-w-[240px] mx-auto">Queued posts will appear here when you queue them</p>
         <a href="{% url 'composer:compose' workspace_id=workspace.id %}"
-           class="inline-flex items-center gap-1.5 px-5 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150">
+           class="btn btn-secondary">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Create Post
+            Create post
         </a>
     </div>
     {% endif %}

@@ -27,7 +27,7 @@
                     <li class="py-3">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <p class="text-14"><span class="font-mono text-13 text-ink-muted">{{ shot.code|default:"—" }}</span> <span class="font-medium">{{ shot.description }}</span>{% if shot.is_unplanned %} <span class="status status-accent">On-set idea</span>{% endif %}</p>
+                                <p class="text-14"><span class="tabular-nums text-13 text-ink-muted">{{ shot.code|default:"—" }}</span> <span class="font-medium">{{ shot.description }}</span>{% if shot.is_unplanned %} <span class="status status-accent">On-set idea</span>{% endif %}</p>
                                 <p class="meta">{{ shot.get_priority_display }}{% if shot.location %} · {{ shot.location }}{% endif %}{% if shot.post %} · for <a href="{% url 'planning:post' workspace_id=workspace.id post_id=shot.post_id %}" class="link">{{ shot.post.title|default:"a post"|truncatechars:40 }}</a>{% endif %}{% if shot.media.all %} · {{ shot.media.all|length }} file{{ shot.media.all|length|pluralize }}{% endif %}</p>
                                 {% if shot.notes %}<p class="text-13 text-ink-muted mt-1">{{ shot.notes }}</p>{% endif %}
                             </div>

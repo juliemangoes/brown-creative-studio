@@ -5,12 +5,12 @@
 {% block page_header %}
 <div class="flex items-center justify-between mb-6">
     <div>
-        <h1 class="text-16 font-semibold text-ink" style="letter-spacing: -0.01em;">Content Categories</h1>
+        <h1 class="page-title">Content categories</h1>
         
     </div>
     <a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="text-14 text-ink-muted hover:text-ink flex items-center gap-1">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        Back to Calendar
+        Back to calendar
     </a>
 </div>
 {% endblock %}
@@ -23,7 +23,7 @@
     <div class="mb-6">
         <button @click="showForm = !showForm" class="btn-brand text-14 py-2 px-4 flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            Add Category
+            Add category
         </button>
 
         <form x-show="showForm" x-cloak
@@ -97,9 +97,6 @@
             </div>
             {% empty %}
             <div class="text-center py-12">
-                <div class="w-12 h-12 rounded-full bg-sunken flex items-center justify-center mx-auto mb-3">
-                    <svg class="w-6 h-6 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
-                </div>
                 <p class="text-14 font-medium text-ink">No categories yet</p>
                 <p class="text-12 text-ink-muted mt-1">Create categories to organize your posts.</p>
             </div>

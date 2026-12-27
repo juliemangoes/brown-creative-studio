@@ -27,7 +27,7 @@
             <tr>
                 <td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}{% if line.tax_rate %} <span class="meta">· {{ line.tax_name|default:_("Tax") }} {{ line.tax_rate|floatformat:"-3" }}%</span>{% endif %}</td>
                 <td class="num">{{ line.quantity|floatformat:"-2" }}</td>
-                <td class="num">{{ line.unit_price }}</td>
+                <td class="num">{{ line.unit_price|floatformat:"2g" }}</td>
                 <td class="num">{{ line.net }}</td>
                 {% if editable %}<td class="text-right"><form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-quiet btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}
             </tr>
@@ -37,14 +37,14 @@
         </table>
     </div>
     <dl class="ml-auto w-full max-w-xs space-y-1 tabular-nums">
-        <div class="flex justify-between"><dt class="text-ink-muted">{% translate "Subtotal" %}</dt><dd>{{ invoice.currency }} {{ invoice.subtotal }}</dd></div>
-        {% if invoice.discount_total %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Discounts" %}</dt><dd>−{{ invoice.discount_total }}</dd></div>{% endif %}
-        {% for name, rate, amount in taxes %}<div class="flex justify-between"><dt class="text-ink-muted">{{ name }} {{ rate|floatformat:"-3" }}%</dt><dd>{{ amount }}</dd></div>{% endfor %}
-        <div class="flex justify-between font-semibold text-16 border-t border-hairline pt-1"><dt>{% translate "Total" %}</dt><dd>{{ invoice.currency }} {{ invoice.total }}</dd></div>
+        <div class="flex justify-between"><dt class="text-ink-muted">{% translate "Subtotal" %}</dt><dd>{{ invoice.currency }} {{ invoice.subtotal|floatformat:"2g" }}</dd></div>
+        {% if invoice.discount_total %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Discounts" %}</dt><dd>−{{ invoice.discount_total|floatformat:"2g" }}</dd></div>{% endif %}
+        {% for name, rate, amount in taxes %}<div class="flex justify-between"><dt class="text-ink-muted">{{ name }} {{ rate|floatformat:"-3" }}%</dt><dd>{{ amount|floatformat:"2g" }}</dd></div>{% endfor %}
+        <div class="flex justify-between font-semibold text-16 border-t border-hairline pt-1"><dt>{% translate "Total" %}</dt><dd>{{ invoice.currency }} {{ invoice.total|floatformat:"2g" }}</dd></div>
         {% if not invoice.is_credit_note %}
-        {% if invoice.amount_credited %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Credited" %}</dt><dd>−{{ invoice.amount_credited }}</dd></div>{% endif %}
-        {% if invoice.amount_paid %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Paid" %}</dt><dd>−{{ invoice.amount_paid }}</dd></div>{% endif %}
-        <div class="flex justify-between font-semibold text-16"><dt>{% translate "Balance due" %}</dt><dd>{{ invoice.currency }} {{ invoice.balance }}</dd></div>
+        {% if invoice.amount_credited %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Credited" %}</dt><dd>−{{ invoice.amount_credited|floatformat:"2g" }}</dd></div>{% endif %}
+        {% if invoice.amount_paid %}<div class="flex justify-between"><dt class="text-ink-muted">{% translate "Paid" %}</dt><dd>−{{ invoice.amount_paid|floatformat:"2g" }}</dd></div>{% endif %}
+        <div class="flex justify-between font-semibold text-16"><dt>{% translate "Balance due" %}</dt><dd>{{ invoice.currency }} {{ invoice.balance|floatformat:"2g" }}</dd></div>
         {% endif %}
     </dl>
     {% if invoice.base_currency != invoice.currency %}<p class="meta text-right">{% blocktranslate with c=invoice.currency r=invoice.exchange_rate|floatformat:"-6" b=invoice.base_currency %}Rate used: 1 {{ c }} = {{ r }} {{ b }}{% endblocktranslate %}</p>{% endif %}

@@ -48,7 +48,7 @@ already-approved posts get "Put on hold"; held posts show their state.
     <div x-show="open" x-cloak class="anim-collapse">
         {% if post.visible_comments %}
         <div class="pb-2 border-t border-hairline pt-3">
-            <p class="text-12 font-semibold text-ink-muted uppercase tracking-wide mb-2">{% translate "From the team" %}</p>
+            <p class="text-12 font-semibold text-ink-muted mb-2">{% translate "From the team" %}</p>
             {% for c in post.visible_comments %}
             <div class="flex gap-2 mb-2">
                 <span class="w-6 h-6 rounded-full flex items-center justify-center text-12 font-bold text-on-accent flex-shrink-0" style="background: var(--primary);">{{ c.author.display_name|default:"?"|make_list|first|upper }}</span>

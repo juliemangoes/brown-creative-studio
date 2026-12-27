@@ -2,16 +2,16 @@
 {% if payments %}
 <section class="panel" aria-labelledby="paid-title">
     <div class="panel-header"><h2 id="paid-title" class="section-title">{% translate "Payments" %}</h2></div>
-    <ul class="divide-y divide-hairline">{% for p in payments %}<li class="py-3 flex flex-wrap items-center justify-between gap-3"><span class="tabular-nums">{{ p.received_on|date:"j M Y" }} · {{ p.currency }} {{ p.amount }}{% if p.provider == "mock" %} · {% translate "test payment" %}{% endif %}</span>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}</ul>
+    <ul class="divide-y divide-hairline">{% for p in payments %}<li class="py-3 flex flex-wrap items-center justify-between gap-3"><span class="tabular-nums">{{ p.received_on|date:"j M Y" }} · {{ p.currency }} {{ p.amount|floatformat:"2g" }}{% if p.provider == "mock" %} · {% translate "test payment" %}{% endif %}</span>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}</ul>
 </section>
 {% endif %}
-{% for p in rejected %}<div class="alert-error" role="status">{% blocktranslate with amount=p.amount currency=p.currency %}The studio could not find your payment of {{ currency }} {{ amount }}:{% endblocktranslate %} {{ p.rejection_reason }}</div>{% endfor %}
+{% for p in rejected %}<div class="alert-error" role="status">{% blocktranslate with amount=p.amount currency=p.currency %}The studio could not find your payment of {{ currency }} {{ amount|floatformat:"2g" }}:{% endblocktranslate %} {{ p.rejection_reason }}</div>{% endfor %}
 
 {% if invoice.is_open and not invoice.is_credit_note %}
 <section class="panel panel-body space-y-4" aria-labelledby="how-title">
     <h2 id="how-title" class="section-title">{% translate "How to pay" %}</h2>
     {% if online %}
-    <form method="post" action="{% url 'billing_portal:pay' invoice_id=invoice.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary">{% blocktranslate with currency=invoice.currency balance=invoice.balance %}Pay {{ currency }} {{ balance }} by card{% endblocktranslate %}</button>{% if online.is_test %} <span class="status status-warning">{% translate "Test mode: no money moves" %}</span>{% endif %}</form>
+    <form method="post" action="{% url 'billing_portal:pay' invoice_id=invoice.id %}">{% csrf_token %}<button type="submit" class="btn btn-primary">{% blocktranslate with currency=invoice.currency balance=invoice.balance %}Pay {{ currency }} {{ balance|floatformat:"2g" }} by card{% endblocktranslate %}</button>{% if online.is_test %} <span class="status status-warning">{% translate "Test mode: no money moves" %}</span>{% endif %}</form>
     {% endif %}
     {% if studio.bank_details %}
     <div><p class="font-medium">{% translate "Bank transfer" %}</p><p class="whitespace-pre-line text-ink-muted">{{ studio.bank_details }}</p>

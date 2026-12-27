@@ -11,7 +11,7 @@
             <div class="flex items-center gap-2 mb-0.5">
                 <span class="text-13 font-semibold text-ink">{{ comment.author.display_name }}</span>
                 {% if comment.visibility == 'internal' %}
-                <span class="text-12 font-semibold uppercase tracking-wider text-warning bg-warning-soft px-1.5 py-0.5 rounded-control">Internal</span>
+                <span class="text-12 font-semibold text-warning bg-warning-soft px-1.5 py-0.5 rounded-control">Internal</span>
                 {% endif %}
                 <span class="text-12 text-ink-muted ml-auto">{{ comment.created_at|timesince }} ago</span>
             </div>

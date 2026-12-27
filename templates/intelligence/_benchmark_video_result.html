@@ -26,7 +26,7 @@
     <div class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 items-start mt-2 pt-4 border-t border-hairline">
         <div>
             <div class="flex items-center">
-                <div class="text-12 uppercase tracking-wide text-ink-muted">Overall percentile</div>
+                <div class="text-12 text-ink-muted">Overall percentile</div>
                 <span class="intel-tooltip-trigger" tabindex="0" aria-describedby="bv-overall-tooltip">
                     <span class="intel-tooltip-icon" aria-hidden="true">?</span>
                     <span id="bv-overall-tooltip" role="tooltip" class="intel-tooltip" data-align="left">
@@ -43,17 +43,17 @@
             </div>
         </div>
         <div class="text-right">
-            <div class="text-12 uppercase tracking-wide text-ink-muted">Niche</div>
+            <div class="text-12 text-ink-muted">Niche</div>
             <div class="mt-1 text-14 font-medium text-ink">{{ niche.name }}</div>
             <div class="mt-1 flex items-center gap-2 justify-end flex-wrap">
-                <span class="text-12 font-mono px-1.5 py-0.5 rounded-control bg-sunken text-ink-muted">{{ niche.slug }}</span>
+                <span class="text-12 tabular-nums px-1.5 py-0.5 rounded-control bg-sunken text-ink-muted">{{ niche.slug }}</span>
                 {% if niche.match_strength or niche.match_score %}
                 <span class="inline-flex items-center gap-1.5 text-12 px-2 py-0.5 rounded-control tabular-nums
                              {% if niche.match_strength == 'strong' %}bg-success-soft text-success
                              {% elif niche.match_strength == 'moderate' %}bg-warning-soft text-warning
                              {% else %}bg-sunken text-ink-muted{% endif %}">
                     {% if niche.match_strength %}
-                    <span class="uppercase tracking-wide font-semibold">{{ niche.match_strength }}</span>
+                    <span class="font-semibold">{{ niche.match_strength }}</span>
                     {% endif %}
                     {% if niche.match_strength and niche.match_score %}<span class="opacity-50">·</span>{% endif %}
                     {% if niche.match_score %}{{ niche.match_score|pretty_percent:0 }}{% endif %}
@@ -71,7 +71,7 @@
     {% if video.engagement_percentiles %}
     <div class="mt-6 pt-5 border-t border-hairline">
         <div class="flex items-center mb-3">
-            <div class="text-12 uppercase tracking-wide text-ink-muted">Engagement vs niche distribution</div>
+            <div class="text-12 text-ink-muted">Engagement vs niche distribution</div>
             <span class="intel-tooltip-trigger" tabindex="0" aria-describedby="bv-engagement-tooltip">
                 <span class="intel-tooltip-icon" aria-hidden="true">?</span>
                 <span id="bv-engagement-tooltip" role="tooltip" class="intel-tooltip" data-align="left">
@@ -105,7 +105,7 @@
                         <span>Niche p50: {{ nichep.view_to_sub_ratio.p50|pretty_percent }}</span>
                     </div>
                 </div>
-                <div class="text-12 font-mono tabular-nums text-ink text-right">p{{ engp.view_to_sub_ratio }}</div>
+                <div class="text-12 tabular-nums text-ink text-right">p{{ engp.view_to_sub_ratio }}</div>
             </div>
 
             <div class="grid grid-cols-[120px_1fr_60px] items-center gap-3">
@@ -119,7 +119,7 @@
                         <span>Niche p50: {{ nichep.like_to_view_ratio.p50|pretty_percent:2 }}</span>
                     </div>
                 </div>
-                <div class="text-12 font-mono tabular-nums text-ink text-right">p{{ engp.like_to_view_ratio }}</div>
+                <div class="text-12 tabular-nums text-ink text-right">p{{ engp.like_to_view_ratio }}</div>
             </div>
 
             <div class="grid grid-cols-[120px_1fr_60px] items-center gap-3">
@@ -133,7 +133,7 @@
                         <span>Niche p50: {{ nichep.comment_to_view_ratio.p50|pretty_percent:2 }}</span>
                     </div>
                 </div>
-                <div class="text-12 font-mono tabular-nums text-ink text-right">p{{ engp.comment_to_view_ratio }}</div>
+                <div class="text-12 tabular-nums text-ink text-right">p{{ engp.comment_to_view_ratio }}</div>
             </div>
 
             {% endwith %}
@@ -151,7 +151,7 @@
     {% if video.title_patterns and niche.title_patterns %}
     <div class="mt-6 pt-5 border-t border-hairline">
         <div class="flex items-center mb-3">
-            <div class="text-12 uppercase tracking-wide text-ink-muted">Title patterns</div>
+            <div class="text-12 text-ink-muted">Title patterns</div>
             <span class="intel-tooltip-trigger" tabindex="0" aria-describedby="bv-title-tooltip">
                 <span class="intel-tooltip-icon" aria-hidden="true">?</span>
                 <span id="bv-title-tooltip" role="tooltip" class="intel-tooltip" data-align="left">
@@ -165,8 +165,8 @@
         </div>
         <div class="grid grid-cols-[1fr_auto_auto] gap-x-6 gap-y-2 text-12">
             <div></div>
-            <div class="text-ink-muted font-medium uppercase tracking-wide text-right">This video</div>
-            <div class="text-ink-muted font-medium uppercase tracking-wide text-right">Niche</div>
+            <div class="text-ink-muted font-medium text-right">This video</div>
+            <div class="text-ink-muted font-medium text-right">Niche</div>
 
             {% with v=video.title_patterns nc=niche.title_patterns %}
             <div class="text-ink">Title length</div>
@@ -223,7 +223,7 @@
     {% endcomment %}
     {% if niche.title_patterns.common_niche_phrases %}
     <div class="mt-6 pt-5 border-t border-hairline">
-        <div class="text-12 uppercase tracking-wide text-ink-muted mb-3">Common phrases in niche</div>
+        <div class="text-12 text-ink-muted mb-3">Common phrases in niche</div>
         <div class="flex flex-wrap gap-1.5">
             {% for ph in niche.title_patterns.common_niche_phrases|slice:":12" %}
             <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-control text-12

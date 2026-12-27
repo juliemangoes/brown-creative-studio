@@ -49,9 +49,9 @@
       <p class="text-14" style="color: var(--text-secondary);">Organization-wide assets available to all workspaces.</p>
     </div>
     {% if is_admin %}
-    <label class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
+    <label class="btn btn-secondary">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-      Upload to Shared
+      Upload to shared
       <input id="shared-upload-input" type="file" multiple accept="{{ accepted_file_types }}" class="hidden">
     </label>
     {% endif %}

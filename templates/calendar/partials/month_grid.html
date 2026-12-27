@@ -8,9 +8,9 @@ Enhanced with: holidays, custom events, category colors, recurring badges.
 <div class="bg-surface overflow-x-auto" style="animation: slideUp 200ms cubic-bezier(0.16,1,0.3,1) both">
   <div class="min-w-[640px]">
     <!-- Day headers -->
-    <div class="grid grid-cols-7 border-b border-hairline bg-canvas">
+    <div class="grid grid-cols-7 border-b border-ink">
         {% for day_name in day_names %}
-        <div class="px-3 py-2.5 text-12 font-semibold text-ink-muted text-center border-r border-hairline last:border-r-0 tracking-wide">
+        <div class="px-2 py-2 text-13 font-medium text-ink-muted">
             {{ day_name }}
         </div>
         {% endfor %}

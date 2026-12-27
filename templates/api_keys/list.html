@@ -4,7 +4,7 @@
 <div x-data="{ showIssueModal: false, showRevealModal: {% if reveal_token %}true{% else %}false{% endif %} }">
     <div class="flex items-start justify-between mb-8 gap-6">
         <div>
-            <h2 class="text-20 font-semibold" style="color: var(--text-primary);">API Keys</h2>
+            <h2 class="page-title">API Keys</h2>
             <p class="text-14 mt-1 max-w-xl" style="color: var(--text-tertiary);">
                 Used by AI agents and external scripts to act in your workspaces.
                 Each key can be scoped to one workspace and an explicit list of social accounts.
@@ -12,7 +12,7 @@
         </div>
         <button type="button"
                 @click="showIssueModal = true"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer whitespace-nowrap">
+                class="btn btn-secondary whitespace-nowrap">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Issue new key
         </button>

@@ -8,34 +8,27 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
         <div class="lg:col-span-2 space-y-10 min-w-0">
             <section class="panel" aria-labelledby="health-title">
-                <div class="panel-header"><h2 id="health-title" class="section-title">Health</h2><span class="status status-{{ health.tone }}">{{ health.label }}</span></div>
+                <div class="panel-header"><h2 id="health-title" class="section-title">Health</h2></div>
                 <ul class="divide-y divide-hairline">
                     {% for signal in health.signals %}
-                    <li class="flex items-start justify-between gap-4 py-4">
-                        <div class="min-w-0">
-                            <p class="text-14 font-medium text-ink">{{ signal.label }}</p>
-                            <p class="text-14 text-ink-muted mt-0.5">{{ signal.detail }}</p>
-                        </div>
-                        <div class="flex items-center gap-3 flex-shrink-0">
-                            <span class="status status-{{ signal.tone }}">{% if signal.tone == "danger" %}Act now{% elif signal.tone == "warning" %}Soon{% elif signal.tone == "neutral" %}Not tracked{% else %}Fine{% endif %}</span>
-                            {% if signal.url %}<a href="{{ signal.url }}" class="link text-13">Open<span class="sr-only"> {{ signal.label|lower }}</span></a>{% endif %}
-                        </div>
+                    <li class="grid grid-cols-1 sm:grid-cols-[9rem_minmax(0,1fr)_auto] gap-x-6 gap-y-0.5 py-3 text-14">
+                        <p><span class="status status-{{ signal.tone }}">{{ signal.label }}<span class="sr-only">: {% if signal.tone == "danger" %}act now{% elif signal.tone == "warning" %}soon{% elif signal.tone == "neutral" %}not tracked{% else %}fine{% endif %}</span></span></p>
+                        <p class="text-ink-muted">{{ signal.detail }}</p>
+                        {% if signal.url %}<a href="{{ signal.url }}" class="link text-13 justify-self-start">Open<span class="sr-only"> {{ signal.label|lower }}</span></a>{% endif %}
                     </li>
                     {% endfor %}
                 </ul>
             </section>
 
             <section class="panel" aria-labelledby="upcoming-title">
-                <div class="panel-header"><h2 id="upcoming-title" class="section-title">Going out next <span class="meta font-normal">· {{ workspace.effective_timezone|default:"studio time" }}</span></h2><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link text-13">Calendar</a></div>
+                <div class="panel-header"><h2 id="upcoming-title" class="section-title">Going out next</h2><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link text-13">Calendar</a></div>
                 {% if upcoming %}
                 <ul class="divide-y divide-hairline">
                     {% for item in upcoming %}
-                    <li class="flex items-center justify-between gap-4 py-3">
-                        <div class="min-w-0">
-                            <a href="{{ item.edit_url }}" class="text-14 font-medium text-ink hover:underline truncate block">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a>
-                            <p class="meta">{{ item.platforms|join:", " }} · {{ item.due|date:"D j M, H:i" }}</p>
-                        </div>
-                        {% status "post" item.status %}
+                    <li class="work-row">
+                        <div class="min-w-0"><a href="{{ item.edit_url }}" class="work-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a><p class="meta">{{ item.platforms|join:" and " }}</p></div>
+                        <p class="text-13 tabular-nums">{{ item.due|date:"D j M, H:i" }}</p>
+                        <p>{% status "post" item.status %}</p>
                     </li>
                     {% endfor %}
                 </ul>
@@ -50,13 +43,13 @@
                 <ul class="divide-y divide-hairline">
                     {% for account in accounts %}
                     <li class="flex items-center justify-between gap-4 py-3">
-                        <span class="text-14"><span class="font-medium">{{ account.account_name }}</span> <span class="text-ink-muted">· {{ account.get_platform_display }}</span></span>
+                        <span class="text-14"><span class="font-medium">{{ account.account_name }}</span> <span class="text-ink-muted ml-2">{{ account.get_platform_display }}</span></span>
                         {% if account.connection_status == "connected" %}<span class="status status-success">Connected</span>{% else %}<span class="status status-danger">Reconnect needed</span>{% endif %}
                     </li>
                     {% endfor %}
                 </ul>
                 {% else %}
-                <div class="panel-body text-14 text-ink-muted">No accounts connected. The client connects them through each platform's own sign-in during onboarding.</div>
+                <div class="panel-body text-14 text-ink-muted">No accounts connected yet.</div>
                 {% endif %}
             </section>
         </div>
@@ -65,8 +58,7 @@
             <section class="panel panel-body" aria-labelledby="retainer-title">
                 <h2 id="retainer-title" class="section-title mb-3">This month</h2>
                 {% if retainer %}
-                <p class="text-32 font-semibold tabular-nums">{{ delivered_posts }} <span class="text-16 font-normal text-ink-muted">of {{ retainer.posts_per_month }} posts</span></p>
-                <p class="meta mt-1">Published since the 1st, against {{ retainer.name|lower }}.</p>
+                <p class="stat-value">{{ delivered_posts }} <span class="text-16 font-normal tracking-normal text-ink-muted">of {{ retainer.posts_per_month }} posts published</span></p>
                 <dl class="mt-4 grid grid-cols-2 gap-3 text-13">
                     <div><dt class="text-ink-muted">Reels</dt><dd class="tabular-nums">{{ retainer.reels_per_month }} a month</dd></div>
                     <div><dt class="text-ink-muted">Shoot days</dt><dd class="tabular-nums">{{ retainer.shoot_days_per_month }} a month</dd></div>

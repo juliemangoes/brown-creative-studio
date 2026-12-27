@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Clients · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl">
+<div class="w-full max-w-7xl">
     {% url 'clients:create' as new_url %}
     {% if can_add %}
     {% include "ds/_page_header.html" with title="Clients" action_url=new_url action_label="Add client" %}
@@ -57,9 +57,9 @@
     </div>
     {% else %}
         {% if view_key == "active" and can_add %}
-        {% include "ds/_state.html" with kind="empty" title="No active clients yet" body="Add a client to start their onboarding, plan content and invite them to the portal. Leads and proposals live in their own view." action_url=new_url action_label="Add client" %}
+        {% include "ds/_state.html" with kind="empty" title="No active clients yet" body="Add a client to start their onboarding." action_url=new_url action_label="Add client" %}
         {% else %}
-        {% include "ds/_state.html" with kind="empty" title="No clients in this view" body="Try another saved view above, or add a client." %}
+        {% include "ds/_state.html" with kind="empty" title="No clients in this view" body="Try another view." %}
         {% endif %}
     {% endif %}
 </div>

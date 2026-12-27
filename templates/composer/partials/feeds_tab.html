@@ -27,12 +27,12 @@
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-on-accent rounded-control transition-all duration-150 cursor-pointer"
                     style="background: var(--primary);">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                Add Feed
+                Add feed
             </button>
             <button @click="$dispatch('open-explore')"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-12 font-semibold text-ink-muted border border-hairline rounded-control hover:bg-sunken transition-all duration-150 cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.24 7.76l-1.804 5.411a2.1 2.1 0 01-1.265 1.265L7.76 16.24l1.804-5.411a2.1 2.1 0 011.265-1.265L16.24 7.76z"/><circle cx="12" cy="12" r="10"/></svg>
-                Explore Curated Feeds
+                Explore curated feeds
             </button>
         </div>
     </div>
@@ -76,7 +76,7 @@
                     <button type="button"
                             @click="openFeedMenu = false; showDeleteFeedModal = true"
                             class="w-full text-left px-3 py-2 text-14 text-danger hover:bg-danger-soft rounded-control transition-colors cursor-pointer">
-                        Delete Feed
+                        Delete feed
                     </button>
                 </div>
             </div>
@@ -87,7 +87,7 @@
              @keydown.escape.window="showDeleteFeedModal = false">
             <div class="fixed inset-0 bg-scrim/30" @click="showDeleteFeedModal = false"></div>
             <div class="relative bg-surface rounded-panel shadow-menu w-full max-w-[420px] mx-4 p-6" @click.stop>
-                <h3 class="text-16 font-semibold text-ink mb-2">Delete Feed</h3>
+                <h3 class="text-16 font-semibold text-ink mb-2">Delete feed</h3>
                 <p class="text-14 text-ink-muted mb-5">
                     Remove <span class="font-semibold text-ink">{{ selected_feed.name }}</span> from your feeds?
                 </p>
@@ -105,7 +105,7 @@
                         </button>
                         <button type="submit"
                                 class="px-4 py-2 text-14 font-semibold text-on-accent rounded-panel bg-danger hover:bg-danger transition-colors cursor-pointer">
-                            Delete Feed
+                            Delete feed
                         </button>
                     </div>
                 </form>
@@ -127,14 +127,14 @@
 
         <div class="flex items-center gap-3">
             <button @click="showAddModal = true; $nextTick(() => $refs.customUrlInput.focus())"
-                    class="inline-flex items-center gap-1.5 px-4 py-1.5 text-14 font-semibold text-accent bg-accent-soft border border-accent-line rounded-control hover:bg-accent-soft hover:border-accent active:bg-accent-soft transition-all duration-150 cursor-pointer">
+                    class="btn btn-secondary">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                Add Feed
+                Add feed
             </button>
             <button @click="$dispatch('open-explore')"
                     class="inline-flex items-center gap-1.5 px-4 py-2.5 text-14 font-semibold text-ink-muted border border-hairline rounded-control hover:bg-sunken transition-all duration-150 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.24 7.76l-1.804 5.411a2.1 2.1 0 01-1.265 1.265L7.76 16.24l1.804-5.411a2.1 2.1 0 011.265-1.265L16.24 7.76z"/><circle cx="12" cy="12" r="10"/></svg>
-                Explore Curated Feeds
+                Explore curated feeds
             </button>
         </div>
     </div>
@@ -191,7 +191,7 @@
                         class="px-4 py-2 text-14 font-semibold text-on-accent rounded-panel transition-colors cursor-pointer"
                         style="background: var(--primary);"
                         :class="customUrl.trim() ? '' : 'opacity-50 cursor-not-allowed'">
-                    Add Feed
+                    Add feed
                 </button>
             </div>
         </form>

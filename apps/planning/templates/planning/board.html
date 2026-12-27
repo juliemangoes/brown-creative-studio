@@ -12,9 +12,9 @@
         <div class="lg:col-span-2 min-w-0">{% include "planning/_weeks.html" with show_client=False %}</div>
         <aside class="space-y-10 min-w-0">
             <section class="panel" aria-labelledby="warn-title">
-                <div class="panel-header"><h2 id="warn-title" class="section-title">To watch</h2><span class="meta tabular-nums">{{ warnings|length }}</span></div>
+                <div class="panel-header"><h2 id="warn-title" class="section-title">To watch</h2></div>
                 {% if warnings %}
-                <ul class="divide-y divide-hairline">{% for w in warnings %}<li class="py-3 text-14 flex gap-2"><span class="status status-{{ w.tone }} flex-shrink-0">{% if w.tone == "danger" %}Act now{% else %}Soon{% endif %}</span><span>{% if w.url %}<a href="{{ w.url }}" class="link">{{ w.text }}</a>{% else %}{{ w.text }}{% endif %}</span></li>{% endfor %}</ul>
+                <ul class="divide-y divide-hairline">{% for w in warnings %}<li class="py-2.5 text-14{% if w.tone == 'danger' %} text-danger{% endif %}">{% if w.tone == "danger" %}<span class="sr-only">Act now: </span>{% endif %}{% if w.url %}<a href="{{ w.url }}" class="hover:underline">{{ w.text }}</a>{% else %}{{ w.text }}{% endif %}</li>{% endfor %}</ul>
                 {% else %}<p class="panel-body text-14 text-ink-muted">Nothing to worry about in this plan.</p>{% endif %}
             </section>
             <section class="panel panel-body" aria-labelledby="mix-title">

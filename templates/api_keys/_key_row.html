@@ -39,7 +39,7 @@
         {% if row.permissions %}
         <div class="mt-1.5 flex flex-wrap gap-1">
             {% for perm in row.permissions %}
-            <span class="px-1.5 py-0.5 text-12 rounded-control font-mono"
+            <span class="px-1.5 py-0.5 text-12 rounded-control tabular-nums"
                   style="background: transparent; color: var(--text-tertiary); border: 1px solid var(--border);">
                 {{ perm }}
             </span>
@@ -100,7 +100,7 @@
                                         <input type="checkbox" name="permissions" value="{{ perm_key }}"
                                                class="w-4 h-4 mt-0.5"{% if checked %} checked{% endif %}>
                                         <span>
-                                            <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
+                                            <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ perm_key }}</span>
                                             <span class="block text-12" style="color: var(--text-secondary);">{{ label }}</span>
                                         </span>
                                     </label>
@@ -115,7 +115,7 @@
 
                                 {% if row.locked_permissions %}
                                 <div class="mt-2">
-                                    <p class="text-12 uppercase tracking-wide mb-1" style="color: var(--text-tertiary);">
+                                    <p class="text-12 mb-1" style="color: var(--text-tertiary);">
                                         Granted by a higher-privileged admin (locked)
                                     </p>
                                     <div class="space-y-1.5">
@@ -123,7 +123,7 @@
                                         <label class="flex items-start gap-2 text-14 px-2 py-1.5 rounded-control opacity-60 cursor-not-allowed"
                                                style="background: var(--surface-1, var(--canvas)); border: 1px solid var(--border);">
                                             <input type="checkbox" checked disabled class="w-4 h-4 mt-0.5">
-                                            <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ perm }}</span>
+                                            <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ perm }}</span>
                                         </label>
                                         {% endfor %}
                                     </div>
@@ -141,7 +141,7 @@
                                            style="background: var(--surface-1, var(--canvas)); border: 1px solid var(--border);">
                                         <input type="checkbox" name="social_account_ids" value="{{ sa.id }}"
                                                class="w-4 h-4"{% if checked %} checked{% endif %}>
-                                        <span class="font-mono text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
+                                        <span class="tabular-nums text-12" style="color: var(--text-tertiary);">{{ sa.platform }}</span>
                                         <span style="color: var(--text-primary);">{{ sa.account_name }}</span>
                                     </label>
                                     {% endfor %}

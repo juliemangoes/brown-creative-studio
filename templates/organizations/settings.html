@@ -2,7 +2,7 @@
 {% block title %}General - Settings · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="max-w-2xl">
-    <h2 class="text-20 font-semibold mb-8" style="color: var(--text-primary);">General</h2>
+    <h2 class="page-title mb-8">General</h2>
 
     <!-- Organization Name section -->
     <form method="POST" class="mb-10">
@@ -10,7 +10,7 @@
         <input type="hidden" name="action" value="update_name">
         <div class="flex items-end gap-4">
             <div class="flex-1">
-                <label for="name" class="block text-14 font-semibold mb-2" style="color: var(--text-primary);">Organization Name</label>
+                <label for="name" class="block text-14 font-semibold mb-2" style="color: var(--text-primary);">Organization name</label>
                 <input type="text" id="name" name="name" value="{{ organization.name }}" required maxlength="100"
                        class="input-focus w-full px-3 py-2 text-14 rounded-control outline-none transition-colors"
                        style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
@@ -18,7 +18,7 @@
             <button type="submit"
                     class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
-                Save Changes
+                Save changes
             </button>
         </div>
     </form>
@@ -29,7 +29,7 @@
         <input type="hidden" name="action" value="update_timezone">
         <div class="flex items-end gap-4">
             <div class="flex-1">
-                <label for="timezone" class="block text-14 font-semibold mb-1" style="color: var(--text-primary);">Default Timezone</label>
+                <label for="timezone" class="block text-14 font-semibold mb-1" style="color: var(--text-primary);">Default timezone</label>
                 <p class="text-12 mb-2" style="color: var(--text-tertiary);">Used as the fallback for workspaces that don't set their own.</p>
                 <select id="timezone" name="timezone"
                         class="input-focus w-full px-3 py-2 text-14 rounded-control outline-none transition-colors"
@@ -49,7 +49,7 @@
             <button type="submit"
                     class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
-                Save Changes
+                Save changes
             </button>
         </div>
     </form>
@@ -79,13 +79,13 @@
                     <button type="submit"
                             class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
                             style="background: var(--neutral-100); color: var(--text-primary);">
-                        Cancel Deletion
+                        Cancel deletion
                     </button>
                 </form>
                 <button type="button" @click="showImmediateDeleteModal = true"
                         class="btn-opacity px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
                         style="background: var(--error-500, var(--danger)); color: var(--on-accent);">
-                    Delete Now
+                    Delete now
                 </button>
             </div>
         </div>
@@ -162,7 +162,7 @@
             <button type="button" @click="showDeleteModal = true"
                     class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
                     style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
-                Delete Organization
+                Delete organization
             </button>
         </div>
 

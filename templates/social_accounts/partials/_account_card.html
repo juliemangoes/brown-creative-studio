@@ -192,7 +192,7 @@ Usage: {% include "social_accounts/partials/_account_card.html" with account=acc
     {% if account.connection_status == "connected" %}
     <div class="border-t border-hairline mt-4 pt-4">
         <div class="mb-3">
-            <h4 class="text-12 font-semibold text-ink uppercase tracking-wider">Posting Schedule</h4>
+            <h4 class="text-12 font-semibold text-ink">Posting schedule</h4>
             <p class="text-12 text-ink-muted mt-0.5">Set recurring time slots for when queued posts are automatically published.</p>
         </div>
         {% include "social_accounts/partials/_posting_slots_grid.html" with account=account workspace_id=workspace_id %}

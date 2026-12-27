@@ -18,13 +18,13 @@
     {% if contract.status == "signed" %}
     <section class="alert-success mb-6" role="status"><p class="font-semibold">Signed by {{ contract.signer_name }} on {{ contract.signed_at|date:"j M Y, H:i" }}</p>
         <p class="text-13 mt-1">{{ contract.signer_email }}{% if contract.signer_ip %} · from {{ contract.signer_ip }}{% endif %} · {% if contract.provider == "builtin" %}typed signature in the portal{% else %}{{ contract.provider }} {{ contract.provider_reference }}{% if contract.provider == "mock" %} (test){% endif %}{% endif %}</p>
-        <p class="text-13 mt-1 font-mono break-all">SHA-256 {{ contract.document_hash }}</p></section>
+        <p class="text-13 mt-1 tabular-nums break-all">SHA-256 {{ contract.document_hash }}</p></section>
     {% endif %}
 
     {% if editable %}
     <form method="post" class="panel panel-body space-y-3">{% csrf_token %}
         <div class="field"><label class="label" for="c-title">Title</label><input id="c-title" name="title" class="input" value="{{ contract.title }}"></div>
-        <div class="field"><label class="label" for="c-body">Text the client signs</label><textarea id="c-body" name="body" class="textarea font-mono text-13" rows="22">{{ contract.body }}</textarea><p class="help">Frozen once sent. Have your contract reviewed by a lawyer for your jurisdiction.</p></div>
+        <div class="field"><label class="label" for="c-body">Text the client signs</label><textarea id="c-body" name="body" class="textarea tabular-nums text-13" rows="22">{{ contract.body }}</textarea><p class="help">Frozen once sent. Have your contract reviewed by a lawyer for your jurisdiction.</p></div>
         <button type="submit" class="btn btn-secondary">Save</button>
     </form>
     {% else %}

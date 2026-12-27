@@ -7,7 +7,7 @@
   <!-- Modal -->
   <div class="relative bg-surface rounded-panel shadow-menu w-full max-w-sm mx-4 p-6"
        @click.stop>
-    <h3 class="text-16 font-semibold mb-4" style="color: var(--text-primary, var(--text-primary));">New Folder</h3>
+    <h3 class="text-16 font-semibold mb-4" style="color: var(--text-primary, var(--text-primary));">New folder</h3>
 
     <form hx-post="{% url 'media_library:folder_create' workspace_id=workspace.id %}"
           hx-target="#folder-tree"
@@ -27,7 +27,7 @@
         <button type="submit"
                 class="btn-primary-hover px-4 py-2 text-14 font-semibold text-on-accent rounded-control transition-colors cursor-pointer"
                 style="background: var(--primary, var(--accent));">
-          Create Folder
+          Create folder
         </button>
       </div>
     </form>

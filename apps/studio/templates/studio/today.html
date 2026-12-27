@@ -174,7 +174,7 @@
                     {% if today.payments_to_confirm %}<li class="py-3 text-14 font-medium">{{ today.payments_to_confirm }} payment{{ today.payments_to_confirm|pluralize }} to confirm</li>{% endif %}
                     {% for inv in today.overdue_invoices %}
                     <li class="py-3">
-                        <div class="flex items-baseline justify-between gap-3"><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="work-title">{{ inv.number }}</a><span class="text-14 font-medium tabular-nums">{{ inv.currency }} {{ inv.balance }}</span></div>
+                        <div class="flex items-baseline justify-between gap-3"><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="work-title">{{ inv.number }}</a><span class="text-14 font-medium tabular-nums">{{ inv.currency }} {{ inv.balance|floatformat:"2g" }}</span></div>
                         <p class="text-13 text-ink-muted">{% if not today.selected %}{{ inv.workspace.name }}, {% endif %}<span class="text-danger">{{ inv.days_overdue }} day{{ inv.days_overdue|pluralize }} late</span></p>
                     </li>
                     {% endfor %}

@@ -5,7 +5,7 @@
 <nav class="segmented mb-6" aria-label="Results">
     <a href="{% url 'reports:dashboard' workspace_id=workspace.id %}" class="segment"{% if nav == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
     <a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="segment"{% if nav == 'goals' %} aria-current="page"{% endif %}>Goals</a>
-    <a href="{% url 'reports:list' workspace_id=workspace.id %}" class="segment"{% if nav == 'reports' %} aria-current="page"{% endif %}>Monthly reports</a>
-    <a href="{% url 'reports:import' workspace_id=workspace.id %}" class="segment"{% if nav == 'import' %} aria-current="page"{% endif %}>Import figures</a>
-    <a href="{% url 'analytics:index' workspace_id=workspace.id %}" class="segment">Account analytics</a>
+    <a href="{% url 'reports:list' workspace_id=workspace.id %}" class="segment"{% if nav == 'reports' %} aria-current="page"{% endif %}>Reports</a>
+    <a href="{% url 'reports:import' workspace_id=workspace.id %}" class="segment"{% if nav == 'import' %} aria-current="page"{% endif %}>Import</a>
+    <a href="{% url 'analytics:index' workspace_id=workspace.id %}" class="segment">Accounts</a>
 </nav>

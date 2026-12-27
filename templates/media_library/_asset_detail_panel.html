@@ -120,7 +120,7 @@
 
     <!-- Metadata -->
     <div class="px-5 py-4">
-      <h3 class="text-12 font-bold uppercase tracking-wider mb-3" style="color: var(--text-tertiary, var(--text-secondary));">Details</h3>
+      <h3 class="text-12 font-bold mb-3" style="color: var(--text-tertiary, var(--text-secondary));">Details</h3>
       <dl class="space-y-2.5">
         <div class="flex justify-between">
           <dt class="text-12" style="color: var(--text-tertiary);">File size</dt>
@@ -144,7 +144,7 @@
         {% endif %}
         <div class="flex justify-between">
           <dt class="text-12" style="color: var(--text-tertiary);">Uploaded</dt>
-          <dd class="text-12 font-medium" style="color: var(--text-primary);">{{ asset.created_at|date:"M j, Y g:i A" }}</dd>
+          <dd class="text-12 font-medium" style="color: var(--text-primary);">{{ asset.created_at|date:"j M Y, H:i" }}</dd>
         </div>
         {% if asset.uploaded_by %}
         <div class="flex justify-between">
@@ -157,7 +157,7 @@
 
     <!-- Tags -->
     <div class="px-5 py-4 border-t" style="border-color: var(--surface-2, var(--hairline));">
-      <h3 class="text-12 font-bold uppercase tracking-wider mb-3" style="color: var(--text-tertiary, var(--text-secondary));">Tags</h3>
+      <h3 class="text-12 font-bold mb-3" style="color: var(--text-tertiary, var(--text-secondary));">Tags</h3>
       <div id="tag-editor-{{ asset.id }}">
         {% include "media_library/_tag_input.html" %}
       </div>
@@ -166,7 +166,7 @@
     <!-- Version History -->
     <div class="px-5 py-4 border-t" style="border-color: var(--surface-2, var(--hairline));">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-12 font-bold uppercase tracking-wider" style="color: var(--text-tertiary, var(--text-secondary));">Version History</h3>
+        <h3 class="text-12 font-bold" style="color: var(--text-tertiary, var(--text-secondary));">Version history</h3>
         {% if versions %}
         <span class="text-12 px-2 py-0.5 rounded-control font-semibold" style="background: var(--surface-2); color: var(--text-tertiary);">{{ versions|length }}</span>
         {% endif %}

@@ -4,7 +4,7 @@
 <div class="w-full max-w-6xl">
     {% include "research/_nav.html" with title="Research" nav="brief" %}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10 items-start">
-        <div class="lg:col-span-2 space-y-8 min-w-0">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             {% if brief %}
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div><h2 class="section-title">Week of {{ brief.week_start|date:"j M Y" }}</h2><p class="meta">Prepared {{ brief.generated_at|date:"D j M, H:i" }}{% if brief.ai_provider %} · “Why it fits” and hooks drafted by {% if brief.ai_provider == "mock" %}the test assistant (no AI service){% else %}{{ brief.ai_provider }}{% endif %}{% endif %}</p></div>
@@ -13,7 +13,7 @@
             {% for value, label, items in groups %}
             <section aria-labelledby="g-{{ value }}" class="space-y-3">
                 <h2 id="g-{{ value }}" class="section-title">{{ label }} <span class="tabular-nums text-ink-muted font-normal">{{ items|length }}</span></h2>
-                {% if items %}<ul class="space-y-4">{% for item in items %}{% include "research/_item.html" %}{% endfor %}</ul>
+                {% if items %}<ul class="border-t border-ink divide-y divide-hairline">{% for item in items %}{% include "research/_item.html" %}{% endfor %}</ul>
                 {% else %}<p class="text-14 text-ink-muted">Nothing this week.</p>{% endif %}
             </section>
             {% endfor %}
