@@ -9,10 +9,10 @@
     <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {% for template in templates %}
         <li class="panel panel-body flex flex-col">
-            <p class="meta">{{ template.get_kind_display }}{% if template.builtin_key %} · starter{% endif %}</p>
+            <p class="meta">{{ template.get_kind_display }}{% if template.builtin_key %}, starter{% endif %}</p>
             <h2 class="text-16 font-semibold mt-1">{{ template.name }}</h2>
             <p class="text-14 text-ink-muted mt-1 flex-1">{{ template.description }}</p>
-            <p class="meta mt-3 tabular-nums">{{ template.tasks|length }} tasks · about {{ template.length_days }} days</p>
+            <p class="meta mt-3 tabular-nums">{{ template.tasks|length }} tasks, about {{ template.length_days }} days</p>
             {% if can_edit %}<a href="{% url 'projects:template_edit' template_id=template.id %}" class="btn btn-secondary btn-sm mt-3 self-start">Edit<span class="sr-only"> {{ template.name }}</span></a>{% endif %}
         </li>
         {% endfor %}

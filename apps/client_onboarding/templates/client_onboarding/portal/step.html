@@ -35,7 +35,7 @@
         </div>
         <fieldset>
             <legend class="label">{% translate "Anyone else we'll work with?" %}</legend>
-            {% if people %}<ul class="text-14 text-ink-muted mt-1 mb-2">{% for p in people %}<li>{{ p.name }}{% if p.email %} · {{ p.email }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+            {% if people %}<ul class="text-14 text-ink-muted mt-1 mb-2">{% for p in people %}<li>{{ p.name }}{% if p.email %}, {{ p.email }}{% endif %}</li>{% endfor %}</ul>{% endif %}
             <template x-for="(person, i) in people" :key="i">
                 <div class="grid sm:grid-cols-3 gap-2 mt-2">
                     <div class="field"><label class="label" :for="'p-name-' + i">{% translate "Name" %}</label><input :id="'p-name-' + i" class="input" x-model="person.name"></div>
@@ -87,7 +87,7 @@
         </form>
         {% endfor %}
         {% if uploaded %}
-        <div class="panel"><h2 class="section-title pt-4">{% translate "Received" %}</h2><ul class="divide-y divide-hairline">{% for f in uploaded %}<li class="py-2 text-14">{{ f.original_name }} <span class="meta">· {{ f.size_label }}</span></li>{% endfor %}</ul></div>
+        <div class="panel"><h2 class="section-title pt-4">{% translate "Received" %}</h2><ul class="divide-y divide-hairline">{% for f in uploaded %}<li class="py-2 text-14">{{ f.original_name }} <span class="meta">{{ f.size_label }}</span></li>{% endfor %}</ul></div>
         {% endif %}
         {% if run.is_open and not step.is_finished %}
         <form method="post" class="flex flex-wrap gap-2">{% csrf_token %}
@@ -105,7 +105,7 @@
         </ul>
         {% if run.is_open %}<a href="{{ connect_url }}" class="btn btn-primary">{% translate "Connect accounts" %}</a>{% endif %}
         {% if accounts %}
-        <div class="panel panel-body"><h2 class="section-title mb-2">{% translate "Connected" %}</h2><ul class="space-y-1">{% for a in accounts %}<li>{{ a.account_name }} <span class="meta">· {{ a.get_platform_display }}</span></li>{% endfor %}</ul></div>
+        <div class="panel panel-body"><h2 class="section-title mb-2">{% translate "Connected" %}</h2><ul class="space-y-1">{% for a in accounts %}<li>{{ a.account_name }} <span class="meta">{{ a.get_platform_display }}</span></li>{% endfor %}</ul></div>
         {% endif %}
         {% if run.is_open and not step.is_finished %}
         <form method="post">{% csrf_token %}<button type="submit" class="btn btn-secondary">{% if accounts %}{% translate "Done connecting" %}{% else %}{% translate "We'll do this later" %}{% endif %}</button></form>

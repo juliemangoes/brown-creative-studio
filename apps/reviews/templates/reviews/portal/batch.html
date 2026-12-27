@@ -36,7 +36,7 @@
         <div class="panel-body space-y-4">
             <div class="flex flex-wrap items-center gap-2">
                 {% for pp in row.platforms %}<span class="text-13 font-semibold px-2.5 py-0.5 rounded-control bg-sunken text-ink-muted">{{ pp.social_account.get_platform_display }}</span>{% endfor %}
-                <span class="meta ml-auto">{% if row.post.scheduled_at %}{{ row.post.scheduled_at|date:"D j M, H:i" }}{% elif row.post.proposed_publish_at %}{% translate "Planned for" %} {{ row.post.proposed_publish_at|date:"D j M" }}{% endif %}{% if row.due %} · {% blocktranslate with d=row.due|date:"D j M, H:i" %}please reply by {{ d }}{% endblocktranslate %}{% endif %}</span>
+                <span class="meta ml-auto">{% if row.post.scheduled_at %}{{ row.post.scheduled_at|date:"D j M, H:i" }}{% elif row.post.proposed_publish_at %}{% translate "Planned for" %} {{ row.post.proposed_publish_at|date:"D j M" }}{% endif %}{% if row.due %}, {% blocktranslate with d=row.due|date:"D j M, H:i" %}please reply by {{ d }}{% endblocktranslate %}{% endif %}</span>
             </div>
             <h2 id="p-{{ row.post.id }}" class="sr-only">{{ row.post.title|default:row.post.caption|truncatechars:60 }}</h2>
 
@@ -61,7 +61,7 @@
             {% if row.comments %}
             <ol class="space-y-2">
                 {% for c in row.comments %}
-                <li class="text-14"><span class="font-medium">{{ c.author.name|default:c.author.email }}</span>{% if c.pin %} <span class="meta">· {% if c.pin.timestamp_seconds is not None %}{{ c.pin.label }}{% else %}{% translate "note" %} {{ forloop.counter }}{% endif %}</span>{% endif %}: {{ c.body }}</li>
+                <li class="text-14"><span class="font-medium">{{ c.author.name|default:c.author.email }}</span>{% if c.pin %} <span class="meta">{% if c.pin.timestamp_seconds is not None %}{{ c.pin.label }}{% else %}{% translate "note" %} {{ forloop.counter }}{% endif %}</span>{% endif %}: {{ c.body }}</li>
                 {% endfor %}
             </ol>
             {% endif %}

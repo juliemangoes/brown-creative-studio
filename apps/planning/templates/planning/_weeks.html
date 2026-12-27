@@ -15,7 +15,7 @@
             {% if wk.key_dates or wk.campaigns %}
             <ul class="flex flex-wrap gap-x-5 gap-y-1 text-13 pb-1">
                 {% for key in wk.key_dates %}<li><span class="font-medium">{{ key.title }}</span> <span class="text-ink-muted">{{ key.date|date:"D j" }}{% if show_client and key.workspace %}, {{ key.workspace.name }}{% endif %}</span></li>{% endfor %}
-                {% for c in wk.campaigns %}<li class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-[2px]" style="background: {{ c.color }};" aria-hidden="true"></span>{{ c.name }}{% if show_client %} <span class="text-ink-muted">{{ c.workspace.name }}</span>{% endif %}</li>{% endfor %}
+                {% for c in wk.campaigns %}<li class="flex items-center gap-1.5"><span class="inline-block w-2 h-2" style="background: {{ c.color }};" aria-hidden="true"></span>{{ c.name }}{% if show_client %} <span class="text-ink-muted">{{ c.workspace.name }}</span>{% endif %}</li>{% endfor %}
             </ul>
             {% endif %}
             {% if wk.items %}<ul class="divide-y divide-hairline">{% for item in wk.items %}{% include "planning/_item.html" %}{% endfor %}</ul>

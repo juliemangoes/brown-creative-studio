@@ -7,7 +7,7 @@
         <div class="lg:col-span-2 space-y-10 min-w-0">
             {% if brief %}
             <div class="flex flex-wrap items-end justify-between gap-3">
-                <div><h2 class="section-title">Week of {{ brief.week_start|date:"j M Y" }}</h2><p class="meta">Prepared {{ brief.generated_at|date:"D j M, H:i" }}{% if brief.ai_provider %} · “Why it fits” and hooks drafted by {% if brief.ai_provider == "mock" %}the test assistant (no AI service){% else %}{{ brief.ai_provider }}{% endif %}{% endif %}</p></div>
+                <div><h2 class="section-title">Week of {{ brief.week_start|date:"j M Y" }}</h2><p class="meta">Prepared {{ brief.generated_at|date:"D j M, H:i" }}{% if brief.ai_provider %}, “Why it fits” and hooks drafted by {% if brief.ai_provider == "mock" %}the test assistant (no AI service){% else %}{{ brief.ai_provider }}{% endif %}{% endif %}</p></div>
                 {% if can_manage %}<form method="post" action="{% url 'research:generate' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-secondary btn-sm">Prepare a new brief</button></form>{% endif %}
             </div>
             {% for value, label, items in groups %}

@@ -18,12 +18,12 @@
             {% for pp, state, due in states %}
             <li class="py-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <p class="text-14 font-medium">{{ pp.social_account.account_name }} <span class="meta font-normal">· {{ pp.social_account.get_platform_display }}</span></p>
+                    <p class="text-14 font-medium">{{ pp.social_account.account_name }} <span class="meta font-normal">{{ pp.social_account.get_platform_display }}</span></p>
                     <p class="meta">
                         {% if not state.required %}No approval required for this client.
                         {% else %}Studio: {% if state.internal %}approved by {{ state.internal.actor.name|default:state.internal.actor.email }} (version {{ state.internal.version.version_number }}){% else %}not yet{% endif %}
-                        {% if state.needs_client %} · Client: {% if state.client %}{% if state.client.stage == "override" %}overridden by {{ state.client.actor.name|default:state.client.actor.email }}{% else %}approved by {{ state.client.actor.name|default:state.client.actor.email }}{% endif %}{% else %}not yet{% endif %}{% endif %}{% endif %}
-                        {% if due %} · due {{ due|date:"D j M, H:i" }}{% endif %}
+                        {% if state.needs_client %}, Client: {% if state.client %}{% if state.client.stage == "override" %}overridden by {{ state.client.actor.name|default:state.client.actor.email }}{% else %}approved by {{ state.client.actor.name|default:state.client.actor.email }}{% endif %}{% else %}not yet{% endif %}{% endif %}{% endif %}
+                        {% if due %}, due {{ due|date:"D j M, H:i" }}{% endif %}
                     </p>
                 </div>
                 <div class="flex items-center gap-2">{% status "post" pp.status %}{% if state.required %}{% if state.cleared %}<span class="status status-success">Cleared to schedule</span>{% else %}<span class="status status-neutral">Not cleared</span>{% endif %}{% endif %}</div>

@@ -36,12 +36,13 @@ def contrast(a: str, b: str) -> float:
 
 
 def test_spec_values_are_exact():
-    """The anchor values of the modern palette (docs/fork/design-system.md); the brand brown is unchanged."""
-    assert LIGHT["canvas"] == "#F5F4F2" and DARK_CHOSEN["canvas"] == "#0F0D0C"
-    assert LIGHT["surface"] == "#FFFFFF" and DARK_CHOSEN["surface"] == "#181614"
-    assert LIGHT["accent"] == "#6F4A32" and DARK_CHOSEN["accent"] == "#D2A77F"
-    assert LIGHT["text-primary"] == "#1C1714" and DARK_CHOSEN["text-primary"] == "#F3F1EE"
-    assert LIGHT["control-border"] == "#8A847D" and DARK_CHOSEN["control-border"] == "#77706A"
+    """The anchor values of the ink-and-white palette (docs/fork/design-system.md); the brand brown is unchanged."""
+    assert LIGHT["canvas"] == "#F5F5F5" and DARK_CHOSEN["canvas"] == "#0A0A0A"
+    assert LIGHT["surface"] == "#FFFFFF" and DARK_CHOSEN["surface"] == "#121212"
+    assert LIGHT["accent"] == "#0D0D0D" and DARK_CHOSEN["accent"] == "#F4F4F4"
+    assert LIGHT["brand"] == "#6F4A32" and DARK_CHOSEN["brand"] == "#D2A77F"
+    assert LIGHT["text-primary"] == "#0D0D0D" and DARK_CHOSEN["text-primary"] == "#F4F4F4"
+    assert LIGHT["control-border"] == "#848484" and DARK_CHOSEN["control-border"] == "#7A7A7A"
 
 
 def test_dark_theme_is_identical_whether_chosen_or_from_the_system():

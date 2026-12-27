@@ -5,11 +5,11 @@
      @dragover.prevent="columnDragOver($event)"
      @dragleave="columnDragLeave($event)"
      @drop="dropColumn($event, '{{ col.id }}')">
-    <div class="flex items-center justify-between px-3 py-2.5 column-header" style="cursor: grab;"
+    <div class="flex items-center justify-between py-2.5 column-header" style="cursor: grab;"
          @mousedown="columnHeaderMouseDown()">
         <div class="flex items-center gap-2">
-            <span class="group-label text-13 font-bold text-ink">{{ col.label }}</span>
-            <span class="column-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-12 font-semibold bg-hairline/70 text-ink-muted">{{ col.ideas|length }}</span>
+            <span class="group-label text-14 font-semibold text-ink">{{ col.label }}</span>
+            <span class="column-count count">{{ col.ideas|length }}</span>
         </div>
         <div class="flex items-center gap-0.5">
             <button @click="showCreateModal = true; createGroupId = '{{ col.id }}'; createSelectedGroup = '{{ col.id }}'"

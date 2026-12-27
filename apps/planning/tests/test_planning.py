@@ -74,7 +74,7 @@ def test_stage_changes_are_audited_and_labelled_with_the_status(studio):
     event = AuditEvent.objects.get(verb="production.stage_changed", target_id=str(plan.post.pk))
     assert event.summary == "Production stage: Planned → Shot needed"
     pp = plan.post.platform_posts.get()
-    assert combined_label(pp) == "Shot needed · Draft"
+    assert combined_label(pp) == "Shot needed, Draft"
     pp.status = "approved"
     assert combined_label(pp, plan=plan) == "Approved"  # once approved, production is done
     pp.status = "scheduled"
@@ -146,6 +146,15 @@ def test_warnings_flag_gaps_one_sided_mix_missing_media_and_approval(studio):
     assert any("“Menu 1”" in t and "no photo or video" in t for t in texts)
     assert any("“Menu 1”" in t and "isn't approved yet" in t for t in texts)
     assert any(t.startswith("Week of") for t in texts)
+
+
+def test_empty_weeks_in_a_row_are_one_warning(studio):
+    ws = studio["skincare"]
+    Retainer.objects.create(workspace=ws, posts_per_month=13)
+    today = _today()
+    texts = [w.text for w in planning_warnings(ws, plan_weeks([ws], today), today)]
+    gaps = [t for t in texts if "othing planned" in t]
+    assert len(gaps) == 1 and gaps[0].startswith("Nothing planned from ") and "weeks)" in gaps[0]
 
 
 def test_rights_ending_before_the_post_date_are_flagged(studio):
@@ -245,9 +254,9 @@ def test_calendar_chips_and_list_show_stage_with_status(client, studio):
     client.force_login(studio["editor"])
     url = reverse("calendar:calendar", kwargs={"workspace_id": ws.id})
     month = client.get(url + "?mode=calendar&view=month").content.decode()
-    assert "Shot needed · Draft" in month
+    assert "Shot needed, Draft" in month
     listed = client.get(url + "?mode=calendar&view=list", HTTP_HX_REQUEST="true").content.decode()
-    assert "Shot needed · Draft" in listed
+    assert "Shot needed, Draft" in listed
 
 
 def test_freelancers_do_not_see_the_plan(client, studio):

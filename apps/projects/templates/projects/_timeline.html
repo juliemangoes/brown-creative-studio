@@ -8,7 +8,7 @@
         <div class="timeline-label meta">Project and task</div>
         {% for week in timeline_weeks %}<div class="timeline-week">{{ week|date:"j M" }}</div>{% endfor %}
         {% for project, bars in timeline_rows %}
-        <div class="timeline-label font-semibold" style="grid-column: 1 / -1; border-top: 1px solid var(--hairline);">{% if show_client %}{{ project.workspace.name }} · {% endif %}{{ project.name }}</div>
+        <div class="timeline-label font-semibold" style="grid-column: 1 / -1; border-top: 1px solid var(--hairline);">{% if show_client %}{{ project.workspace.name }}, {% endif %}{{ project.name }}</div>
         {% for bar in bars %}
         <a href="{% url 'projects:task' workspace_id=bar.task.workspace_id task_id=bar.task.id %}" class="timeline-label hover:underline" title="{{ bar.task.title }}">{{ bar.task.title }}</a>
         <a href="{% url 'projects:task' workspace_id=bar.task.workspace_id task_id=bar.task.id %}" class="timeline-bar" style="grid-column: {{ bar.col|add:1 }} / span {{ bar.span }};"

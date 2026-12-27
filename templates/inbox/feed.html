@@ -40,11 +40,11 @@
     .inbox-row.is-unread .inbox-row-preview { color: var(--text-primary); }
     .inbox-row.is-unread::before {
         content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
-        width: 6px; height: 6px; border-radius: 1px; background: var(--brand);
+        width: 6px; height: 6px; background: var(--brand);
     }
 
     /* Badges */
-    .badge-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 500; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+    .badge-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 500; padding: 1px 5px; border-radius: var(--radius-control); white-space: nowrap; }
     .badge-sentiment-positive { background: var(--success-50); color: var(--success-700); }
     .badge-sentiment-neutral  { background: var(--surface-2); color: var(--text-tertiary); }
     .badge-sentiment-negative { background: var(--error-50); color: var(--error-700); }

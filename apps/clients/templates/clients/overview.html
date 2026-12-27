@@ -26,7 +26,7 @@
                 <ul class="divide-y divide-hairline">
                     {% for item in upcoming %}
                     <li class="work-row">
-                        <div class="min-w-0"><a href="{{ item.edit_url }}" class="work-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a><p class="meta">{{ item.platforms|join:" and " }}</p></div>
+                        <div class="min-w-0"><a href="{{ item.edit_url }}" class="work-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a><p class="meta">{{ item.platforms|join:", " }}</p></div>
                         <p class="text-13 tabular-nums">{{ item.due|date:"D j M, H:i" }}</p>
                         <p>{% status "post" item.status %}</p>
                     </li>
@@ -85,8 +85,8 @@
                 <div class="flex items-center justify-between mb-3"><h2 id="contacts-title" class="section-title">Contacts</h2><a href="{% url 'clients:contacts' workspace_id=workspace.id %}" class="link text-13">All</a></div>
                 <ul class="space-y-3">
                     {% for contact in contacts %}
-                    <li class="text-14"><span class="font-medium">{{ contact.name }}</span>{% if contact.title %} <span class="text-ink-muted">· {{ contact.title }}</span>{% endif %}
-                        <span class="block text-13 text-ink-muted">{% if contact.is_primary %}Main contact{% endif %}{% if contact.is_approver %}{% if contact.is_primary %} · {% endif %}Approves content{% endif %}{% if contact.is_billing %} · Invoices{% endif %}</span>
+                    <li class="text-14"><span class="font-medium">{{ contact.name }}</span>{% if contact.title %} <span class="text-ink-muted">{{ contact.title }}</span>{% endif %}
+                        <span class="block text-13 text-ink-muted">{% if contact.is_primary %}Main contact{% endif %}{% if contact.is_approver %}{% if contact.is_primary %}, {% endif %}Approves content{% endif %}{% if contact.is_billing %}, Invoices{% endif %}</span>
                     </li>
                     {% empty %}
                     <li class="text-14 text-ink-muted">No contacts yet.</li>

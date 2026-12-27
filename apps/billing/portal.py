@@ -347,7 +347,7 @@ def _coming_up(request):
         UpcomingItem(
             inv.due_date,
             _("Invoice %(number)s due: %(currency)s %(balance)s")
-            % {"number": inv.number, "currency": inv.currency, "balance": inv.balance},
+            % {"number": inv.number, "currency": inv.currency, "balance": f"{inv.balance:,.2f}"},
             reverse("billing_portal:invoice", kwargs={"invoice_id": inv.id}),
             "invoice",
         )

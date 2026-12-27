@@ -32,7 +32,7 @@ def default_title(workspace, period: figures.Period, language: str = "en") -> st
     from django.utils.formats import date_format
 
     with translation.override(language):
-        return f"{workspace.name} · {date_format(period.start, 'F Y').capitalize()}"
+        return f"{workspace.name}, {date_format(period.start, 'F Y').capitalize()}"
 
 
 def create_report(workspace, year: int, month: int, actor, rank_by: str = "engagement") -> Report:

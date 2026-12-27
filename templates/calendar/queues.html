@@ -41,7 +41,7 @@
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-12 font-semibold text-ink mb-1">Channel</label>
-                    <select name="social_account_id" required class="form-input w-full text-14">
+                    <select name="social_account_id" required class="select w-full">
                         <option value="">Select channel...</option>
                         {% for acc in accounts %}
                         <option value="{{ acc.id }}">{{ acc.account_name|default:acc.account_handle }} ({{ acc.get_platform_display }})</option>
@@ -50,7 +50,7 @@
                 </div>
                 <div>
                     <label class="block text-12 font-semibold text-ink mb-1">Category (optional)</label>
-                    <select name="category_id" class="form-input w-full text-14">
+                    <select name="category_id" class="select w-full">
                         <option value="">Any category</option>
                         {% for cat in categories %}
                         <option value="{{ cat.id }}">{{ cat.name }}</option>

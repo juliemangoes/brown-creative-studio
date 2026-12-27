@@ -7,7 +7,7 @@
         <p class="mb-2"><a href="{% url 'planning:board' workspace_id=workspace.id %}" class="link">Plan</a></p>
         <h1 class="page-title">{{ post.title|default:post.caption|default:"Untitled post"|truncatechars:70 }}</h1>
         <div class="flex flex-wrap items-center gap-2 mt-2">
-            {% for pp, label in labels %}<span class="status status-neutral">{{ pp.social_account.get_platform_display }}: {{ label }}</span>{% empty %}<span class="status status-neutral">{{ plan.get_stage_display }} · no accounts yet</span>{% endfor %}
+            {% for pp, label in labels %}<span class="status status-{% if pp.status == "published" or pp.status == "approved" %}success{% elif pp.status == "scheduled" %}info{% elif pp.status == "failed" or pp.status == "rejected" %}danger{% elif pp.status == "draft" %}neutral{% else %}warning{% endif %}">{{ pp.social_account.get_platform_display }}: {{ label }}</span>{% empty %}<span class="status status-neutral">{{ plan.get_stage_display }}, no accounts yet</span>{% endfor %}
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
             <a href="{% url 'composer:compose_edit' workspace_id=workspace.id post_id=post.id %}" class="btn btn-secondary btn-sm">Write it in the composer</a>
@@ -49,7 +49,7 @@
             <section class="panel" aria-labelledby="shots-title">
                 <div class="panel-header"><h2 id="shots-title" class="section-title">Shots</h2></div>
                 <ul class="divide-y divide-hairline">
-                    {% for shot in shots %}<li class="py-3 text-14"><a href="{% url 'shoots:detail' workspace_id=workspace.id shoot_id=shot.shoot_id %}" class="link">{{ shot.shoot.title }}, {{ shot.shoot.date|date:"j M" }}</a> <span class="meta">· {{ shot.code }} · {{ shot.get_status_display }}</span></li>{% empty %}<li class="py-3 text-14 text-ink-muted">Not on a shoot yet.</li>{% endfor %}
+                    {% for shot in shots %}<li class="py-3 text-14"><a href="{% url 'shoots:detail' workspace_id=workspace.id shoot_id=shot.shoot_id %}" class="link">{{ shot.shoot.title }}, {{ shot.shoot.date|date:"j M" }}</a> <span class="meta">{{ shot.code }}, {{ shot.get_status_display }}</span></li>{% empty %}<li class="py-3 text-14 text-ink-muted">Not on a shoot yet.</li>{% endfor %}
                 </ul>
             </section>
         </aside>

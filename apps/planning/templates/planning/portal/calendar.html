@@ -16,7 +16,7 @@
             <li class="py-3 flex items-start justify-between gap-3">
                 <div class="min-w-0 flex items-start gap-3">
                     {% with media=item.post.media_attachments.all|first %}{% if media and media.media_asset.media_type == "image" %}<img src="{{ media.media_asset.file.url }}" alt="" class="w-12 h-12 rounded-control object-cover flex-shrink-0">{% endif %}{% endwith %}
-                    <div class="min-w-0"><p class="font-medium">{{ item.post.title|default:item.post.caption|truncatechars:70 }}</p><p class="meta">{{ item.time|time:"H:i" }} · {{ item.platforms|join:", " }}</p></div>
+                    <div class="min-w-0"><p class="font-medium">{{ item.post.title|default:item.post.caption|truncatechars:70 }}</p><p class="meta">{{ item.time|time:"H:i" }}, {{ item.platforms|join:", " }}</p></div>
                 </div>
                 {% if item.status == "published" %}<span class="status status-success">{% translate "Published" %}</span>{% elif item.status == "approved" %}<span class="status status-info">{% translate "Approved" %}</span>{% else %}<span class="status status-accent">{% translate "Scheduled" %}</span>{% endif %}
             </li>

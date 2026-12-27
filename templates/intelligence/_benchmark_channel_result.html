@@ -8,9 +8,9 @@
         <div class="text-16 font-semibold text-ink truncate">{{ channel.title }}</div>
         <div class="mt-1 text-12 text-ink-muted">
             {{ channel.subscriber_count|humanize_count }} subscribers
-            · {{ channel.video_count|humanize_count }} videos
+           , {{ channel.video_count|humanize_count }} videos
             {% if channel.sample_window_days %}
-            · {{ channel.sample_window_days }}-day sample
+           , {{ channel.sample_window_days }}-day sample
             {% endif %}
         </div>
     </div>

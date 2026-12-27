@@ -108,8 +108,7 @@
             </form>
             {% elif can_archive %}
             <button type="button" @click="showArchiveModal = true"
-                    class="btn-amber px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
-                    style="background: var(--warning-soft); color: var(--warning);">
+                    class="btn btn-secondary shrink-0">
                 Archive workspace
             </button>
 
@@ -174,8 +173,7 @@
 
             {% if can_delete %}
             <button type="button" @click="showDeleteModal = true"
-                    class="btn-danger-soft px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
-                    style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
+                    class="btn btn-danger-quiet shrink-0">
                 Delete workspace
             </button>
             {% endif %}

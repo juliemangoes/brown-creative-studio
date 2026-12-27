@@ -25,7 +25,7 @@
             <tbody>
             {% for line in lines %}
             <tr>
-                <td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}{% if line.tax_rate %} <span class="meta">· {{ line.tax_name|default:_("Tax") }} {{ line.tax_rate|floatformat:"-3" }}%</span>{% endif %}</td>
+                <td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}{% if line.tax_rate %} <span class="meta">{{ line.tax_name|default:_("Tax") }} {{ line.tax_rate|floatformat:"-3" }}%</span>{% endif %}</td>
                 <td class="num">{{ line.quantity|floatformat:"-2" }}</td>
                 <td class="num">{{ line.unit_price|floatformat:"2g" }}</td>
                 <td class="num">{{ line.net }}</td>

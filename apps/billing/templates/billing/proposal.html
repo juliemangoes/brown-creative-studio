@@ -6,7 +6,7 @@
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ proposal.title }}</h1>
-            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=proposal %}<span class="meta">{{ proposal.number|default:"Draft" }}{% if proposal.valid_until %} · open until {{ proposal.valid_until|date:"j M Y" }}{% endif %}{% if proposal.accepted_name %} · accepted by {{ proposal.accepted_name }} on {{ proposal.decided_at|date:"j M Y" }}{% endif %}</span></div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=proposal %}<span class="meta">{{ proposal.number|default:"Draft" }}{% if proposal.valid_until %}, open until {{ proposal.valid_until|date:"j M Y" }}{% endif %}{% if proposal.accepted_name %}, accepted by {{ proposal.accepted_name }} on {{ proposal.decided_at|date:"j M Y" }}{% endif %}</span></div>
         </div>
         {% if can_manage %}<div class="flex gap-2">
             {% if editable %}<form method="post" action="{% url 'billing:proposal_action' workspace_id=workspace.id proposal_id=proposal.id %}">{% csrf_token %}<input type="hidden" name="action" value="send"><button type="submit" class="btn btn-primary">Send to the client</button></form>{% endif %}
@@ -18,7 +18,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
         <div class="lg:col-span-2 space-y-10 min-w-0">
             <section class="panel" aria-labelledby="lines-title">
-                <div class="panel-header"><h2 id="lines-title" class="section-title">Services</h2><span class="meta tabular-nums">{{ proposal.currency }} {{ proposal.one_off_total|floatformat:"2g" }} one-off{% if proposal.monthly_total %} · {{ proposal.monthly_total|floatformat:"2g" }} a month{% endif %}</span></div>
+                <div class="panel-header"><h2 id="lines-title" class="section-title">Services</h2><span class="meta tabular-nums">{{ proposal.currency }} {{ proposal.one_off_total|floatformat:"2g" }} one-off{% if proposal.monthly_total %}, {{ proposal.monthly_total|floatformat:"2g" }} a month{% endif %}</span></div>
                 <div class="overflow-x-auto"><table class="table min-w-[520px]">
                     <thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th><th>Billed</th>{% if editable %}<th><span class="sr-only">Remove</span></th>{% endif %}</tr></thead>
                     <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num">{{ line.quantity|floatformat:"-2" }}</td><td class="num">{{ line.unit_price|floatformat:"2g" }}</td><td class="num">{{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}Monthly{% else %}Once{% endif %}</td>

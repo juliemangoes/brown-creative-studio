@@ -53,6 +53,14 @@ def test_next_seven_days_failed_posts_and_accounts(studio):
     assert [row["account"].account_name for row in today.accounts] == ["Luma Page"]
 
 
+def test_the_week_lists_seven_days_from_today_even_when_empty(studio):
+    today = build_today(studio["owner"], studio["org"])
+    days = [day for day, _ in today.week]
+    assert len(days) == 7 and days == [days[0] + timedelta(days=n) for n in range(7)]
+    assert sum(len(items) for _, items in today.week) == sum(len(items) for items in today.upcoming.values())
+    assert any(not items for _, items in today.week)
+
+
 def test_content_gaps_follow_the_retainer_and_skip_inactive_clients(studio):
     now = timezone.now()
     Retainer.objects.create(

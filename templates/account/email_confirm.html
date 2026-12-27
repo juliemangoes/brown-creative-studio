@@ -4,16 +4,9 @@
 {% block title %}Confirm Email · {{ SITE_NAME }}{% endblock %}
 
 {% block auth_content %}
-<div class="w-full max-w-md px-4">
-    <!-- Logo & Header -->
-    <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-panel mb-4" style="background: var(--primary-soft);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-            </svg>
-        </div>
-        <h1 class="text-24 font-bold tracking-tight" style="color: var(--text-primary);">
+<div class="w-full">
+    <div class="mb-8">
+        <h1 class="display-title">
             Confirm email address
         </h1>
     </div>
@@ -52,8 +45,8 @@
     </div>
 
     <!-- Footer link -->
-    <p class="text-center text-14 mt-6" style="color: var(--text-secondary);">
-        <a href="{% url 'account_login' %}" class="font-semibold hover:underline" style="color: var(--primary);">Back to sign in</a>
+    <p class="text-14 text-ink-muted mt-8">
+        <a href="{% url 'account_login' %}" class="link">Back to sign in</a>
     </p>
 </div>
 {% endblock %}

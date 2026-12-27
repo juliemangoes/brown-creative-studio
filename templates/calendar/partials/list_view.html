@@ -24,7 +24,7 @@ Context: posts, workspace.
                     {% production_stage post as stage %}
                     <span class="post-chip status-{{ post.status }} inline-flex">
                         <span class="chip-dot"></span>
-                        {% if stage %}{{ stage }} · {% endif %}{{ post.get_status_display }}
+                        {% if stage %}{{ stage }}, {% endif %}{{ post.get_status_display }}
                     </span>
                 </td>
                 <td class="px-4 py-3 text-12 text-ink-muted tabular-nums whitespace-nowrap">

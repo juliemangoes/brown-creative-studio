@@ -46,7 +46,7 @@
                             <span class="step-marker" aria-hidden="true">{% if step.is_finished %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <p class="step-title">{{ step.get_key_display }}{% if step.is_studio_step %} <span class="meta font-normal">· confirmed by the studio</span>{% endif %}</p>
+                                    <p class="step-title">{{ step.get_key_display }}{% if step.is_studio_step %} <span class="meta font-normal">confirmed by the studio</span>{% endif %}</p>
                                     <div class="flex items-center gap-2">{% status "onboarding" step.status %}{% if can_manage and run.is_open %}<button type="button" class="btn btn-quiet btn-sm" @click="open = !open" :aria-expanded="open">Manage<span class="sr-only"> {{ step.get_key_display }}</span></button>{% endif %}</div>
                                 </div>
                                 <p class="step-meta">{% if step.is_finished %}{{ step.get_status_display }} {{ step.completed_at|date:"j M" }}{% if step.completed_by %} by {{ step.completed_by.name|default:step.completed_by.email }}{% endif %}{% elif step.status == "in_progress" %}Started, not finished{% elif step.is_studio_step %}Waiting on the studio{% else %}Waiting on the client{% endif %}</p>
@@ -76,7 +76,7 @@
                 <dl class="divide-y divide-hairline">
                     {% for question, answer in questions %}
                     <div class="py-3"><dt class="text-13 font-medium text-ink-muted">{{ question.label }}{% if question.maps_to %} <span class="meta font-normal">→ brand {{ question.maps_to }}</span>{% endif %}</dt>
-                        <dd class="text-14 mt-1 whitespace-pre-line">{% if answer.value %}{{ answer.value }}<span class="block meta mt-1">{{ answer.by_name }} · {{ answer.at|slice:":10" }}</span>{% else %}<span class="text-ink-muted">Not answered yet{% if question.required %} (required){% endif %}</span>{% endif %}</dd></div>
+                        <dd class="text-14 mt-1 whitespace-pre-line">{% if answer.value %}{{ answer.value }}<span class="block meta mt-1">{{ answer.by_name }}, {{ answer.at|slice:":10" }}</span>{% else %}<span class="text-ink-muted">Not answered yet{% if question.required %} (required){% endif %}</span>{% endif %}</dd></div>
                     {% endfor %}
                 </dl>
             </section>
@@ -88,7 +88,7 @@
                 <h2 id="result-title" class="section-title mb-3">What onboarding created</h2>
                 <ul class="space-y-2 text-14">
                     <li><a href="{% url 'brand:profile' workspace_id=workspace.id %}" class="link">Brand profile</a>, filled from the answers</li>
-                    {% for project in projects %}<li><a href="{% url 'projects:project' workspace_id=workspace.id project_id=project.id %}" class="link">{{ project.name }}</a> <span class="meta">· {{ project.tasks.count }} tasks</span></li>{% endfor %}
+                    {% for project in projects %}<li><a href="{% url 'projects:project' workspace_id=workspace.id project_id=project.id %}" class="link">{{ project.name }}</a> <span class="meta">{{ project.tasks.count }} tasks</span></li>{% endfor %}
                 </ul>
             </section>
             {% endif %}
@@ -98,7 +98,7 @@
                     {% for p in participants %}
                     <li class="py-3">
                         <p class="text-14 font-medium">{{ p.user.name|default:p.user.email }}</p>
-                        <p class="meta">{% if p.has_responded %}Last did something {{ p.last_action_at|timesince }} ago{% elif p.last_seen_at %}Opened it, nothing filled in yet{% else %}<span class="text-danger">Hasn't responded</span>{% endif %}{% if p.reminders_sent %} · {{ p.reminders_sent }} reminder{{ p.reminders_sent|pluralize }}{% endif %}</p>
+                        <p class="meta">{% if p.has_responded %}Last did something {{ p.last_action_at|timesince }} ago{% elif p.last_seen_at %}Opened it, nothing filled in yet{% else %}<span class="text-danger">Hasn't responded</span>{% endif %}{% if p.reminders_sent %}, {{ p.reminders_sent }} reminder{{ p.reminders_sent|pluralize }}{% endif %}</p>
                     </li>
                     {% empty %}<li class="py-3 text-14 text-ink-muted">Nobody invited yet.</li>
                     {% endfor %}

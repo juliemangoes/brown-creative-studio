@@ -62,7 +62,7 @@ tear down the toast.
 
     {# bulk reject modal #}
     <div x-show="rejectOpen" x-cloak class="fixed inset-0 z-[150] flex items-center justify-center p-4" @click="rejectOpen = false">
-        <div class="absolute inset-0" style="background: var(--overlay);"></div>
+        <div class="absolute inset-0" style="background: color-mix(in srgb, var(--scrim) 50%, transparent);"></div>
         <div class="relative bg-surface rounded-panel shadow-dialog w-full modal-pop" style="max-width: 440px;" @click.stop>
             <div class="p-6">
                 <h3 class="text-16 font-bold text-ink mb-1" x-text="'Reject ' + selectedPosts.length + (selectedPosts.length > 1 ? ' posts' : ' post')"></h3>
@@ -84,7 +84,7 @@ tear down the toast.
 
     {# version-diff modal (loaded via hx-get on the row's "View changes" button) #}
     <div x-show="diffOpen" x-cloak class="fixed inset-0 z-[150] flex items-center justify-center p-4" @click="diffOpen = false">
-        <div class="absolute inset-0" style="background: var(--overlay);"></div>
+        <div class="absolute inset-0" style="background: color-mix(in srgb, var(--scrim) 50%, transparent);"></div>
         <div class="relative bg-surface rounded-panel shadow-dialog w-full modal-pop max-h-[80vh] overflow-y-auto" style="max-width: 620px;" @click.stop>
             <div class="p-6">
                 <div class="flex items-start justify-between mb-3">

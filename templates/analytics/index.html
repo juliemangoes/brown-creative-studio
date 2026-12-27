@@ -35,7 +35,7 @@
     .a-table tbody tr:hover { background: var(--sunken); }
 
     /* Drawer */
-    .a-drawer-backdrop { position: fixed; inset: 0; background: var(--overlay); z-index: 120; opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+    .a-drawer-backdrop { position: fixed; inset: 0; background: color-mix(in srgb, var(--scrim) 50%, transparent); z-index: 120; opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
     .a-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .a-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); z-index: 121; background: var(--surface); display: flex; flex-direction: column; visibility: hidden; transform: translateX(100%); transition: transform var(--dur-base) var(--ease-out), visibility 0s var(--dur-base); }
     .a-drawer.open { visibility: visible; box-shadow: var(--shadow-xl); transform: translateX(0); transition-delay: 0s; }

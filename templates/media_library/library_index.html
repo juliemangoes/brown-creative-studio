@@ -44,7 +44,7 @@
     transition: width 150ms ease;
   }
   .ml-detail-overlay {
-    background: var(--overlay);
+    background: color-mix(in srgb, var(--scrim) 50%, transparent);
   }
   .ml-type-badge {
     font-size: 0.75rem;
@@ -170,8 +170,7 @@
 
       <!-- Sort -->
       <select name="sort" aria-label="Sort media"
-              class="text-12 border rounded-control pl-3 pr-7 py-2 outline-none cursor-pointer appearance-none"
-              style="border-color: var(--border, var(--hairline)); color: var(--text-secondary, var(--text-secondary)); background-image: url(&quot;data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2378716C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 8px center;"
+              class="select"
               hx-get="{% url 'media_library:index' workspace_id=workspace.id %}{% if current_folder %}?folder={{ current_folder }}{% endif %}"
               hx-trigger="change"
               hx-target="#asset-grid"

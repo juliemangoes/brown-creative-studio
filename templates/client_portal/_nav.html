@@ -1,0 +1,12 @@
+{% load i18n %}{# Brown Creative Studio (CHANGES.md): the portal's sections. Sections from the fork's apps come from apps.studio.portal. #}
+{% with here=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+<ul class="portal-nav">
+    <li><a href="{% url 'client_portal:dashboard' %}"{% if ns == 'client_portal' and here == 'dashboard' %} aria-current="page"{% endif %}>{% translate "Home" %}</a></li>
+    <li><a href="{% url 'client_portal:approval_queue' %}"{% if ns == 'client_portal' and here == 'approval_queue' %} aria-current="page"{% endif %}>{% translate "Approvals" %}</a></li>
+    {% for section in portal_sections %}<li><a href="{{ section.url }}"{% if section.active %} aria-current="page"{% endif %}>{{ section.label }}</a></li>{% endfor %}
+</ul>
+<ul class="portal-nav portal-nav-quiet">
+    <li><a href="{% url 'client_portal:published' %}"{% if ns == 'client_portal' and here == 'published' %} aria-current="page"{% endif %}>{% translate "Published" %}</a></li>
+    <li><a href="{% url 'client_portal:activity' %}"{% if ns == 'client_portal' and here == 'activity' %} aria-current="page"{% endif %}>{% translate "Activity" %}</a></li>
+</ul>
+{% endwith %}

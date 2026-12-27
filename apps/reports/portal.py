@@ -14,6 +14,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_GET
@@ -52,7 +53,7 @@ def _new_report(request):
     if recent is None:
         return None
     return PortalNotice(
-        _("Your report for %(period)s is ready.") % {"period": recent.title.split(" · ")[-1]},
+        _("Your report for %(period)s is ready.") % {"period": date_format(recent.period_start, "F Y")},
         reverse("reports_portal:report", kwargs={"report_id": recent.id}),
         _("Read the report"),
     )
@@ -135,6 +136,6 @@ def pdf_response(report) -> HttpResponse:
     from apps.reports.pdf import render_report
 
     response = HttpResponse(render_report(report), content_type="application/pdf")
-    name = report.title.replace(" · ", " ").replace("/", "-")
+    name = report.title.replace(" · ", " ").replace(",", "").replace("/", "-")
     response["Content-Disposition"] = f'inline; filename="{name}.pdf"'
     return response

@@ -11,7 +11,7 @@
 <body class="bg-canvas text-ink min-h-screen">
     <main id="onset" class="max-w-xl mx-auto px-4 py-5 space-y-4" data-csrf="{{ csrf_token }}" data-sw="{% url 'shoots:sw' %}">
         <header>
-            <p class="meta">{{ workspace.name }} · {{ shoot.date|date:"D j M" }} · call {{ shoot.call_time|time:"H:i" }}</p>
+            <p class="meta">{{ workspace.name }}, {{ shoot.date|date:"D j M" }}, call {{ shoot.call_time|time:"H:i" }}</p>
             <h1 class="text-24 font-semibold">{{ shoot.title }}</h1>
             <div class="flex items-center justify-between gap-3 mt-1"><p class="text-14 tabular-nums" data-counter></p><p data-status role="status" aria-live="polite"></p></div>
         </header>

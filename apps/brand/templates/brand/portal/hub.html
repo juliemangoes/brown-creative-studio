@@ -54,8 +54,8 @@
         <div class="panel panel-body space-y-5">
             {% if brand.purpose %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Purpose" %}</h3><p class="mt-1 whitespace-pre-line">{{ brand.purpose }}</p></div>{% endif %}
             {% if brand.positioning %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Positioning" %}</h3><p class="mt-1 whitespace-pre-line">{{ brand.positioning }}</p></div>{% endif %}
-            {% if brand.values %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Values" %}</h3><ul class="mt-1 flex flex-wrap gap-2">{% for v in brand.values %}<li class="status status-neutral">{{ v }}</li>{% endfor %}</ul></div>{% endif %}
-            {% if brand.personality %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Personality" %}</h3><ul class="mt-1 flex flex-wrap gap-2">{% for v in brand.personality %}<li class="status status-neutral">{{ v }}</li>{% endfor %}</ul></div>{% endif %}
+            {% if brand.values %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Values" %}</h3><p class="mt-1">{{ brand.values|join:", " }}</p></div>{% endif %}
+            {% if brand.personality %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Personality" %}</h3><p class="mt-1">{{ brand.personality|join:", " }}</p></div>{% endif %}
             {% if brand.audiences %}<div><h3 class="text-14 font-medium text-ink-muted">{% translate "Who we speak to" %}</h3><ul class="mt-1 space-y-2">{% for a in brand.audiences %}<li><span class="font-medium">{{ a.name }}</span>{% if a.description %}: {{ a.description }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
         </div>
     </section>
@@ -71,7 +71,7 @@
                     {% for logo in logos %}
                     <li class="border border-hairline rounded-panel p-4">
                         <div class="h-32 flex items-center justify-center bg-sunken rounded-control mb-3">{% if logo.preview %}<img src="{% url 'brand_portal:download' asset_id=logo.preview.id %}?inline=1" alt="{{ logo.title }} {{ logo.variant }}" class="max-h-28 max-w-[80%] object-contain" loading="lazy">{% endif %}</div>
-                        <p class="font-medium">{{ logo.title }}{% if logo.variant %} <span class="text-ink-muted font-normal">· {{ logo.variant }}</span>{% endif %}</p>
+                        <p class="font-medium">{{ logo.title }}{% if logo.variant %} <span class="text-ink-muted font-normal">{{ logo.variant }}</span>{% endif %}</p>
                         <ul class="flex flex-wrap gap-2 mt-2" aria-label="{% translate 'Download formats' %}">{% for f in logo.files %}<li><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{{ f.file_format }}<span class="sr-only"> {% translate "download" %}</span></a></li>{% endfor %}</ul>
                     </li>
                     {% endfor %}
@@ -112,7 +112,7 @@
         <h2 id="resources-title" class="section-title mb-3">{% translate "Templates, guidelines and examples" %}</h2>
         <ul class="panel divide-y divide-hairline">
             {% for f in resources %}
-            <li class="flex items-center justify-between gap-3 py-3"><span><span class="font-medium">{{ f.title }}</span> <span class="meta">· {{ f.get_kind_display }} · {{ f.size_label }}</span></span><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{% translate "Download" %}<span class="sr-only"> {{ f.title }}</span></a></li>
+            <li class="flex items-center justify-between gap-3 py-3"><span><span class="font-medium">{{ f.title }}</span> <span class="meta">{{ f.get_kind_display }}, {{ f.size_label }}</span></span><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{% translate "Download" %}<span class="sr-only"> {{ f.title }}</span></a></li>
             {% endfor %}
         </ul>
     </section>

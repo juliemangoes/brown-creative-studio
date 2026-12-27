@@ -2627,3 +2627,27 @@ msgstr "Puede revocar este acceso cuando quiera desde %(site)s."
 #: templates/oauth2_provider/authorize.html:48
 msgid "Something went wrong"
 msgstr "Algo salió mal"
+
+msgid "On hold"
+msgstr "En pausa"
+
+msgid "Show less"
+msgstr "Ver menos"
+
+msgid "Show more"
+msgstr "Ver más"
+
+msgid "Waiting for you"
+msgstr "Esperando su respuesta"
+
+msgid "Needs you"
+msgstr "Requiere su atención"
+
+msgid "Nothing is waiting for you."
+msgstr "No hay nada pendiente de su parte."
+
+msgid "See all"
+msgstr "Ver todo"
+
+msgid "Menu"
+msgstr "Menú"

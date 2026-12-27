@@ -48,7 +48,7 @@
                 {% for field in field_choices %}
                 <div>
                     <label class="block text-12 font-semibold text-ink-muted mb-1">{{ field }}</label>
-                    <select name="map_{{ field }}" class="form-input w-full text-12 py-1.5">
+                    <select name="map_{{ field }}" class="select w-full">
                         <option value="">- Skip -</option>
                         {% for header in headers %}
                         <option value="{{ forloop.counter0 }}">{{ header }}</option>

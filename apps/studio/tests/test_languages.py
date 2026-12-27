@@ -1,8 +1,11 @@
 """English and Spanish, chosen per person: the portal, emails, and the switcher."""
 
+from datetime import timedelta
+
 import pytest
 from django.core import mail
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.billing import services as billing
 from apps.clients.models import ClientProfile
@@ -32,11 +35,11 @@ def test_portal_follows_the_persons_choice(client, studio):
     ws = studio["restaurant"]
     _portal(client, studio["restaurant_client"], ws)
     english = client.get(reverse("client_portal:dashboard"))
-    assert "Welcome back" in english.content.decode() and english["Content-Language"] == "en"
+    assert "Needs you" in english.content.decode() and english["Content-Language"] == "en"
     client.post(reverse("studio:set_language"), {"language": "es", "next": reverse("client_portal:dashboard")})
     assert user_language(studio["restaurant_client"]) == "es"
     spanish = client.get(reverse("client_portal:dashboard")).content.decode()
-    assert "Bienvenido de nuevo" in spanish and '<html lang="es">' in spanish
+    assert "Requiere su atención" in spanish and '<html lang="es">' in spanish
     assert "Aprobaciones" in spanish and "Cerrar sesión" in spanish
 
 
@@ -47,9 +50,9 @@ def test_the_studios_portal_language_applies_until_the_client_chooses(client, st
     profile_for(ws)  # make sure the profile exists
     ClientProfile.objects.filter(workspace=ws).update(portal_language="es")
     _portal(client, studio["restaurant_client"], ws)
-    assert "Bienvenido de nuevo" in client.get(reverse("client_portal:dashboard")).content.decode()
+    assert "Requiere su atención" in client.get(reverse("client_portal:dashboard")).content.decode()
     set_language(studio["restaurant_client"], "en")
-    assert "Welcome back" in client.get(reverse("client_portal:dashboard")).content.decode()
+    assert "Needs you" in client.get(reverse("client_portal:dashboard")).content.decode()
 
 
 def test_billing_pages_and_emails_in_spanish(client, studio, django_capture_on_commit_callbacks):
@@ -77,3 +80,16 @@ def test_the_switcher_only_accepts_known_languages_and_safe_redirects(client, st
 def test_signed_out_pages_use_the_browser_language(client, db):
     response = client.get("/accounts/login/", HTTP_ACCEPT_LANGUAGE="es-GT,es;q=0.9")
     assert response["Content-Language"] == "es"
+
+
+def test_portal_home_says_what_is_waiting_and_other_pages_do_not_repeat_it(client, studio):
+    ws, owner = studio["restaurant"], studio["owner"]
+    _portal(client, studio["restaurant_client"], ws)
+    home = client.get(reverse("client_portal:dashboard")).content.decode()
+    assert "Nothing is waiting for you." in home
+    inv = billing.create_invoice(ws, owner, lines=[{"description": "Social media", "unit_price": 1800}])
+    inv = billing.send_invoice(inv, owner)
+    type(inv).objects.filter(pk=inv.pk).update(status="overdue", due_date=timezone.localdate() - timedelta(days=3))
+    home = client.get(reverse("client_portal:dashboard")).content.decode()
+    assert "Nothing is waiting for you." not in home and inv.number in home and "1,800.00" in home
+    assert inv.number not in client.get(reverse("client_portal:published")).content.decode()

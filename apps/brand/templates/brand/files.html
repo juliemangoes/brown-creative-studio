@@ -16,7 +16,7 @@
             {% for logo in logos %}
             <li class="border border-hairline rounded-panel p-4">
                 <div class="h-28 flex items-center justify-center bg-sunken rounded-control mb-3">{% if logo.preview %}<img src="{% url 'brand:file' workspace_id=workspace.id asset_id=logo.preview.id %}?inline=1" alt="{{ logo.title }} {{ logo.variant }}" class="max-h-24 max-w-[80%] object-contain" loading="lazy">{% else %}<span class="meta">No preview</span>{% endif %}</div>
-                <p class="text-14 font-medium">{{ logo.title }}{% if logo.variant %} <span class="text-ink-muted font-normal">· {{ logo.variant }}</span>{% endif %}</p>
+                <p class="text-14 font-medium">{{ logo.title }}{% if logo.variant %} <span class="text-ink-muted font-normal">{{ logo.variant }}</span>{% endif %}</p>
                 <ul class="flex flex-wrap gap-2 mt-2">{% for f in logo.files %}<li><a href="{% url 'brand:file' workspace_id=workspace.id asset_id=f.id %}" class="btn btn-quiet btn-sm">{{ f.file_format }}<span class="sr-only"> download, {{ f.size_label }}</span></a></li>{% endfor %}</ul>
                 <p class="meta mt-2">{% for f in logo.files|slice:":1" %}{% if f.client_visible %}Shared with the client{% else %}Studio only{% endif %}{% endfor %}</p>
             </li>

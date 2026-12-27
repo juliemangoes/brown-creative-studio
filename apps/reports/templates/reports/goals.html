@@ -9,8 +9,8 @@
             <ul class="divide-y divide-hairline">{% for g in progress %}
                 <li class="py-4">
                     <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-15 font-medium">{{ g.goal.name }}</span><span class="status status-{{ g.tone }}">{{ g.label }}</span></div>
-                    <p class="meta">{{ g.figure.metric|cut:"_"|title }} · {% if g.goal.platform == "all" %}All platforms{% else %}{{ g.goal.platform|title }}{% endif %} · {{ g.period.start|date:"j M" }} – {{ g.period.end|date:"j M Y" }}</p>
-                    <p class="text-14 tabular-nums mt-1">{% if g.actual is not None %}{{ g.actual|floatformat:"-2g" }}{% else %}–{% endif %} of {{ g.target|floatformat:"-2g" }}{% if g.pct is not None %} · {{ g.pct|floatformat:0 }}%{% endif %}</p>
+                    <p class="meta">{{ g.figure.metric|cut:"_"|title }}, {% if g.goal.platform == "all" %}All platforms{% else %}{{ g.goal.platform|title }}{% endif %}, {{ g.period.start|date:"j M" }} – {{ g.period.end|date:"j M Y" }}</p>
+                    <p class="text-14 tabular-nums mt-1">{% if g.actual is not None %}{{ g.actual|floatformat:"-2g" }}{% else %}–{% endif %} of {{ g.target|floatformat:"-2g" }}{% if g.pct is not None %}, {{ g.pct|floatformat:0 }}%{% endif %}</p>
                     <div class="meter mt-2" aria-hidden="true"{% if g.status == "met" %} data-tone="success"{% elif g.status == "behind" %} data-tone="warning"{% endif %}><span style="width: {% if g.pct %}{% if g.pct > 100 %}100{% else %}{{ g.pct|floatformat:0 }}{% endif %}{% else %}0{% endif %}%"></span></div>
                     {% if not g.figure.available %}<p class="text-13 text-ink-muted mt-1">{{ g.figure.missing }}</p>{% endif %}
                     {% if can_manage %}<form method="post" action="{% url 'reports:goal_toggle' workspace_id=workspace.id goal_id=g.goal.id %}" class="mt-2">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm">Stop tracking<span class="sr-only"> {{ g.goal.name }}</span></button></form>{% endif %}

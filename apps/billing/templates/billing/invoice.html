@@ -6,7 +6,7 @@
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ invoice.get_kind_display }} {{ invoice.number|default:"(draft)" }}</h1>
-            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=invoice %}<span class="meta">{{ invoice.get_purpose_display }}{% if invoice.viewed_at %} · viewed by the client {{ invoice.viewed_at|date:"j M, H:i" }}{% endif %}</span></div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=invoice %}<span class="meta">{{ invoice.get_purpose_display }}{% if invoice.viewed_at %}, viewed by the client {{ invoice.viewed_at|date:"j M, H:i" }}{% endif %}</span></div>
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{% url 'billing:invoice_pdf' workspace_id=workspace.id invoice_id=invoice.id %}" class="btn btn-secondary">PDF</a>
@@ -61,7 +61,7 @@
                     {% for p in payments %}
                     <li class="py-3 space-y-1">
                         <div class="flex items-center justify-between gap-2"><span class="font-medium tabular-nums">{{ p.currency }} {{ p.amount|floatformat:"2g" }}</span>{% include "billing/_status.html" with obj=p %}</div>
-                        <p class="meta">{{ p.get_method_display }} · {{ p.received_on|date:"j M Y" }}{% if p.reference %} · ref. {{ p.reference }}{% endif %}{% if p.provider == "mock" %} · test payment{% endif %}</p>
+                        <p class="meta">{{ p.get_method_display }}, {{ p.received_on|date:"j M Y" }}{% if p.reference %}, ref. {{ p.reference }}{% endif %}{% if p.provider == "mock" %}, test payment{% endif %}</p>
                         {% for proof in p.proofs.all %}<a href="{{ proof.signed_url }}" class="link text-13">Receipt ({{ proof.file_format|upper }}, {{ proof.size_label }})</a>{% endfor %}
                         {% if p.rejection_reason %}<p class="text-13 text-danger">{{ p.rejection_reason }}</p>{% endif %}
                         {% if can_manage and p.status == "pending" %}
@@ -106,7 +106,7 @@
             </section>
             {% endif %}
             {% if invoice.tax_document %}<p class="meta">Tax document: {{ invoice.tax_document.get_status_display }} {{ invoice.tax_document.official_number }}{% if invoice.tax_document.is_test %} (test, not valid for tax){% endif %}</p>{% endif %}
-            {% if credit_notes %}<section class="panel panel-body"><h2 class="section-title mb-2">Credit notes</h2><ul class="space-y-1">{% for cn in credit_notes %}<li><a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=cn.id %}" class="link">{{ cn.number|default:"Draft" }}</a> · {{ cn.currency }} {{ cn.total|floatformat:"2g" }} {% include "billing/_status.html" with obj=cn %}</li>{% endfor %}</ul></section>{% endif %}
+            {% if credit_notes %}<section class="panel panel-body"><h2 class="section-title mb-2">Credit notes</h2><ul class="space-y-1">{% for cn in credit_notes %}<li><a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=cn.id %}" class="link">{{ cn.number|default:"Draft" }}</a>, {{ cn.currency }} {{ cn.total|floatformat:"2g" }} {% include "billing/_status.html" with obj=cn %}</li>{% endfor %}</ul></section>{% endif %}
             {% if invoice.internal_notes and invoice.status != "draft" %}<section class="panel panel-body"><h2 class="section-title mb-1">Internal notes</h2><p class="text-14 whitespace-pre-line">{{ invoice.internal_notes }}</p></section>{% endif %}
         </aside>
     </div>

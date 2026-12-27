@@ -8,7 +8,7 @@
         <div class="mt-1 text-12 text-ink-muted">
             {{ video.channel_title }}
             {% if video.published_at %}
-            · {{ video.published_at|parse_iso_datetime|date:"M j, Y" }}
+           , {{ video.published_at|parse_iso_datetime|date:"M j, Y" }}
             {% endif %}
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-12 text-ink-muted">
@@ -157,7 +157,7 @@
                 <span id="bv-title-tooltip" role="tooltip" class="intel-tooltip" data-align="left">
                     Checks for niche-typical title conventions. The <strong>Niche</strong>
                     column is the share of niche videos that follow each
-                    convention, so "Has a number · Niche 16%" means 16% of
+                    convention, so "Has a number, Niche 16%" means 16% of
                     niche titles include a digit. The <strong>fits niche patterns</strong>
                     flag at the bottom is the model's holistic verdict.
                 </span>

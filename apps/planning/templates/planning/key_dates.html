@@ -10,7 +10,7 @@
             <ul class="divide-y divide-hairline">
                 {% for d in dates %}
                 <li class="py-3 flex items-center justify-between gap-3">
-                    <div><p class="text-14"><span class="tabular-nums font-medium">{{ d.date|date:"D j M Y" }}</span> · {{ d.title }}</p><p class="meta">{% if d.workspace %}{{ d.get_kind_display }} for {{ workspace.name }}{% else %}Public holiday, every client{% endif %}</p></div>
+                    <div><p class="text-14"><span class="tabular-nums font-medium">{{ d.date|date:"D j M Y" }}</span>, {{ d.title }}</p><p class="meta">{% if d.workspace %}{{ d.get_kind_display }} for {{ workspace.name }}{% else %}Public holiday, every client{% endif %}</p></div>
                     {% if can_plan and d.workspace %}<form method="post">{% csrf_token %}<input type="hidden" name="delete" value="{{ d.id }}"><button type="submit" class="btn btn-quiet btn-sm">Remove<span class="sr-only"> {{ d.title }}</span></button></form>{% endif %}
                 </li>
                 {% empty %}<li class="py-3 text-14 text-ink-muted">No key dates yet.</li>

@@ -12,18 +12,14 @@
     <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center px-4" style="background: var(--surface-1); font-family: var(--font-body);">
-    <div class="w-full max-w-sm text-center">
-        <div class="rounded-panel border p-8" style="background: var(--surface-0); border-color: var(--border); box-shadow: var(--shadow-lg);">
-            <!-- Icon -->
-            <div class="w-14 h-14 mx-auto rounded-panel flex items-center justify-center mb-5" style="background: var(--accent-soft);">
-                <svg class="w-7 h-7" style="color: var(--accent);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H2.25"/></svg>
-            </div>
-
-            <h1 class="text-16 font-bold tracking-tight mb-2" style="color: var(--text-primary); font-family: var(--font-display);">
+<body class="min-h-screen flex flex-col bg-surface text-ink">
+    <main class="auth-main flex-1">
+        <div class="auth-column">
+            <p class="wordmark">{{ SITE_NAME }}</p>
+            <h1 class="display-title">
                 {% blocktranslate with name=workspace.name %}Sign in to {{ name }}{% endblocktranslate %}
             </h1>
-            <p class="text-14 leading-relaxed mb-6" style="color: var(--text-secondary);">
+            <p class="text-16 text-ink-muted mt-3 mb-8">
                 {% blocktranslate with name=workspace.name %}Continue to review and approve scheduled posts for {{ name }}.{% endblocktranslate %}
             </p>
 
@@ -35,7 +31,7 @@
                 </button>
             </form>
         </div>
-    </div>
-{% include "about/_public_footer.html" %}
+    </main>
+    {% include "about/_public_footer.html" %}
 </body>
 </html>

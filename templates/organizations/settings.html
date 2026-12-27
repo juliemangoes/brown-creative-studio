@@ -32,8 +32,7 @@
                 <label for="timezone" class="block text-14 font-semibold mb-1" style="color: var(--text-primary);">Default timezone</label>
                 <p class="text-12 mb-2" style="color: var(--text-tertiary);">Used as the fallback for workspaces that don't set their own.</p>
                 <select id="timezone" name="timezone"
-                        class="input-focus w-full px-3 py-2 text-14 rounded-control outline-none transition-colors"
-                        style="border: 1px solid var(--border); color: var(--text-primary); background: var(--surface-0);">
+                        class="select w-full">
                     <optgroup label="Common">
                         {% for tz in common_timezones %}
                         <option value="{{ tz }}" {% if tz == organization.default_timezone %}selected{% endif %}>{{ tz }}</option>
@@ -160,8 +159,7 @@
             </div>
 
             <button type="button" @click="showDeleteModal = true"
-                    class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
-                    style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
+                    class="btn btn-danger-quiet shrink-0">
                 Delete organization
             </button>
         </div>

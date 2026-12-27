@@ -81,7 +81,7 @@ can_approve, display_timezone, and the parent Alpine scope (selectedPosts, diffO
                         hx-target="#diff-modal-body" hx-swap="innerHTML" @click="diffOpen = true"
                         class="link text-13">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 3v12"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6a3 3 0 003 3h6"/></svg>
-                    View changes <span class="text-ink-muted font-normal">· v{{ post.versions.all|length }}</span>
+                    View changes <span class="text-ink-muted font-normal">v{{ post.versions.all|length }}</span>
                 </button>
                 {% endif %}
             </div>

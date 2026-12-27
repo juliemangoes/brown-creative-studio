@@ -9,7 +9,7 @@
             <h1 class="page-title">{{ project.name }}</h1>
             <div class="flex flex-wrap items-center gap-2 mt-2">
                 {% status "project" project.status %}
-                <span class="meta">{{ project.get_kind_display }}{% if project.starts_on %} · {{ project.starts_on|date:"j M" }} to {{ project.due_on|date:"j M Y" }}{% endif %}{% if project.owner %} · owned by {{ project.owner.name|default:project.owner.email }}{% endif %}</span>
+                <span class="meta">{{ project.get_kind_display }}{% if project.starts_on %}, {{ project.starts_on|date:"j M" }} to {{ project.due_on|date:"j M Y" }}{% endif %}{% if project.owner %}, owned by {{ project.owner.name|default:project.owner.email }}{% endif %}</span>
             </div>
         </div>
         {% if can_manage %}
@@ -26,7 +26,7 @@
                 <li class="step" data-state="{% if m.is_done %}done{% elif m.is_overdue %}blocked{% elif forloop.first or milestones|length == 1 %}current{% endif %}">
                     <span class="step-marker" aria-hidden="true">{% if m.is_done %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
                     <div><a href="{% url 'projects:task' workspace_id=workspace.id task_id=m.id %}" class="step-title hover:underline">{{ m.title }}</a>
-                        <p class="step-meta">{% if m.is_done %}Done {{ m.completed_at|date:"j M" }}{% elif m.is_overdue %}Overdue · was due {{ m.due_on|date:"j M" }}{% elif m.due_on %}Due {{ m.due_on|date:"j M" }}{% endif %}</p></div>
+                        <p class="step-meta">{% if m.is_done %}Done {{ m.completed_at|date:"j M" }}{% elif m.is_overdue %}Overdue, was due {{ m.due_on|date:"j M" }}{% elif m.due_on %}Due {{ m.due_on|date:"j M" }}{% endif %}</p></div>
                 </li>
                 {% endfor %}
             </ol>

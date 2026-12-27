@@ -4,18 +4,18 @@
 {% block content %}
 <div class="w-full max-w-4xl">
     <header class="mb-6">
-        <p class="meta mb-1"><a href="{{ next }}" class="link">← {{ task.project.name }}</a> · {{ workspace.name }}</p>
+        <p class="meta mb-1"><a href="{{ next }}" class="link">← {{ task.project.name }}</a>, {{ workspace.name }}</p>
         <h1 class="page-title">{% if task.is_milestone %}<span class="text-accent" aria-hidden="true">◆ </span><span class="sr-only">Milestone: </span>{% endif %}{{ task.title }}</h1>
         <div class="flex flex-wrap items-center gap-2 mt-2">
             {% status "task" task.status %}
-            <span class="meta">{% if task.assignee %}{{ task.assignee.name|default:task.assignee.email }}{% else %}Not assigned{% endif %}{% if task.due_on %} · {% if task.is_overdue %}<span class="text-danger font-medium">overdue, was due {{ task.due_on|date:"D j M" }}</span>{% else %}due {{ task.due_on|date:"D j M" }}{% endif %}{% endif %}{% if task.starts_on %} · starts {{ task.starts_on|date:"j M" }}{% endif %}</span>
+            <span class="meta">{% if task.assignee %}{{ task.assignee.name|default:task.assignee.email }}{% else %}Not assigned{% endif %}{% if task.due_on %}, {% if task.is_overdue %}<span class="text-danger font-medium">overdue, was due {{ task.due_on|date:"D j M" }}</span>{% else %}due {{ task.due_on|date:"D j M" }}{% endif %}{% endif %}{% if task.starts_on %}, starts {{ task.starts_on|date:"j M" }}{% endif %}</span>
         </div>
     </header>
 
     {% if blocked_by %}
     <div class="panel panel-body mb-6" role="note" style="border-color: var(--warning);">
         <p class="text-14 font-medium">Waiting on {{ blocked_by|length }} task{{ blocked_by|length|pluralize }}</p>
-        <ul class="mt-1 text-14">{% for dep in blocked_by %}<li><a href="{% url 'projects:task' workspace_id=workspace.id task_id=dep.id %}" class="link">{{ dep.title }}</a> <span class="meta">· {{ dep.get_status_display|lower }}{% if dep.due_on %}, due {{ dep.due_on|date:"j M" }}{% endif %}</span></li>{% endfor %}</ul>
+        <ul class="mt-1 text-14">{% for dep in blocked_by %}<li><a href="{% url 'projects:task' workspace_id=workspace.id task_id=dep.id %}" class="link">{{ dep.title }}</a> <span class="meta">{{ dep.get_status_display|lower }}{% if dep.due_on %}, due {{ dep.due_on|date:"j M" }}{% endif %}</span></li>{% endfor %}</ul>
     </div>
     {% endif %}
 
@@ -61,7 +61,7 @@
                 <div class="space-y-4">
                     {% for comment in task.comments.all %}
                     <div class="flex gap-3"><span class="avatar" aria-hidden="true">{{ comment.author.name|default:comment.author.email|default:"?"|make_list|first|upper }}</span>
-                        <div><p class="text-14"><span class="font-medium">{{ comment.author.name|default:comment.author.email|default:"Removed user" }}</span> <span class="meta">· {{ comment.created_at|date:"j M, H:i" }}</span></p><p class="text-14 mt-0.5 whitespace-pre-line">{{ comment.body }}</p></div></div>
+                        <div><p class="text-14"><span class="font-medium">{{ comment.author.name|default:comment.author.email|default:"Removed user" }}</span> <span class="meta">{{ comment.created_at|date:"j M, H:i" }}</span></p><p class="text-14 mt-0.5 whitespace-pre-line">{{ comment.body }}</p></div></div>
                     {% empty %}<p class="text-14 text-ink-muted">No comments yet.</p>
                     {% endfor %}
                 </div>

@@ -8,7 +8,7 @@
             <article class="task-card" data-task-url="{% url 'projects:task_status' workspace_id=task.workspace_id task_id=task.id %}"{% if task.workspace_id in scope.can_manage or task.assignee_id == request.user.id %} draggable="true" data-movable{% endif %}>
                 {% if show_client %}<p class="meta">{{ task.workspace.name }}</p>{% endif %}
                 <p class="text-14">{% include "projects/_task_title.html" %}</p>
-                <p class="meta mt-1">{% if task.due_on %}{% if task.is_overdue %}<span class="text-danger font-medium">Overdue · {{ task.due_on|date:"j M" }}</span>{% else %}Due {{ task.due_on|date:"j M" }}{% endif %}{% else %}No date{% endif %}{% if task.assignee %} · {{ task.assignee.name|default:task.assignee.email }}{% endif %}{% if task.checklist_total %} · {{ task.checklist_done }}/{{ task.checklist_total }}{% endif %}</p>
+                <p class="meta mt-1">{% if task.due_on %}{% if task.is_overdue %}<span class="text-danger font-medium">Overdue, {{ task.due_on|date:"j M" }}</span>{% else %}Due {{ task.due_on|date:"j M" }}{% endif %}{% else %}No date{% endif %}{% if task.assignee %}, {{ task.assignee.name|default:task.assignee.email }}{% endif %}{% if task.checklist_total %}, {{ task.checklist_done }}/{{ task.checklist_total }}{% endif %}</p>
                 {% if task.workspace_id in scope.can_manage or task.assignee_id == request.user.id %}
                 <form method="post" action="{% url 'projects:task_status' workspace_id=task.workspace_id task_id=task.id %}" class="mt-2 flex items-center gap-2" data-board-fallback>
                     {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">

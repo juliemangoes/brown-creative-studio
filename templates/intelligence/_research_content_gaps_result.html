@@ -184,9 +184,9 @@
                         <div class="font-medium text-ink truncate">{{ c.title }}</div>
                         <div class="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-ink-muted tabular-nums">
                             <span class="truncate">{{ c.channel_title }}</span>
-                            {% if c.subscriber_count %}<span>· {{ c.subscriber_count|humanize_count }} subs</span>{% endif %}
-                            {% if c.view_count is not None %}<span>· {{ c.view_count|humanize_count }} views</span>{% endif %}
-                            {% if c.age_days is not None %}<span>· {{ c.age_days }}d old</span>{% endif %}
+                            {% if c.subscriber_count %}<span>{{ c.subscriber_count|humanize_count }} subs</span>{% endif %}
+                            {% if c.view_count is not None %}<span>{{ c.view_count|humanize_count }} views</span>{% endif %}
+                            {% if c.age_days is not None %}<span>{{ c.age_days }}d old</span>{% endif %}
                         </div>
                     </li>
                     {% endfor %}

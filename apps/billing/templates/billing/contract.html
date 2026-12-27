@@ -17,7 +17,7 @@
 
     {% if contract.status == "signed" %}
     <section class="alert-success mb-6" role="status"><p class="font-semibold">Signed by {{ contract.signer_name }} on {{ contract.signed_at|date:"j M Y, H:i" }}</p>
-        <p class="text-13 mt-1">{{ contract.signer_email }}{% if contract.signer_ip %} · from {{ contract.signer_ip }}{% endif %} · {% if contract.provider == "builtin" %}typed signature in the portal{% else %}{{ contract.provider }} {{ contract.provider_reference }}{% if contract.provider == "mock" %} (test){% endif %}{% endif %}</p>
+        <p class="text-13 mt-1">{{ contract.signer_email }}{% if contract.signer_ip %}, from {{ contract.signer_ip }}{% endif %}, {% if contract.provider == "builtin" %}typed signature in the portal{% else %}{{ contract.provider }} {{ contract.provider_reference }}{% if contract.provider == "mock" %} (test){% endif %}{% endif %}</p>
         <p class="text-13 mt-1 tabular-nums break-all">SHA-256 {{ contract.document_hash }}</p></section>
     {% endif %}
 

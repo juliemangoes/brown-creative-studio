@@ -1,5 +1,5 @@
 <tr>
-    <td><a href="{% url 'brand:file' workspace_id=workspace.id asset_id=asset.id %}" class="link">{{ asset.title }}{% if asset.variant %} · {{ asset.variant }}{% endif %}</a><span class="block meta">{{ asset.original_name }} · {{ asset.size_label }}</span></td>
+    <td><a href="{% url 'brand:file' workspace_id=workspace.id asset_id=asset.id %}" class="link">{{ asset.title }}{% if asset.variant %}, {{ asset.variant }}{% endif %}</a><span class="block meta">{{ asset.original_name }}, {{ asset.size_label }}</span></td>
     <td class="text-14">{{ asset.get_kind_display }} <span class="text-ink-muted">{{ asset.file_format }}</span>{% if asset.stage %}<span class="block meta">For {{ asset.stage.get_key_display }}</span>{% endif %}</td>
     <td class="text-14">{% if asset.source == "client" %}Client{% else %}Studio{% endif %}<span class="block meta">{{ asset.created_at|date:"j M Y" }}</span></td>
     <td>{% if asset.scan_status == "clean" %}<span class="status status-success">Clean</span>{% else %}<span class="status status-neutral">Not scanned</span>{% endif %}</td>

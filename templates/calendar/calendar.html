@@ -5,7 +5,7 @@
 
 {% block page_header %}
 <div class="gutter flex flex-wrap items-center justify-between gap-3 mb-4">
-    <h1 class="page-title">Calendar</h1>
+    <h1 class="page-title">{% if request.GET.tab == "approvals" %}Approvals{% else %}Calendar{% endif %}</h1>
 
     <div class="flex items-center gap-3">
         <!-- List / Calendar toggle -->
@@ -58,14 +58,14 @@
     .post-chip {
         --tone: var(--control-border);
         display: flex; align-items: center; gap: 6px;
-        padding: 3px 4px 3px 0; border-radius: 4px;
+        padding: 3px 4px 3px 0; border-radius: var(--radius-control);
         font-size: 0.8125rem; font-weight: 500; line-height: 1.125rem;
         color: var(--text-primary);
         cursor: pointer; text-decoration: none;
         max-width: 100%; overflow: hidden;
         transition: background-color 120ms ease;
     }
-    .post-chip::before { content: ""; width: 3px; align-self: stretch; min-height: 1.125rem; border-radius: 1px; background: var(--tone); flex-shrink: 0; }
+    .post-chip::before { content: ""; width: 3px; align-self: stretch; min-height: 1.125rem; background: var(--tone); flex-shrink: 0; }
     .post-chip:hover { background: var(--sunken); }
     .post-chip .chip-dot { display: none; }
     .post-chip.status-draft, .cal-key.status-draft { --tone: var(--control-border); }
@@ -282,6 +282,10 @@
         display: inline-flex; align-items: center; justify-content: center;
         opacity: 0; transition: opacity 120ms ease, background 120ms ease;
     }
+    /* Takes no room in a chip until it is needed. */
+    .post-chip .cal-select-box:not(.is-checked) { display: none; }
+    .post-chip:hover .cal-select-box, .post-chip:focus-within .cal-select-box,
+    body.has-selection .post-chip .cal-select-box { display: inline-flex; }
     .post-chip:hover .cal-select-box,
     .cal-select-box.is-checked,
     body.has-selection .cal-select-box { opacity: 1; }

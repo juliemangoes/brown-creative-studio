@@ -62,7 +62,7 @@ def set_stage(plan: ContentPlan, stage: str, actor=None, *, note: str = "") -> b
 
 
 def combined_label(platform_post=None, *, post=None, plan=None, status=None) -> str:
-    """One label for the calendar: production stage and editorial status, e.g. "Shot needed · Draft"."""
+    """One label for the calendar: production stage and editorial status, e.g. "Shot needed, Draft"."""
     if platform_post is not None:
         post = post or platform_post.post
         status = status or platform_post.status
@@ -71,7 +71,7 @@ def combined_label(platform_post=None, *, post=None, plan=None, status=None) -> 
         plan = ContentPlan.objects.filter(post_id=post.pk).only("stage").first()
     if plan is None or status in STAGE_HIDDEN_STATUSES:
         return status_label
-    return f"{plan.get_stage_display()} · {status_label}"
+    return f"{plan.get_stage_display()}, {status_label}"
 
 
 def _target_datetime(workspace, day: date):

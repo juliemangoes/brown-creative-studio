@@ -7,7 +7,7 @@
         <div class="min-w-0">
             <p class="mb-2"><a href="{% url 'publishing:client' workspace_id=workspace.id %}" class="link">Publishing</a></p>
             <h1 class="page-title">Post on {{ pp.social_account.get_platform_display }} by hand</h1>
-            <p class="text-14 text-ink-muted mt-1">{{ pp.post.title|default:"Untitled post" }} · {{ pp.social_account.account_name }}{% if pp.social_account.account_handle %} (@{{ pp.social_account.account_handle }}){% endif %}</p>
+            <p class="text-14 text-ink-muted mt-1">{{ pp.post.title|default:"Untitled post" }}, {{ pp.social_account.account_name }}{% if pp.social_account.account_handle %} (@{{ pp.social_account.account_handle }}){% endif %}</p>
         </div>
         {% status "post" pp.status %}
     </header>

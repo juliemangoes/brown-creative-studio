@@ -31,7 +31,7 @@
                   hx-target="this" hx-swap="beforebegin"
                   class="flex items-center gap-3">
                 <input type="hidden" name="social_account_id" value="{{ account.id }}">
-                <select name="day_of_week" class="text-14 px-3 py-2 rounded-control border border-hairline outline-none focus:border-accent">
+                <select name="day_of_week" class="select">
                     {% for value, label in day_choices %}
                     <option value="{{ value }}">{{ label }}</option>
                     {% endfor %}

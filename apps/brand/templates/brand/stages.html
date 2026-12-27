@@ -23,7 +23,7 @@
         <li class="panel" x-data="{ open: false }">
             <div class="panel-body flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">
-                    <p class="meta">Stage {{ forloop.counter }}{% if stage.project %} · <a href="{% url 'projects:project' workspace_id=workspace.id project_id=stage.project_id %}" class="link">{{ stage.project.name }}</a>{% endif %}{% if stage.milestone %} · due {{ stage.milestone.due_on|date:"j M" }}{% endif %}</p>
+                    <p class="meta">Stage {{ forloop.counter }}{% if stage.project %}, <a href="{% url 'projects:project' workspace_id=workspace.id project_id=stage.project_id %}" class="link">{{ stage.project.name }}</a>{% endif %}{% if stage.milestone %}, due {{ stage.milestone.due_on|date:"j M" }}{% endif %}</p>
                     <h2 class="text-16 font-semibold">{{ stage.get_key_display }}</h2>
                     {% if stage.status == "signed_off" %}<p class="meta mt-1">Signed off by {{ stage.signed_off_by.name|default:stage.signed_off_by.email }} on {{ stage.signed_off_at|date:"j M Y, H:i" }}{% if stage.client_comment %}: “{{ stage.client_comment }}”{% endif %}</p>
                     {% elif stage.status == "awaiting_signoff" %}<p class="meta mt-1">Sent {{ stage.sent_at|date:"j M, H:i" }}. Waiting for the client.</p>

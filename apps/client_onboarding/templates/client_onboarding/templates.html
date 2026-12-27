@@ -8,7 +8,7 @@
         <li class="panel panel-body flex flex-col">
             <p class="meta">{% if template.service_kind %}{% for k, v in service_names.items %}{% if k == template.service_kind %}{{ v }}{% endif %}{% endfor %}{% else %}Every client{% endif %}</p>
             <h2 class="text-16 font-semibold mt-1">{{ template.name }}</h2>
-            <p class="meta mt-2 tabular-nums">{{ template.questions|length }} questions{% if template.steps %} · {{ template.steps|length }} steps{% endif %}{% if template.reminder_days %} · reminders after {{ template.reminder_days|join:", " }} days{% endif %}</p>
+            <p class="meta mt-2 tabular-nums">{{ template.questions|length }} questions{% if template.steps %}, {{ template.steps|length }} steps{% endif %}{% if template.reminder_days %}, reminders after {{ template.reminder_days|join:", " }} days{% endif %}</p>
             {% if can_edit %}<a href="{% url 'client_onboarding:template_edit' template_id=template.id %}" class="btn btn-secondary btn-sm mt-3 self-start">Edit<span class="sr-only"> {{ template.name }}</span></a>{% endif %}
         </li>
         {% endfor %}

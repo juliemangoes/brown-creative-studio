@@ -15,8 +15,7 @@
                 {{ wd.workspace.name }}
             </label>
             <select name="ws_role_{{ wd.workspace.id }}"
-                    class="text-12 px-2 py-1 rounded-control border outline-none"
-                    style="border-color: var(--border); background: var(--surface-0); color: var(--text-primary);">
+                    class="select">
                 {% for value, label in workspace_role_choices %}
                 <option value="{{ value }}" {% if value == wd.current_role %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}

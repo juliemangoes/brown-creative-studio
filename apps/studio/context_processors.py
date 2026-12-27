@@ -52,9 +52,7 @@ def shell(request):
     primary = items(PRIMARY)
     secondary = items(SECONDARY)
     by_key = {row["key"]: row for row in primary + secondary}
-    groups = [
-        {"label": label, "items": [by_key[key] for key in keys if key in by_key]} for label, keys in RAIL_GROUPS
-    ]
+    groups = [{"label": label, "items": [by_key[key] for key in keys if key in by_key]} for label, keys in RAIL_GROUPS]
 
     # Client switcher: the same section for another client where that makes sense.
     current_section = next((s for s in PRIMARY + SECONDARY if s.key == current), None)
