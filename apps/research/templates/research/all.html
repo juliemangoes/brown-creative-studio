@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Research · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
-    {% include "ds/_page_header.html" with title="Research" description="This week's brief for each client: what is working for them, in their niche, and what is emerging." %}
+<div class="w-full max-w-6xl">
+    {% include "ds/_page_header.html" with title="Research" %}
     <ul class="space-y-3">{% for row in rows %}
         <li class="panel panel-body flex flex-wrap items-center justify-between gap-3">
             <div class="min-w-0"><a href="{% url 'research:index' workspace_id=row.workspace.id %}" class="text-16 font-medium link">{{ row.workspace.name }}</a>

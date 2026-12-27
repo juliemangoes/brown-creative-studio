@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Shoots · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
-    {% include "ds/_page_header.html" with title="Shoots" description="Every content day across clients. Double-booked people, equipment or locations are flagged." %}
+<div class="w-full max-w-6xl">
+    {% include "ds/_page_header.html" with title="Shoots" %}
     {% if rows %}
     <ol class="space-y-3">
         {% for shoot, issues in rows %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Approval rule · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "clients/_header.html" %}
     <form method="post" class="panel panel-body space-y-6 max-w-3xl">
         {% csrf_token %}
@@ -13,7 +13,7 @@
             <label class="flex items-center gap-2 text-14 mt-1"><input type="radio" name="mode" value="required_internal_and_client" class="checkbox"{% if workspace.approval_workflow_mode == "required_internal_and_client" %} checked{% endif %}{% if not can_manage %} disabled{% endif %}> The studio, then the client</label>
             <label class="flex items-center gap-2 text-14 mt-1"><input type="radio" name="mode" value="required_internal" class="checkbox"{% if workspace.approval_workflow_mode == "required_internal" %} checked{% endif %}{% if not can_manage %} disabled{% endif %}> The studio only</label>
         </fieldset>
-        <div class="grid sm:grid-cols-2 gap-6">
+        <div class="grid sm:grid-cols-2 gap-x-12 gap-y-10">
             <fieldset class="field"><legend class="label">Studio reviewers</legend>
                 <p class="meta mb-1">Leave all unticked to let anyone with approval rights review.</p>
                 {% for u in staff %}<label class="flex items-center gap-2 text-14"><input type="checkbox" name="internal_approvers" value="{{ u.pk }}" class="checkbox"{% if u.pk in chosen_staff %} checked{% endif %}{% if not can_manage %} disabled{% endif %}> {{ u.name|default:u.email }}</label>{% empty %}<p class="text-14 text-ink-muted">Nobody with approval rights yet.</p>{% endfor %}

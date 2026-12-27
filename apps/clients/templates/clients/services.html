@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Services · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full max-w-6xl" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
         <section class="panel lg:col-span-2" aria-labelledby="services-title">
             <div class="panel-header">
                 <h2 id="services-title" class="section-title">Services</h2>
@@ -46,7 +46,7 @@
             </dl>
             {% if retainer.scope_notes %}<p class="text-14 text-ink-muted mt-4 whitespace-pre-line">{{ retainer.scope_notes }}</p>{% endif %}
             {% else %}
-            <p class="text-14 text-ink-muted">No retainer. The content runway on Today assumes 12 posts a month until one is set.</p>
+            <p class="text-14 text-ink-muted">No retainer. Without one, there is no monthly target to plan against.</p>
             {% endif %}
         </section>
     </div>

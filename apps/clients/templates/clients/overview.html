@@ -2,16 +2,16 @@
 {% load ds %}
 {% block title %}{{ workspace.name }} · Clients · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ editing: {% if profile_form.errors %}true{% else %}false{% endif %} }">
+<div class="w-full max-w-6xl" x-data="{ editing: {% if profile_form.errors %}true{% else %}false{% endif %} }">
     {% include "clients/_header.html" %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             <section class="panel" aria-labelledby="health-title">
                 <div class="panel-header"><h2 id="health-title" class="section-title">Health</h2><span class="status status-{{ health.tone }}">{{ health.label }}</span></div>
                 <ul class="divide-y divide-hairline">
                     {% for signal in health.signals %}
-                    <li class="flex items-start justify-between gap-4 px-5 py-4">
+                    <li class="flex items-start justify-between gap-4 py-4">
                         <div class="min-w-0">
                             <p class="text-14 font-medium text-ink">{{ signal.label }}</p>
                             <p class="text-14 text-ink-muted mt-0.5">{{ signal.detail }}</p>
@@ -30,7 +30,7 @@
                 {% if upcoming %}
                 <ul class="divide-y divide-hairline">
                     {% for item in upcoming %}
-                    <li class="flex items-center justify-between gap-4 px-5 py-3">
+                    <li class="flex items-center justify-between gap-4 py-3">
                         <div class="min-w-0">
                             <a href="{{ item.edit_url }}" class="text-14 font-medium text-ink hover:underline truncate block">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a>
                             <p class="meta">{{ item.platforms|join:", " }} · {{ item.due|date:"D j M, H:i" }}</p>
@@ -49,7 +49,7 @@
                 {% if accounts %}
                 <ul class="divide-y divide-hairline">
                     {% for account in accounts %}
-                    <li class="flex items-center justify-between gap-4 px-5 py-3">
+                    <li class="flex items-center justify-between gap-4 py-3">
                         <span class="text-14"><span class="font-medium">{{ account.account_name }}</span> <span class="text-ink-muted">· {{ account.get_platform_display }}</span></span>
                         {% if account.connection_status == "connected" %}<span class="status status-success">Connected</span>{% else %}<span class="status status-danger">Reconnect needed</span>{% endif %}
                     </li>
@@ -61,7 +61,7 @@
             </section>
         </div>
 
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-10 min-w-0">
             <section class="panel panel-body" aria-labelledby="retainer-title">
                 <h2 id="retainer-title" class="section-title mb-3">This month</h2>
                 {% if retainer %}
@@ -111,7 +111,7 @@
                     <div><dt class="text-13 text-ink-muted">Portal language</dt><dd>{{ profile.get_portal_language_display }}</dd></div>
                     <div><dt class="text-13 text-ink-muted">Billing currency</dt><dd>{{ profile.currency }}</dd></div>
                     {% if profile.started_on %}<div><dt class="text-13 text-ink-muted">Client since</dt><dd>{{ profile.started_on|date:"j M Y" }}</dd></div>{% endif %}
-                    {% if profile.internal_notes %}<div><dt class="text-13 text-ink-muted">Internal notes <span class="status status-neutral">Internal</span></dt><dd class="whitespace-pre-line">{{ profile.internal_notes }}</dd></div>{% endif %}
+                    {% if profile.internal_notes %}<div><dt class="text-13 text-ink-muted">Internal notes <span class="tag">Internal</span></dt><dd class="whitespace-pre-line">{{ profile.internal_notes }}</dd></div>{% endif %}
                 </dl>
             </section>
         </aside>

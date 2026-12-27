@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% load ds %}
 {% block title %}{{ report.title }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "reports/_nav.html" with title=report.title nav="reports" %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10 items-start">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             {% if report.is_editable and can_manage %}
             <form method="post" class="panel" aria-labelledby="edit-title">
                 {% csrf_token %}
@@ -24,19 +24,19 @@
                     <fieldset class="field"><legend class="label">Posts to feature</legend><p class="meta mb-2">Leave all unticked to show the top posts by the metric above.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-64 overflow-y-auto">{% for p in candidates %}<label class="flex items-start gap-2 text-14"><input type="checkbox" name="highlights" value="{{ p.id }}" class="checkbox mt-1"{% if p.id in report.highlights %} checked{% endif %}><span>{{ p.title|truncatechars:60 }} <span class="meta">{{ p.platform|title }}</span></span></label>{% endfor %}</div></fieldset>
                     {% endif %}
-                    <div class="field rounded-control border border-dashed border-hairline-strong p-3"><label for="notes" class="label">Internal notes <span class="status status-neutral ml-1">Studio only</span></label><textarea id="notes" name="internal_notes" class="textarea" rows="3">{{ report.internal_notes }}</textarea><p class="meta">Never shown to the client: not in the portal, the link or the PDF.</p></div>
+                    <div class="field rounded-control border border-dashed border-hairline-strong p-3"><label for="notes" class="label">Internal notes <span class="tag ml-1">Studio only</span></label><textarea id="notes" name="internal_notes" class="textarea" rows="3">{{ report.internal_notes }}</textarea><p class="meta">Never shown to the client: not in the portal, the link or the PDF.</p></div>
                 </div>
-                <div class="px-5 pb-5 flex flex-wrap gap-2"><button type="submit" class="btn btn-primary">Save</button><button type="submit" formaction="{% url 'reports:action' workspace_id=workspace.id report_id=report.id action='refresh' %}" class="btn btn-secondary">Update the figures</button></div>
+                <div class="pb-5 flex flex-wrap gap-2"><button type="submit" class="btn btn-primary">Save</button><button type="submit" formaction="{% url 'reports:action' workspace_id=workspace.id report_id=report.id action='refresh' %}" class="btn btn-secondary">Update the figures</button></div>
             </form>
             {% elif report.internal_notes %}
-            <section class="panel panel-body"><h2 class="section-title mb-1">Internal notes <span class="status status-neutral ml-1">Studio only</span></h2><p class="text-14 whitespace-pre-line">{{ report.internal_notes }}</p></section>
+            <section class="panel panel-body"><h2 class="section-title mb-1">Internal notes <span class="tag ml-1">Studio only</span></h2><p class="text-14 whitespace-pre-line">{{ report.internal_notes }}</p></section>
             {% endif %}
             <section aria-labelledby="preview-title">
                 <h2 id="preview-title" class="meta uppercase tracking-wide mb-3">What the client sees</h2>
                 <div class="panel panel-body">{% include "reports/_report_body.html" %}</div>
             </section>
         </div>
-        <aside class="space-y-6 min-w-0 lg:sticky lg:top-6">
+        <aside class="space-y-10 min-w-0 lg:sticky lg:top-6">
             <section class="panel panel-body space-y-3" aria-labelledby="status-title">
                 <div class="flex items-center justify-between gap-2"><h2 id="status-title" class="section-title">Status</h2>{% status "report" report.status %}</div>
                 <ol class="text-13 space-y-1">

@@ -309,14 +309,34 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
 
     today = today or timezone.localdate()
     found: list[Warning] = []
+    empty: list[Week] = []  # a run of weeks with nothing at all reads as one gap, not one line per week
+
+    def close_gap() -> None:
+        if not empty:
+            return
+        first, last = empty[0].start, empty[-1].end
+        text = (
+            f"Week of {first:%-d %b}: nothing planned."
+            if len(empty) == 1
+            else f"Nothing planned from {first:%-d %b} to {last:%-d %b} ({len(empty)} weeks)."
+        )
+        found.append(Warning("warning", text))
+        empty.clear()
+
     for wk in weeks:
-        if wk.short and wk.start >= week_start(today):
+        if not (wk.short and wk.start >= week_start(today)):
+            close_gap()
+        elif not wk.items:
+            empty.append(wk)
+        else:
+            close_gap()
             found.append(
                 Warning(
                     "warning",
                     f"Week of {wk.start:%-d %b}: {len(wk.items)} of about {round(wk.expected)} posts planned.",
                 )
             )
+    close_gap()
     horizon = [i for wk in weeks for i in wk.items if today <= i.day <= today + timedelta(days=30)]
     if len(horizon) >= 4:
         for name, counter in (
@@ -352,7 +372,7 @@ def planning_warnings(workspace, weeks: list[Week], today: date | None = None) -
                 )
             )
     found.extend(rights_warnings(horizon))
-    return found
+    return sorted(found, key=lambda w: w.tone != "danger")  # what is due now comes first
 
 
 def rights_warnings(items) -> list[Warning]:

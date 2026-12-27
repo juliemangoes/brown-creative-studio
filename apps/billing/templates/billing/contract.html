@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ contract.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-4xl mx-auto" x-data="{ voiding: false }">
+<div class="w-full max-w-4xl" x-data="{ voiding: false }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-            <p class="meta mb-1"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Billing</a></p>
+            <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ contract.title }}</h1>
             <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=contract %}{% if contract.proposal %}<span class="meta">From <a href="{% url 'billing:proposal' workspace_id=workspace.id proposal_id=contract.proposal_id %}" class="link">{{ contract.proposal.number }}</a></span>{% endif %}</div>
         </div>

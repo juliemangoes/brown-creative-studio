@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Onboarding templates · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "ds/_page_header.html" with title="Onboarding templates" description="What onboarding asks for each service. A client with several services gets one flow: the “Every client” welcome, timeline and reminders, plus each service's steps and questions." %}
     <ul class="grid sm:grid-cols-2 gap-4">
         {% for template in templates %}

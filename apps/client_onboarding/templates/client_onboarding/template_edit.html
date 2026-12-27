@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ template.name }} · Onboarding templates · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-5xl mx-auto">
+<div class="w-full max-w-5xl">
     <p class="meta mb-1"><a href="{% url 'client_onboarding:templates' %}" class="link">← Onboarding templates</a></p>
     <h1 class="page-title mb-6">{{ template.name }}</h1>
     {% if errors %}<div class="state state-error mb-6" role="alert"><p class="state-title">Check the template</p><p class="state-body">{{ errors|join:" " }}</p></div>{% endif %}

@@ -2,7 +2,7 @@
 
 from django.urls import NoReverseMatch, reverse
 
-from apps.studio.navigation import PRIMARY, SECONDARY, active_key, is_installed, section_url
+from apps.studio.navigation import PRIMARY, RAIL_GROUPS, SECONDARY, active_key, is_installed, section_url
 
 
 def _is_client_scope(request) -> bool:
@@ -51,6 +51,10 @@ def shell(request):
 
     primary = items(PRIMARY)
     secondary = items(SECONDARY)
+    by_key = {row["key"]: row for row in primary + secondary}
+    groups = [
+        {"label": label, "items": [by_key[key] for key in keys if key in by_key]} for label, keys in RAIL_GROUPS
+    ]
 
     # Client switcher: the same section for another client where that makes sense.
     current_section = next((s for s in PRIMARY + SECONDARY if s.key == current), None)
@@ -111,8 +115,7 @@ def shell(request):
             commands.append({"group": "Account", "label": label, "url": url})
 
     return {
-        "shell_primary": primary,
-        "shell_secondary": secondary,
+        "shell_groups": [group for group in groups if group["items"]],
         "shell_clients": clients,
         "shell_current_client": workspace,
         "shell_all_clients_url": all_clients_url,

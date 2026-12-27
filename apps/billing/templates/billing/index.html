@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% load billing %}
 {% block title %}Billing · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div><h1 class="page-title">Billing</h1><p class="text-ink-muted mt-1">Money across every client, in {{ base_currency }}. Other currencies are converted at the rate stored on each invoice.</p></div>
+        <div><h1 class="page-title">Billing</h1><p class="text-ink-muted mt-1">In {{ base_currency }}. Other currencies use the rate stored on each invoice.</p></div>
         <div class="flex gap-2"><a href="{% url 'billing:catalog' %}" class="btn btn-secondary">Catalog</a><a href="{% url 'billing:settings' %}" class="btn btn-secondary">Settings</a></div>
     </header>
 
@@ -17,7 +17,7 @@
     {% if pending %}
     <section class="panel mb-6" aria-labelledby="pending-title">
         <div class="panel-header"><h2 id="pending-title" class="section-title">Payments to confirm</h2></div>
-        <ul class="divide-y divide-hairline">{% for p in pending %}<li class="px-5 py-3 flex items-center justify-between gap-3"><div><a href="{% url 'billing:invoice' workspace_id=p.workspace_id invoice_id=p.invoice_id %}" class="link font-medium">{{ p.invoice.number }}</a><p class="meta">{{ p.workspace.name }} · {{ p.currency }} {{ p.amount }} · uploaded {{ p.created_at|timesince }} ago</p></div>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}</ul>
+        <ul class="divide-y divide-hairline">{% for p in pending %}<li class="py-3 flex items-center justify-between gap-3"><div><a href="{% url 'billing:invoice' workspace_id=p.workspace_id invoice_id=p.invoice_id %}" class="link font-medium">{{ p.invoice.number }}</a><p class="meta">{{ p.workspace.name }} · {{ p.currency }} {{ p.amount }} · uploaded {{ p.created_at|timesince }} ago</p></div>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}</ul>
     </section>
     {% endif %}
 
@@ -36,14 +36,14 @@
         </div>
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
         <section class="panel" aria-labelledby="by-client"><div class="panel-header"><h2 id="by-client" class="section-title">Invoiced this year, by client</h2></div>
-            <ul class="divide-y divide-hairline">{% for name, amount in summary.by_client %}<li class="px-5 py-2.5 flex justify-between gap-3"><span>{{ name }}</span><span class="tabular-nums">{{ amount|floatformat:"2g" }}</span></li>{% empty %}<li class="px-5 py-3 text-ink-muted">Nothing invoiced yet this year.</li>{% endfor %}</ul></section>
+            <ul class="divide-y divide-hairline">{% for name, amount in summary.by_client %}<li class="py-2.5 flex justify-between gap-3"><span>{{ name }}</span><span class="tabular-nums">{{ amount|floatformat:"2g" }}</span></li>{% empty %}<li class="py-3 text-ink-muted">Nothing invoiced yet this year.</li>{% endfor %}</ul></section>
         <section class="panel" aria-labelledby="by-service"><div class="panel-header"><h2 id="by-service" class="section-title">By service</h2></div>
-            <ul class="divide-y divide-hairline">{% for kind, amount in summary.by_service %}<li class="px-5 py-2.5 flex justify-between gap-3"><span>{% if kind == "other" %}Other{% else %}{{ service_labels|label:kind }}{% endif %}</span><span class="tabular-nums">{{ amount|floatformat:"2g" }}</span></li>{% empty %}<li class="px-5 py-3 text-ink-muted">No invoice lines yet.</li>{% endfor %}</ul>
+            <ul class="divide-y divide-hairline">{% for kind, amount in summary.by_service %}<li class="py-2.5 flex justify-between gap-3"><span>{% if kind == "other" %}Other{% else %}{{ service_labels|label:kind }}{% endif %}</span><span class="tabular-nums">{{ amount|floatformat:"2g" }}</span></li>{% empty %}<li class="py-3 text-ink-muted">No invoice lines yet.</li>{% endfor %}</ul>
             <p class="panel-body meta pt-0">Net of discounts, before tax. Lines without a service count as Other.</p></section>
         <section class="panel" aria-labelledby="delivery-title"><div class="panel-header"><h2 id="delivery-title" class="section-title">Retainer work delivered</h2></div>
-            <ul class="divide-y divide-hairline">{% for ws, rows in delivery %}{% with row=rows.months|first %}<li class="px-5 py-2.5"><div class="flex justify-between gap-3"><span>{{ ws.name }}</span><span class="tabular-nums">{{ row.published }} of {{ row.planned }} posts</span></div><div class="meter mt-1" aria-hidden="true"{% if row.percent == 100 %} data-tone="success"{% endif %}><span style="width: {{ row.percent|default:0 }}%"></span></div><p class="meta">{{ row.label }}{% if row.scheduled %} · {{ row.scheduled }} more scheduled{% endif %}</p></li>{% endwith %}{% empty %}<li class="px-5 py-3 text-ink-muted">No retainers with a monthly post count.</li>{% endfor %}</ul></section>
+            <ul class="divide-y divide-hairline">{% for ws, rows in delivery %}{% with row=rows.months|first %}<li class="py-2.5"><div class="flex justify-between gap-3"><span>{{ ws.name }}</span><span class="tabular-nums">{{ row.published }} of {{ row.planned }} posts</span></div><div class="meter mt-1" aria-hidden="true"{% if row.percent == 100 %} data-tone="success"{% endif %}><span style="width: {{ row.percent|default:0 }}%"></span></div><p class="meta">{{ row.label }}{% if row.scheduled %} · {{ row.scheduled }} more scheduled{% endif %}</p></li>{% endwith %}{% empty %}<li class="py-3 text-ink-muted">No retainers with a monthly post count.</li>{% endfor %}</ul></section>
     </div>
 </div>
 {% endblock %}

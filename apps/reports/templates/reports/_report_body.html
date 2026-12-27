@@ -16,7 +16,7 @@
     {% for t in platform_tables %}
     <section class="panel" aria-labelledby="pt-{{ t.key }}">
         <div class="panel-header"><h3 id="pt-{{ t.key }}" class="section-title">{{ t.label }}</h3></div>
-        {% if t.chart %}<div class="px-5 pt-4"><svg viewBox="0 0 {{ t.chart.width }} {{ t.chart.height }}" class="w-full h-16" role="img" aria-label="{% translate 'Daily views' %}, {{ t.chart.first }} – {{ t.chart.last }}">{% for seg in t.chart.segments %}<polyline points="{{ seg }}" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent"/>{% endfor %}</svg><p class="meta flex justify-between"><span>{{ t.chart.first }}</span><span>{% translate "Daily views" %}</span><span>{{ t.chart.last }}</span></p></div>{% endif %}
+        {% if t.chart %}<div class="pt-4"><svg viewBox="0 0 {{ t.chart.width }} {{ t.chart.height }}" class="w-full h-16" role="img" aria-label="{% translate 'Daily views' %}, {{ t.chart.first }} – {{ t.chart.last }}">{% for seg in t.chart.segments %}<polyline points="{{ seg }}" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent"/>{% endfor %}</svg><p class="meta flex justify-between"><span>{{ t.chart.first }}</span><span>{% translate "Daily views" %}</span><span>{{ t.chart.last }}</span></p></div>{% endif %}
         <div class="overflow-x-auto"><table class="table w-full text-14">
             <thead><tr><th scope="col" class="text-left">{% translate "Metric" %}</th><th scope="col" class="text-right">{% translate "This period" %}</th><th scope="col" class="text-right">{% translate "Change" %}</th><th scope="col" class="text-left">{% translate "Source and notes" %}</th></tr></thead>
             <tbody>{% for r in t.rows %}<tr>
@@ -31,7 +31,7 @@
     <section class="panel" aria-labelledby="goals-title">
         <div class="panel-header"><h3 id="goals-title" class="section-title">{% translate "Goals" %}</h3></div>
         <ul class="divide-y divide-hairline">{% for g in goals %}
-            <li class="px-5 py-3">
+            <li class="py-3">
                 <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-14 font-medium">{{ g.name }}</span><span class="status status-{{ g.tone }}">{{ g.label }}</span></div>
                 <p class="meta">{{ g.metric_label }} · {{ g.platform_label }} · {% if g.actual_display %}{{ g.actual_display }}{% else %}–{% endif %} / {{ g.target_display }}</p>
                 <div class="meter mt-2" aria-hidden="true"{% if g.status == "met" %} data-tone="success"{% endif %}><span style="width: {{ g.bar }}%"></span></div>
@@ -60,7 +60,7 @@
             <div><h4 class="text-14 font-medium mb-2">{{ b.label }}</h4>
                 <table class="w-full text-13"><thead class="sr-only"><tr><th scope="col">{{ b.label }}</th><th scope="col">{% translate "Average" %}</th><th scope="col">{% translate "Posts" %}</th></tr></thead><tbody>{% for r in b.rows %}<tr class="border-t border-hairline"><td class="py-1.5">{{ r.group }}</td><td class="py-1.5 text-right tabular-nums">{{ r.average }}</td><td class="py-1.5 text-right text-ink-muted tabular-nums">{% blocktranslate count n=r.posts %}{{ n }} post{% plural %}{{ n }} posts{% endblocktranslate %}{% if r.small %} · {% translate "few posts" %}{% endif %}</td></tr>{% endfor %}</tbody></table>
             </div>{% endfor %}</div>
-        <p class="px-5 pb-4 meta">{% translate "Averages over a few posts are a hint, not proof." %}</p>
+        <p class="pb-4 meta">{% translate "Averages over a few posts are a hint, not proof." %}</p>
     </section>
     {% endif %}
     <p class="meta">{% blocktranslate with when=computed %}Figures as of {{ when }}. Each platform defines its metrics its own way; totals across platforms are marked Combined.{% endblocktranslate %}</p>

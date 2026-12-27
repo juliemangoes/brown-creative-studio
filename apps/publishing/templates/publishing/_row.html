@@ -1,5 +1,5 @@
 {% load ds %}
-<li class="px-5 py-3 flex flex-wrap items-start justify-between gap-3">
+<li class="py-3 flex flex-wrap items-start justify-between gap-3">
     <div class="min-w-0">
         {% if all_clients %}<p class="meta">{{ pp.post.workspace.name }}</p>{% endif %}
         <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="text-14 font-medium link">{{ pp.post.title|default:"Untitled post" }}</a>

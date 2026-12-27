@@ -38,7 +38,7 @@
     <section aria-labelledby="timeline-title">
         <h2 id="timeline-title" class="section-title mb-3">{% translate "What happens next" %}</h2>
         <ol class="panel divide-y divide-hairline">
-            {% for item in run.timeline %}<li class="flex items-center justify-between gap-3 px-5 py-3"><span>{{ item.label }}</span><span class="meta">{{ item.when }}</span></li>{% endfor %}
+            {% for item in run.timeline %}<li class="flex items-center justify-between gap-3 py-3"><span>{{ item.label }}</span><span class="meta">{{ item.when }}</span></li>{% endfor %}
         </ol>
     </section>
     {% endif %}

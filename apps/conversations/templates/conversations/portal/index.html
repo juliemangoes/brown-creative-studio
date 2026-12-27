@@ -2,7 +2,7 @@
 {% block title %}{% translate "Messages" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
 <div class="space-y-8">
-    <header><h1 class="display-title">{% translate "Messages" %}</h1><p class="text-ink-muted mt-1">{% translate "Write to the studio about anything: a post, an invoice, a shoot. Each conversation keeps its own thread." %}</p></header>
+    <header><h1 class="display-title">{% translate "Messages" %}</h1></header>
     <form method="post" class="panel panel-body space-y-3" aria-labelledby="new-title">{% csrf_token %}
         <h2 id="new-title" class="section-title">{% if about_label %}{% blocktranslate with label=about_label %}A question about {{ label }}{% endblocktranslate %}{% else %}{% translate "New message" %}{% endif %}</h2>
         <input type="hidden" name="about" value="{{ about }}"><input type="hidden" name="about_id" value="{{ about_id }}">
@@ -14,10 +14,10 @@
         <h2 id="list-title" class="section-title">{% translate "Conversations" %}</h2>
         <ul class="panel divide-y divide-hairline">
             {% for c in conversations %}
-            <li><a href="{% url 'conversations_portal:thread' conversation_id=c.id %}" class="block px-5 py-3 hover:bg-sunken">
+            <li><a href="{% url 'conversations_portal:thread' conversation_id=c.id %}" class="block py-3 hover:bg-sunken">
                 <div class="flex items-center justify-between gap-2"><span class="font-medium">{{ c.subject }}</span>{% if c.pk in unread %}<span class="status status-accent">{% translate "New reply" %}</span>{% endif %}</div>
                 <p class="meta">{% blocktranslate with t=c.last_message_at|timesince %}{{ t }} ago{% endblocktranslate %}</p></a></li>
-            {% empty %}<li class="px-5 py-3 text-ink-muted">{% translate "No conversations yet." %}</li>{% endfor %}
+            {% empty %}<li class="py-3 text-ink-muted">{% translate "No conversations yet." %}</li>{% endfor %}
         </ul>
     </section>
 </div>

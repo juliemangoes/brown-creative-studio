@@ -2,9 +2,9 @@
 {% load ds %}
 {% block title %}History · {{ post.title|default:"Post" }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-5xl mx-auto">
+<div class="w-full max-w-5xl">
     <header class="mb-6">
-        <p class="meta mb-1"><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Calendar</a></p>
+        <p class="mb-2"><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link">Calendar</a></p>
         <h1 class="page-title">{{ post.title|default:post.caption|default:"Untitled post"|truncatechars:70 }}</h1>
         <div class="flex flex-wrap gap-2 mt-3">
             <a href="{% url 'composer:compose_edit' workspace_id=workspace.id post_id=post.id %}" class="btn btn-secondary btn-sm">Open in composer</a>
@@ -16,7 +16,7 @@
         <div class="panel-header"><h2 id="approval-title" class="section-title">Approval</h2><span class="meta">Rule: {{ mode }}</span></div>
         <ul class="divide-y divide-hairline">
             {% for pp, state, due in states %}
-            <li class="px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+            <li class="py-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="text-14 font-medium">{{ pp.social_account.account_name }} <span class="meta font-normal">· {{ pp.social_account.get_platform_display }}</span></p>
                     <p class="meta">
@@ -43,7 +43,7 @@
 
     <section class="panel" aria-labelledby="history-title">
         <div class="panel-header"><h2 id="history-title" class="section-title">Full history</h2><span class="meta">From idea to publishing</span></div>
-        <div class="px-5">{% include "reviews/_timeline.html" %}</div>
+        <div class="">{% include "reviews/_timeline.html" %}</div>
     </section>
 </div>
 {% endblock %}

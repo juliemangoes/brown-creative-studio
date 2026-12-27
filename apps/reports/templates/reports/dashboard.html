@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Results · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "reports/_nav.html" with title="Results" nav="dashboard" %}
     <form method="get" class="flex flex-wrap items-end gap-3 mb-6">
         <div class="field"><label for="f-platform" class="label">Platform</label><select id="f-platform" name="platform" class="select" onchange="this.form.submit()">{% for key, label in platforms %}<option value="{{ key }}"{% if key == platform %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
@@ -24,26 +24,26 @@
     </section>
     {% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
         <section class="panel lg:col-span-2" aria-labelledby="top-title">
             <div class="panel-header flex flex-wrap items-center justify-between gap-3">
                 <h2 id="top-title" class="section-title">Top content <span class="meta font-normal">{{ post_count }} published</span></h2>
                 <form method="get" class="flex items-center gap-2"><input type="hidden" name="platform" value="{{ platform }}"><input type="hidden" name="range" value="{{ range }}"><label for="f-rank" class="meta">Rank by</label><select id="f-rank" name="rank" class="select" onchange="this.form.submit()">{% for key, label in rank_choices %}<option value="{{ key }}"{% if key == rank_by %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></form>
             </div>
             <ol class="divide-y divide-hairline">{% for p in top %}
-                <li class="px-5 py-3 flex items-start justify-between gap-3">
+                <li class="py-3 flex items-start justify-between gap-3">
                     <div class="min-w-0"><a href="{% url 'composer:compose_edit' workspace_id=workspace.id post_id=p.post_id %}" class="text-14 font-medium link">{{ p.title }}</a>
                         <p class="meta">{{ p.platform|title }} · {{ p.format }} · {{ p.pillar }}{% if p.live_url %} · <a href="{{ p.live_url }}" class="link" target="_blank" rel="noopener noreferrer">live post<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}</p></div>
                     <p class="text-14 tabular-nums font-medium whitespace-nowrap">{% for k, v in p.metrics.items %}{% if k == rank_by %}{% if rank_kind == "percent" %}{{ v|floatformat:1 }}%{% else %}{{ v|floatformat:"0g" }}{% endif %}{% endif %}{% endfor %}</p>
-                </li>{% empty %}<li class="px-5 py-3 text-14 text-ink-muted">No published posts with figures in this period.</li>{% endfor %}</ol>
+                </li>{% empty %}<li class="py-3 text-14 text-ink-muted">No published posts with figures in this period.</li>{% endfor %}</ol>
         </section>
         <section class="panel" aria-labelledby="goal-title">
             <div class="panel-header flex items-center justify-between"><h2 id="goal-title" class="section-title">Goals this month</h2>{% if can_manage %}<a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="link text-13">Manage</a>{% endif %}</div>
             <ul class="divide-y divide-hairline">{% for g in goals %}
-                <li class="px-5 py-3"><div class="flex items-center justify-between gap-2"><span class="text-14 font-medium">{{ g.goal.name }}</span><span class="status status-{{ g.tone }}">{{ g.label }}</span></div>
+                <li class="py-3"><div class="flex items-center justify-between gap-2"><span class="text-14 font-medium">{{ g.goal.name }}</span><span class="status status-{{ g.tone }}">{{ g.label }}</span></div>
                     <p class="meta tabular-nums">{% if g.actual is not None %}{{ g.actual|floatformat:"0g" }}{% else %}–{% endif %} of {{ g.target|floatformat:"0g" }}{% if g.pct is not None %} · {{ g.pct|floatformat:0 }}%{% endif %}</p>
                     <div class="meter mt-2" aria-hidden="true"{% if g.status == "met" %} data-tone="success"{% elif g.status == "behind" %} data-tone="warning"{% endif %}><span style="width: {% if g.pct %}{% if g.pct > 100 %}100{% else %}{{ g.pct|floatformat:0 }}{% endif %}{% else %}0{% endif %}%"></span></div></li>
-                {% empty %}<li class="px-5 py-3 text-14 text-ink-muted">No goals yet.{% if can_manage %} <a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="link">Set one</a>.{% endif %}</li>{% endfor %}</ul>
+                {% empty %}<li class="py-3 text-14 text-ink-muted">No goals yet.{% if can_manage %} <a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="link">Set one</a>.{% endif %}</li>{% endfor %}</ul>
         </section>
     </div>
 
@@ -53,7 +53,7 @@
             <div><h3 class="text-14 font-medium mb-2">{{ b.label }}</h3>
                 {% if b.rows %}<table class="w-full text-13"><thead class="sr-only"><tr><th scope="col">{{ b.label }}</th><th scope="col">Average</th><th scope="col">Posts</th></tr></thead><tbody>{% for r in b.rows %}<tr class="border-t border-hairline"><td class="py-1.5">{{ r.group|truncatechars:40 }}</td><td class="py-1.5 text-right tabular-nums">{% if rank_kind == "percent" %}{{ r.average|floatformat:1 }}%{% else %}{{ r.average|floatformat:"0g" }}{% endif %}</td><td class="py-1.5 text-right text-ink-muted tabular-nums">{{ r.posts }} post{{ r.posts|pluralize }}{% if r.small %} · few{% endif %}</td></tr>{% endfor %}</tbody></table>
                 {% else %}<p class="text-13 text-ink-muted">Nothing to compare yet.</p>{% endif %}</div>{% endfor %}</div>
-        <p class="px-5 pb-4 meta">Average {{ rank_by|cut:"_" }} per post, from each post's lifetime figures so far. Groups with fewer than 3 posts are a hint, not proof.</p>
+        <p class="pb-4 meta">Average {{ rank_by|cut:"_" }} per post, from each post's lifetime figures so far. Groups with fewer than 3 posts are a hint, not proof.</p>
     </section>
 </div>
 {% endblock %}

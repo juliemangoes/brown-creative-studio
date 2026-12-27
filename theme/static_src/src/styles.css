@@ -22,38 +22,30 @@
    apps/design_system/tests/test_guards.py rejects it in templates.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Font: Geist, self-hosted (SIL Open Font License, see static/fonts/geist) ── */
+/* ── Font: Instrument Sans, self-hosted (SIL Open Font License, see static/fonts/instrument-sans) ── */
 @font-face {
-  font-family: "Geist";
+  font-family: "Instrument Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../../fonts/geist/geist-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("../../fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
-  font-family: "Geist";
+  font-family: "Instrument Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../../fonts/geist/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../../fonts/instrument-sans/instrument-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3;
 }
 @font-face {
-  font-family: "Geist";
+  font-family: "Instrument Sans";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../../fonts/geist/geist-latin-wght-italic.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Geist";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../../fonts/geist/geist-latin-ext-wght-italic.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../../fonts/instrument-sans/instrument-sans-latin-wght-italic.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
 /* ── Layer 1: brand tokens ─────────────────────────────────────── */
@@ -70,50 +62,44 @@
   --brand-800: #452D1F;
   --brand-900: #2F1F15;
 
-  --brand-font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --brand-font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --brand-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* ── Layer 2: semantic tokens (light) ──────────────────────────── */
-/* Every text pair meets WCAG AA (4.5:1) on canvas, surface and sunken;
-   control-border and accent meet 3:1 as non-text UI. Verified by
-   apps/design_system/tests/test_tokens.py, which parses this file. */
+/* Neutral greys and ink. Colour is spent on three things only: status, the
+   studio's brown (--brand), and the client's own work. Every text pair meets
+   WCAG AA on canvas, surface and sunken; control-border and accent meet 3:1.
+   Verified by apps/design_system/tests/test_tokens.py, which parses this file. */
 :root {
   color-scheme: light;
 
-  --canvas: #F5F4F2;          /* app background: the rail and the frame around the page */
-  --surface: #FFFFFF;         /* the page, panels, tables, dialogs */
-  --sunken: #F0EEEB;          /* wells, hover, selected rows (also "raised") */
-  --hairline: #E7E4E0;        /* dividers and quiet borders */
-  --hairline-strong: #D9D5D0; /* outlines on secondary buttons and chips (text identifies them) */
-  --control-border: #8A847D;  /* inputs and other outlines that identify a control */
-  --text-primary: #1C1714;
-  --text-secondary: #5F5750;
-  --accent: #6F4A32;          /* primary actions, focus, active navigation */
+  --canvas: #F5F5F5;           /* behind the page; signed-out pages */
+  --surface: #FFFFFF;          /* the page, menus, dialogs */
+  --sunken: #F1F1F1;           /* wells, hover, quiet buttons */
+  --hairline: #E4E4E4;         /* rules between rows */
+  --hairline-strong: #CDCDCD;  /* outlines a label already identifies */
+  --control-border: #848484;   /* inputs and other outlines that identify a control */
+  --text-primary: #0D0D0D;
+  --text-secondary: #595959;
+  --brand: #6F4A32;            /* the studio's brown: monogram, today, progress, chart lines */
+  --accent: #0D0D0D;           /* ink: primary actions, focus, the current item */
   --on-accent: #FFFFFF;
-  --success: #2F6B4F;         /* approved, published, paid */
-  --warning: #855610;         /* due soon, needs attention */
-  --danger: #A33A2C;          /* failed, overdue, destructive */
-  --info: #35607A;            /* scheduled, in progress */
-
-  /* Derived: hover and tinted states of the tokens above. */
-  --accent-hover: #5B3C28;
-  --accent-soft: #F3ECE5;
-  --accent-line: #D9C4B0;
-  --success-soft: #E7F1EB;
-  --warning-soft: #F8EDDA;
-  --danger-soft: #F9E7E3;
-  --info-soft: #E5EEF4;
-  --scrim: #17120F;           /* overlays behind dialogs and over media (use with /opacity) */
-  --on-scrim: #FFFFFF;        /* text and icons over media */
-
-  /* Elevation: a hairline plus a soft shadow lifts the page and its cards. */
-  --shadow-card: 0 1px 2px rgb(28 23 20 / 0.05);
-  --shadow-raised: 0 1px 3px rgb(28 23 20 / 0.08), 0 1px 2px rgb(28 23 20 / 0.04);
-  --shadow-control: 0 1px 2px rgb(28 23 20 / 0.06);
-
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235F5750' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  --success: #146C43;          /* approved, published, paid */
+  --warning: #875200;          /* due soon, needs attention */
+  --danger: #BF2A1D;           /* failed, overdue, destructive */
+  --info: #1D5BB5;             /* scheduled, in progress */
+  --accent-hover: #333333;
+  --accent-soft: #EBEBEB;
+  --accent-line: #B8B8B8;
+  --success-soft: #E5F3EB;
+  --warning-soft: #FCF0D6;
+  --danger-soft: #FCEBE8;
+  --info-soft: #E7EFFB;
+  --scrim: #0A0A0A;            /* behind dialogs and over media (use with /opacity) */
+  --on-scrim: #FFFFFF;         /* text and icons over media */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23595959' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* ── Layer 2: semantic tokens (dark) ───────────────────────────── */
@@ -122,71 +108,95 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --canvas: #0F0D0C;
-    --surface: #181614;
-    --sunken: #221F1C;
-    --hairline: #2E2A27;
-    --hairline-strong: #3B3632;
-    --control-border: #77706A;
-    --text-primary: #F3F1EE;
-    --text-secondary: #A9A29B;
-    --accent: #D2A77F;
-    --on-accent: #1C1714;
-    --success: #7CC4A1;
-    --warning: #E0B566;
-    --danger: #F0998B;
-    --info: #8FBEDA;
-    --accent-hover: #DFBB98;
-    --accent-soft: #33281F;
-    --accent-line: #6B5141;
-    --success-soft: #1B2E24;
-    --warning-soft: #332918;
-    --danger-soft: #3A211D;
-    --info-soft: #1B2A34;
-    --scrim: #050403;
+    --canvas: #0A0A0A;
+    --surface: #121212;
+    --sunken: #1D1D1D;
+    --hairline: #2A2A2A;
+    --hairline-strong: #404040;
+    --control-border: #7A7A7A;
+    --text-primary: #F4F4F4;
+    --text-secondary: #A6A6A6;
+    --brand: #D2A77F;
+    --accent: #F4F4F4;
+    --on-accent: #0D0D0D;
+    --success: #63CB93;
+    --warning: #E3B04C;
+    --danger: #FF8E7F;
+    --info: #86B6FF;
+    --accent-hover: #D0D0D0;
+    --accent-soft: #2B2B2B;
+    --accent-line: #5A5A5A;
+    --success-soft: #14301F;
+    --warning-soft: #352709;
+    --danger-soft: #3E1914;
+    --info-soft: #14263F;
+    --scrim: #000000;
     --on-scrim: #FFFFFF;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
-    --shadow-raised: 0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-control: 0 1px 2px rgb(0 0 0 / 0.3);
-    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A9A29B' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A6A6A6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0F0D0C;
-  --surface: #181614;
-  --sunken: #221F1C;
-  --hairline: #2E2A27;
-  --hairline-strong: #3B3632;
-  --control-border: #77706A;
-  --text-primary: #F3F1EE;
-  --text-secondary: #A9A29B;
-  --accent: #D2A77F;
-  --on-accent: #1C1714;
-  --success: #7CC4A1;
-  --warning: #E0B566;
-  --danger: #F0998B;
-  --info: #8FBEDA;
-  --accent-hover: #DFBB98;
-  --accent-soft: #33281F;
-  --accent-line: #6B5141;
-  --success-soft: #1B2E24;
-  --warning-soft: #332918;
-  --danger-soft: #3A211D;
-  --info-soft: #1B2A34;
-  --scrim: #050403;
+  --canvas: #0A0A0A;
+  --surface: #121212;
+  --sunken: #1D1D1D;
+  --hairline: #2A2A2A;
+  --hairline-strong: #404040;
+  --control-border: #7A7A7A;
+  --text-primary: #F4F4F4;
+  --text-secondary: #A6A6A6;
+  --brand: #D2A77F;
+  --accent: #F4F4F4;
+  --on-accent: #0D0D0D;
+  --success: #63CB93;
+  --warning: #E3B04C;
+  --danger: #FF8E7F;
+  --info: #86B6FF;
+  --accent-hover: #D0D0D0;
+  --accent-soft: #2B2B2B;
+  --accent-line: #5A5A5A;
+  --success-soft: #14301F;
+  --warning-soft: #352709;
+  --danger-soft: #3E1914;
+  --info-soft: #14263F;
+  --scrim: #000000;
   --on-scrim: #FFFFFF;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-raised: 0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.3);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A9A29B' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A6A6A6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+/* The rail is black in both themes, so everything inside it reads the dark tokens. */
+.rail {
+  color-scheme: dark;
+  --canvas: #0A0A0A;
+  --surface: #121212;
+  --sunken: #1D1D1D;
+  --hairline: #2A2A2A;
+  --hairline-strong: #404040;
+  --control-border: #7A7A7A;
+  --text-primary: #F4F4F4;
+  --text-secondary: #A6A6A6;
+  --brand: #D2A77F;
+  --accent: #F4F4F4;
+  --on-accent: #0D0D0D;
+  --success: #63CB93;
+  --warning: #E3B04C;
+  --danger: #FF8E7F;
+  --info: #86B6FF;
+  --accent-hover: #D0D0D0;
+  --accent-soft: #2B2B2B;
+  --accent-line: #5A5A5A;
+  --success-soft: #14301F;
+  --warning-soft: #352709;
+  --danger-soft: #3E1914;
+  --info-soft: #14263F;
+  --scrim: #000000;
+  --on-scrim: #FFFFFF;
 }
 
 /* ── Upstream token names, kept as aliases ─────────────────────── */
 /* BrightBean's templates reference these ~1,000 times. Pointing them at
    the semantic tokens moves every one to the brown theme and dark mode
    without touching the templates. New code uses the semantic names. */
-:root {
+:root, .rail {
   --primary: var(--accent);
   --primary-hover: var(--accent-hover);
   --primary-soft: var(--accent-soft);
@@ -239,10 +249,12 @@
   --accent-indigo: var(--accent);  --accent-indigo-soft: var(--accent-soft);
   --accent-emerald: var(--success); --accent-emerald-soft: var(--success-soft);
 
-  /* Elevation: cards and the page frame take a soft shadow under a
-     hairline; menus and dialogs float higher. */
-  --shadow-menu: 0 12px 32px -4px rgb(23 18 15 / 0.16), 0 2px 6px rgb(23 18 15 / 0.08);
-  --shadow-dialog: 0 24px 64px -8px rgb(23 18 15 / 0.28), 0 4px 12px rgb(23 18 15 / 0.10);
+  /* Elevation: only things that float cast a shadow. Sections are ruled, not raised. */
+  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.22);
+  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.08), 0 32px 80px -12px rgb(0 0 0 / 0.38);
+  --shadow-card: 0 0 #0000;
+  --shadow-raised: 0 0 #0000;
+  --shadow-control: 0 0 #0000;
   --shadow-xs: var(--shadow-control);
   --shadow-sm: var(--shadow-card);
   --shadow-md: var(--shadow-raised);
@@ -250,9 +262,9 @@
   --shadow-xl: var(--shadow-dialog);
   --shadow-primary: var(--shadow-control);
 
-  /* 8 px on controls, 12 px on panels, full round on status pills. */
-  --radius-control: 8px;
-  --radius-panel: 12px;
+  /* 6 px on controls, 10 px on things that float. Sections have no corners. */
+  --radius-control: 6px;
+  --radius-panel: 10px;
   --radius-sm:   var(--radius-control);
   --radius-md:   var(--radius-control);
   --radius-lg:   var(--radius-control);
@@ -282,8 +294,8 @@
   --shadow-*: initial;
   --font-*: initial;
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale: 12, 13, 14, 16, 20, 24, 32, 44 px. */
@@ -296,11 +308,11 @@
   --text-32: 2rem;      --text-32--line-height: 2.375rem;
   --text-44: 2.75rem;   --text-44--line-height: 3.125rem;
 
-  --radius-control: 8px;
-  --radius-panel: 12px;
+  --radius-control: 6px;
+  --radius-panel: 10px;
 
-  --shadow-menu: 0 12px 32px -4px rgb(23 18 15 / 0.16), 0 2px 6px rgb(23 18 15 / 0.08);
-  --shadow-dialog: 0 24px 64px -8px rgb(23 18 15 / 0.28), 0 4px 12px rgb(23 18 15 / 0.10);
+  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.22);
+  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.08), 0 32px 80px -12px rgb(0 0 0 / 0.38);
 
   --default-transition-duration: 160ms;
 }
@@ -314,6 +326,7 @@
   --color-control: var(--control-border);
   --color-ink: var(--text-primary);
   --color-ink-muted: var(--text-secondary);
+  --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
@@ -359,7 +372,7 @@
     text-rendering: optimizeLegibility;
   }
   /* Headings without a weight class read as headings. */
-  h1, h2, h3 { font-weight: 600; letter-spacing: -0.011em; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.012em; }
   /* Tailwind 4 defaults borders to currentColor; quiet hairlines instead. */
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     border-color: var(--hairline);
@@ -392,47 +405,40 @@
 
 /* Sign-in and other signed-out pages: plain canvas. */
 .auth-bg {
-  background-color: var(--canvas);
+  background-color: var(--surface);
 }
 
 /* ═══════════════════════════════════════════════════════════════
    SIDEBAR - uses CSS variables that Tailwind can't express
    ═══════════════════════════════════════════════════════════════ */
+.rail { background: var(--canvas); color: var(--text-primary); }
 .sidebar-nav-item {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 32px;
+  padding: 5px 8px;
   border-radius: var(--radius-control);
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
   text-decoration: none;
 }
 .sidebar-nav-item svg { flex-shrink: 0; }
-.sidebar-nav-item:hover {
-  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
-  color: var(--text-primary);
-}
-/* The current page: a raised white chip on the rail, accent icon. */
+.sidebar-nav-item:hover { color: var(--text-primary); }
 .sidebar-nav-item.active,
-.sidebar-nav-item[aria-current="page"] {
-  background: var(--surface);
-  color: var(--text-primary);
-  font-weight: 600;
-  box-shadow: var(--shadow-control), 0 0 0 1px var(--hairline);
-}
+.sidebar-nav-item[aria-current="page"] { background: var(--sunken); color: var(--text-primary); }
 .sidebar-nav-item.active svg,
-.sidebar-nav-item[aria-current="page"] svg { color: var(--accent); }
+.sidebar-nav-item[aria-current="page"] svg { color: var(--brand); }
+.sidebar-nav-item.is-unavailable, .sidebar-nav-item.is-unavailable:hover { color: var(--control-border); }
 .sidebar-section-label {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 16px 10px 4px;
+  padding: 18px 8px 4px;
 }
 .sidebar-badge {
   margin-left: auto;
@@ -441,25 +447,20 @@
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  padding: 0 6px;
-  border-radius: 9999px;
-  background: var(--accent);
-  color: var(--on-accent);
+  color: var(--brand);
 }
 .sidebar-logo-mark {
   width: 28px;
   height: 28px;
   border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.875rem;
+  background: var(--brand);
+  color: var(--canvas);
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--shadow-control);
 }
 img.sidebar-logo-mark {
   background: transparent;
@@ -518,8 +519,8 @@ img.sidebar-logo-mark {
 .btn-primary-lift { transition: background-color var(--dur-fast) ease; }
 .btn-primary-lift:hover { background: var(--accent-hover) !important; }
 
-.card-hover-lift { transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
-.card-hover-lift:hover { border-color: var(--hairline-strong) !important; box-shadow: var(--shadow-raised); }
+.card-hover-lift { transition: background-color var(--dur-fast) ease; }
+.card-hover-lift:hover { background: var(--sunken); }
 
 .btn-surface-1:hover { background: var(--canvas) !important; }
 .btn-surface-2:hover { background: var(--sunken) !important; }
@@ -548,11 +549,11 @@ img.sidebar-logo-mark {
 .btn-primary-tint:hover { background: var(--accent-soft) !important; }
 
 .input-focus { transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
-.input-focus:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent) !important; outline: none; }
+.input-focus:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent) !important; outline: none; }
 .input-focus:not(:focus) { border-color: var(--control-border); box-shadow: none; }
 
 .input-focus-surface { transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease; }
-.input-focus-surface:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent) !important; background: var(--surface) !important; outline: none; }
+.input-focus-surface:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent) !important; background: var(--surface) !important; outline: none; }
 .input-focus-surface:not(:focus) { border-color: var(--control-border); box-shadow: none; background: var(--surface); }
 
 /* Form input base */
@@ -571,7 +572,7 @@ img.sidebar-logo-mark {
 }
 .form-input-styled::placeholder { color: var(--text-secondary); }
 .form-input-styled:hover { border-color: var(--text-secondary); }
-.form-input-styled:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.form-input-styled:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .form-input-styled.is-error { border-color: var(--danger); }
 .form-input-styled.is-error:focus { box-shadow: 0 0 0 1px var(--danger); }
 
@@ -592,7 +593,6 @@ img.sidebar-logo-mark {
   transition: background-color var(--dur-fast) ease;
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--shadow-control);
   width: 100%;
 }
 .btn-brand:hover { background: var(--accent-hover); }
@@ -611,13 +611,12 @@ img.sidebar-logo-mark {
   border-radius: var(--radius-control);
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
-  background: var(--surface);
+  background: var(--sunken);
   color: var(--text-primary);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: var(--shadow-control);
+  border: 1px solid transparent;
   width: 100%;
 }
-.btn-outline:hover { background: var(--sunken); }
+.btn-outline:hover { background: var(--hairline); }
 
 /* Ghost/link button */
 .btn-link {
@@ -676,25 +675,8 @@ img.sidebar-logo-mark {
   background: var(--hairline);
 }
 
-/* Auth card */
-.auth-card {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-raised);
-  padding: 2.5rem;
-  width: 100%;
-  max-width: 420px;
-}
-
-@media (max-width: 480px) {
-  .auth-card {
-    border: none;
-    border-radius: 0;
-    padding: 2rem 1rem;
-    max-width: 100%;
-  }
-}
+/* Sign-in and other signed-out forms: a column on the page, no box. */
+.auth-card { width: 100%; max-width: 360px; }
 
 /* Alert boxes */
 .alert-error,
@@ -706,9 +688,9 @@ img.sidebar-logo-mark {
   line-height: 1.375rem;
   border: 1px solid;
 }
-.alert-error { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
-.alert-success { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 30%, transparent); }
-.alert-info { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+.alert-error { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.alert-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.alert-info { background: var(--info-soft); color: var(--info); border-color: transparent; }
 
 /* Date & time picker */
 .form-datetime {
@@ -729,7 +711,7 @@ img.sidebar-logo-mark {
 }
 .form-datetime::placeholder { color: var(--text-secondary); font-weight: 400; }
 .form-datetime:hover { border-color: var(--text-secondary); }
-.form-datetime:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.form-datetime:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 /* Flatpickr alt-input inherits .form-datetime styling */
 .form-datetime.flatpickr-input + .form-datetime { cursor: pointer; }
 
@@ -850,3 +832,14 @@ span.flatpickr-weekday { font-size: 0.75rem; font-weight: 500; color: var(--text
 .bb-toggle input:checked + .bb-toggle-track::after { transform: translateX(16px); background: var(--on-accent); }
 .bb-toggle input:focus-visible + .bb-toggle-track { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bb-toggle input:disabled + .bb-toggle-track { opacity: 0.5; cursor: not-allowed; }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE PAGE
+   <main> is the only scroll container. A page that manages its own
+   height (composer, inbox, media, calendar) sets
+   {% block page_mode %}page-fill{% endblock %}.
+   ═══════════════════════════════════════════════════════════════ */
+.page { flex: 1 0 auto; display: flex; flex-direction: column; padding: 1.25rem 1rem 3rem; }
+@media (min-width: 640px) { .page { padding: 1.75rem 1.5rem 3rem; } }
+@media (min-width: 1024px) { .page { padding: 2.25rem 2.5rem 4rem; } }
+.page.page-fill { flex: 1 1 0; min-height: 0; padding-bottom: 0; }

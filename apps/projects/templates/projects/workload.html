@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Workload · Projects · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
-    {% include "ds/_page_header.html" with title="Projects" description="Open tasks by person and week, by due date, for the clients you manage." %}
+<div class="w-full max-w-6xl">
+    {% include "ds/_page_header.html" with title="Projects" %}
     {% include "projects/_subnav.html" with subnav="workload" can_manage_any=True %}
     <div class="panel overflow-x-auto">
         <table class="table">

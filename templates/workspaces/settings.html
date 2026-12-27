@@ -16,7 +16,7 @@
             </div>
             {% if can_edit_settings %}
             <button type="submit"
-                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
+                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap"
                     style="background: var(--neutral-100); color: var(--text-primary);">
                 Save Changes
             </button>
@@ -101,14 +101,14 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="unarchive_workspace">
                 <button type="submit"
-                        class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
+                        class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
                         style="background: var(--neutral-100); color: var(--text-primary);">
                     Restore Workspace
                 </button>
             </form>
             {% elif can_archive %}
             <button type="button" @click="showArchiveModal = true"
-                    class="btn-amber px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
+                    class="btn-amber px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
                     style="background: var(--warning-soft); color: var(--warning);">
                 Archive Workspace
             </button>
@@ -137,7 +137,7 @@
                         </div>
                         <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                             <button type="button" @click="showArchiveModal = false"
-                                    class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                    class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                                     style="background: var(--neutral-100); color: var(--text-primary);">
                                 Cancel
                             </button>
@@ -145,7 +145,7 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="archive_workspace">
                                 <button type="submit"
-                                        class="btn-opacity px-5 py-2 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                        class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
                                         style="background: var(--warning); color: var(--on-accent);">
                                     Yes, archive this workspace
                                 </button>
@@ -174,7 +174,7 @@
 
             {% if can_delete %}
             <button type="button" @click="showDeleteModal = true"
-                    class="btn-danger-soft px-5 py-2 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
+                    class="btn-danger-soft px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer whitespace-nowrap shrink-0"
                     style="background: var(--error-soft, var(--danger-soft)); color: var(--error-500, var(--danger));">
                 Delete Workspace
             </button>
@@ -215,7 +215,7 @@
                     </div>
                     <div class="flex justify-end gap-3 px-6 py-4" style="border-top: 1px solid var(--border);">
                         <button type="button" @click="showDeleteModal = false"
-                                class="btn-neutral px-5 py-2 text-14 font-medium rounded-control cursor-pointer"
+                                class="btn-neutral px-3.5 py-1.5 text-14 font-medium rounded-control cursor-pointer"
                                 style="background: var(--neutral-100); color: var(--text-primary);">
                             Cancel
                         </button>
@@ -223,7 +223,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="action" value="delete_workspace">
                             <button type="submit"
-                                    class="btn-opacity px-5 py-2 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
+                                    class="btn-opacity px-3.5 py-1.5 text-14 font-semibold rounded-control cursor-pointer whitespace-nowrap"
                                     style="background: var(--error-500, var(--danger)); color: var(--on-accent);">
                                 Yes, delete this workspace
                             </button>

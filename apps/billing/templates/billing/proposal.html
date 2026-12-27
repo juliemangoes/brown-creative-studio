@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% load billing %}
 {% block title %}{{ proposal.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-            <p class="meta mb-1"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Billing</a></p>
+            <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ proposal.title }}</h1>
             <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=proposal %}<span class="meta">{{ proposal.number|default:"Draft" }}{% if proposal.valid_until %} · open until {{ proposal.valid_until|date:"j M Y" }}{% endif %}{% if proposal.accepted_name %} · accepted by {{ proposal.accepted_name }} on {{ proposal.decided_at|date:"j M Y" }}{% endif %}</span></div>
         </div>
@@ -15,8 +15,8 @@
     </header>
     {% if proposal.decline_reason %}<div class="alert-error mb-6" role="status"><p class="font-semibold">Declined</p><p>{{ proposal.decline_reason }}</p></div>{% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             <section class="panel" aria-labelledby="lines-title">
                 <div class="panel-header"><h2 id="lines-title" class="section-title">Services</h2><span class="meta tabular-nums">{{ proposal.currency }} {{ proposal.one_off_total }} one-off{% if proposal.monthly_total %} · {{ proposal.monthly_total }} a month{% endif %}</span></div>
                 <div class="overflow-x-auto"><table class="table min-w-[520px]">
@@ -44,7 +44,7 @@
             {% endif %}
             {% if not editable %}<section class="panel panel-body"><h2 class="section-title mb-2">Introduction</h2><p class="whitespace-pre-line">{{ proposal.introduction }}</p></section>{% endif %}
         </div>
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-10 min-w-0">
             {% if editable %}
             <form method="post" class="panel panel-body space-y-3">{% csrf_token %}
                 <h2 class="section-title">Details</h2>

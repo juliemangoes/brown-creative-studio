@@ -810,7 +810,7 @@ class _Builder:
         ]
         brand.fonts = [
             {"name": "Instrument Serif", "usage": "Headings and menus"},
-            {"name": "Geist", "usage": "Everything else"},
+            {"name": "Instrument Sans", "usage": "Everything else"},
         ]
         brand.internal_notes = "Owner dislikes purple; never discount on social."
         brand.is_published, brand.published_at = True, self.now - td(days=60)

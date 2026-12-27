@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Swipe file · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "research/_nav.html" with title="Swipe file" nav="swipe" %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10 items-start">
         <section class="lg:col-span-2 space-y-4 min-w-0" aria-labelledby="list-title">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <h2 id="list-title" class="section-title">Saved <span class="tabular-nums text-ink-muted font-normal">{{ items|length }}</span></h2>

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Brand files · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full max-w-6xl" x-data="{ panel: null }">
     {% include "clients/_header.html" %}
     {% include "brand/_tabs.html" %}
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <p class="text-14 text-ink-muted max-w-2xl">Logos by format, fonts, templates and the client's own materials. Files are private: downloads use links that expire after a few minutes, and only files marked for the client appear in their Brand Hub.</p>
+        <p class="text-14 text-ink-muted max-w-2xl">Private. Only files marked for the client appear in their Brand Hub.</p>
         {% if upload_form %}<button type="button" class="btn btn-primary" @click="panel = 'upload'">Add files</button>{% endif %}
     </div>
 

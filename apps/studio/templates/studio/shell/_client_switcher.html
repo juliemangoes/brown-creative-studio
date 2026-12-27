@@ -2,17 +2,17 @@
 <div class="relative min-w-0" x-data="{ open: false }" @keydown.escape="open = false; $refs.button.focus()">
     <button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-haspopup="listbox"
             aria-label="Client: {% if shell_current_client %}{{ shell_current_client.name }}{% else %}All clients{% endif %}. Change client"
-            class="flex items-center gap-2 min-w-0 max-w-[16rem] sm:max-w-[22rem] h-9 pl-1.5 pr-2 rounded-control hover:bg-sunken transition-colors">
+            class="flex items-center gap-2 min-w-0 max-w-[16rem] sm:max-w-[22rem] h-8 pl-1 pr-1.5 rounded-control hover:bg-sunken transition-colors">
         {% if shell_current_client %}
             {% if shell_current_client.icon %}
             <img src="{{ shell_current_client.icon.url }}" alt="" class="client-mark">
             {% else %}
             <span class="client-mark" aria-hidden="true">{{ shell_current_client.name|make_list|first|upper }}</span>
             {% endif %}
-            <span class="client-name text-20 truncate">{{ shell_current_client.name }}</span>
+            <span class="text-14 font-semibold truncate">{{ shell_current_client.name }}</span>
         {% else %}
             <span class="client-mark" aria-hidden="true">{% include "studio/shell/_icon.html" with name="all" %}</span>
-            <span class="client-name text-20 truncate">All clients</span>
+            <span class="text-14 font-semibold truncate">All clients</span>
         {% endif %}
         <span class="text-ink-muted transition-transform" :class="open && 'rotate-180'">{% include "studio/shell/_icon.html" with name="chevron" %}</span>
     </button>

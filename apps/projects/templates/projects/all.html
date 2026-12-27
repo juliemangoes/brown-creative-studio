@@ -2,8 +2,8 @@
 {% load ds %}
 {% block title %}Projects · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ saving: false }">
-    {% include "ds/_page_header.html" with title="Projects" description="Every task across the clients you work on. Filter, save the views you use, and switch between list, board, timeline and calendar." %}
+<div class="w-full max-w-6xl" x-data="{ saving: false }">
+    {% include "ds/_page_header.html" with title="Projects" %}
     {% include "projects/_subnav.html" with subnav="tasks" %}
 
     {% if open_projects %}

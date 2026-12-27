@@ -5,7 +5,6 @@
 <div class="space-y-10">
     <header>
         <h1 class="display-title">{% translate "Brand Hub" %}</h1>
-        <p class="text-ink-muted mt-1">{% blocktranslate with name=workspace.name %}Everything about the {{ name }} brand in one place: what it stands for, how it looks and sounds, and the files to use.{% endblocktranslate %}</p>
     </header>
 
     {% if awaiting and can_approve %}
@@ -113,7 +112,7 @@
         <h2 id="resources-title" class="section-title mb-3">{% translate "Templates, guidelines and examples" %}</h2>
         <ul class="panel divide-y divide-hairline">
             {% for f in resources %}
-            <li class="flex items-center justify-between gap-3 px-5 py-3"><span><span class="font-medium">{{ f.title }}</span> <span class="meta">· {{ f.get_kind_display }} · {{ f.size_label }}</span></span><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{% translate "Download" %}<span class="sr-only"> {{ f.title }}</span></a></li>
+            <li class="flex items-center justify-between gap-3 py-3"><span><span class="font-medium">{{ f.title }}</span> <span class="meta">· {{ f.get_kind_display }} · {{ f.size_label }}</span></span><a href="{% url 'brand_portal:download' asset_id=f.id %}" class="btn btn-secondary btn-sm">{% translate "Download" %}<span class="sr-only"> {{ f.title }}</span></a></li>
             {% endfor %}
         </ul>
     </section>

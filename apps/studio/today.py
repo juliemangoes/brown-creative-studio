@@ -115,6 +115,14 @@ class Today:
     manual_posts: list = field(default_factory=list)  # ManualPublishTask waiting to be posted by hand
     publish_problems: list = field(default_factory=list)  # (platform_post, issues) due within a day
     reports_to_approve: list = field(default_factory=list)  # Report waiting for approval (apps.reports)
+    now: datetime = field(default_factory=timezone.now)
+
+    @property
+    def week(self) -> list[tuple]:
+        """The next seven days, empty ones included, for the week at the top of the page."""
+        first = timezone.localdate(self.now)
+        days = [first + timedelta(days=n) for n in range(7)]
+        return [(day, self.upcoming.get(day, [])) for day in days]
 
     @property
     def attention_count(self) -> int:
@@ -194,9 +202,11 @@ def approvals(workspace_ids, now) -> list[ApprovalItem]:
 
 
 def upcoming(workspace_ids, now, days=7):
+    # Whole days: from now to the end of the seventh day, so the week on Today has no half column.
+    until = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=days)
     qs = (
         _platform_posts(workspace_ids)
-        .filter(status__in=UPCOMING_STATUSES, scheduled_at__gte=now, scheduled_at__lt=now + timedelta(days=days))
+        .filter(status__in=UPCOMING_STATUSES, scheduled_at__gte=now, scheduled_at__lt=until)
         .order_by("scheduled_at", "created_at")  # platforms in the order they were added
     )
     by_day: OrderedDict = OrderedDict()
@@ -485,4 +495,5 @@ def build_today(user, organization, selected=None, now=None) -> Today:
         manual_posts=manual_posts(memberships, ids),
         publish_problems=publish_problems(memberships, ids, now),
         reports_to_approve=reports_to_approve(memberships, ids),
+        now=now,
     )

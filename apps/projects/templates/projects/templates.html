@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Templates · Projects · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% url 'projects:template_new' as new_url %}
-    {% if can_edit %}{% include "ds/_page_header.html" with title="Projects" description="Templates set the tasks, milestones and timing a new project starts with." action_url=new_url action_label="New template" %}
-    {% else %}{% include "ds/_page_header.html" with title="Projects" description="Templates set the tasks, milestones and timing a new project starts with." %}{% endif %}
+    {% if can_edit %}{% include "ds/_page_header.html" with title="Projects" action_url=new_url action_label="New template" %}
+    {% else %}{% include "ds/_page_header.html" with title="Projects" %}{% endif %}
     {% include "projects/_subnav.html" with subnav="templates" can_manage_any=True %}
     <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {% for template in templates %}

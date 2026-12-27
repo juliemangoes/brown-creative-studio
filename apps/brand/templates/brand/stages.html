@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}Brand stages · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% include "clients/_header.html" %}
     {% include "brand/_tabs.html" %}
 
@@ -33,7 +33,7 @@
                 <div class="flex items-center gap-2">{% status "brand_stage" stage.status %}{% if form %}<button type="button" class="btn btn-quiet btn-sm" @click="open = !open" :aria-expanded="open">Manage</button>{% endif %}</div>
             </div>
             {% if form %}
-            <div x-show="open" x-cloak class="border-t border-hairline panel-body grid md:grid-cols-2 gap-6">
+            <div x-show="open" x-cloak class="border-t border-hairline panel-body grid md:grid-cols-2 gap-x-12 gap-y-10">
                 <form method="post" action="{% url 'brand:stage_send' workspace_id=workspace.id stage_id=stage.id %}" class="space-y-3">
                     {% csrf_token %}
                     <h3 class="text-14 font-semibold">Ask the client to sign off</h3>

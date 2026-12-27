@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ invoice }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full max-w-6xl" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-            <p class="meta mb-1"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Billing</a></p>
+            <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ invoice.get_kind_display }} {{ invoice.number|default:"(draft)" }}</h1>
             <div class="flex flex-wrap items-center gap-2 mt-1">{% include "billing/_status.html" with obj=invoice %}<span class="meta">{{ invoice.get_purpose_display }}{% if invoice.viewed_at %} · viewed by the client {{ invoice.viewed_at|date:"j M, H:i" }}{% endif %}</span></div>
         </div>
@@ -20,8 +20,8 @@
         </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             {% include "billing/_document.html" %}
             {% if can_manage and invoice.status == "draft" %}
             <section class="panel panel-body" aria-labelledby="add-line-title">
@@ -53,13 +53,13 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-10 min-w-0">
             {% if payments %}
             <section class="panel" aria-labelledby="payments-title">
                 <div class="panel-header"><h2 id="payments-title" class="section-title">Payments</h2></div>
                 <ul class="divide-y divide-hairline">
                     {% for p in payments %}
-                    <li class="px-5 py-3 space-y-1">
+                    <li class="py-3 space-y-1">
                         <div class="flex items-center justify-between gap-2"><span class="font-medium tabular-nums">{{ p.currency }} {{ p.amount }}</span>{% include "billing/_status.html" with obj=p %}</div>
                         <p class="meta">{{ p.get_method_display }} · {{ p.received_on|date:"j M Y" }}{% if p.reference %} · ref. {{ p.reference }}{% endif %}{% if p.provider == "mock" %} · test payment{% endif %}</p>
                         {% for proof in p.proofs.all %}<a href="{{ proof.signed_url }}" class="link text-13">Receipt ({{ proof.file_format|upper }}, {{ proof.size_label }})</a>{% endfor %}

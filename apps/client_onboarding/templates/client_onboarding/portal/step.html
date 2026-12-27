@@ -87,7 +87,7 @@
         </form>
         {% endfor %}
         {% if uploaded %}
-        <div class="panel"><h2 class="section-title px-5 pt-4">{% translate "Received" %}</h2><ul class="divide-y divide-hairline">{% for f in uploaded %}<li class="px-5 py-2 text-14">{{ f.original_name }} <span class="meta">· {{ f.size_label }}</span></li>{% endfor %}</ul></div>
+        <div class="panel"><h2 class="section-title pt-4">{% translate "Received" %}</h2><ul class="divide-y divide-hairline">{% for f in uploaded %}<li class="py-2 text-14">{{ f.original_name }} <span class="meta">· {{ f.size_label }}</span></li>{% endfor %}</ul></div>
         {% endif %}
         {% if run.is_open and not step.is_finished %}
         <form method="post" class="flex flex-wrap gap-2">{% csrf_token %}
@@ -101,7 +101,7 @@
     <div class="space-y-4">
         <p>{% translate "Connect the accounts we'll post to. You sign in on each platform's own page; we never see your password, and you can remove access at any time." %}</p>
         <ul class="panel divide-y divide-hairline">
-            {% for name, help in platform_help %}<li class="px-5 py-3"><p class="font-medium">{{ name }}</p><p class="text-14 text-ink-muted mt-0.5">{{ help }}</p></li>{% endfor %}
+            {% for name, help in platform_help %}<li class="py-3"><p class="font-medium">{{ name }}</p><p class="text-14 text-ink-muted mt-0.5">{{ help }}</p></li>{% endfor %}
         </ul>
         {% if run.is_open %}<a href="{{ connect_url }}" class="btn btn-primary">{% translate "Connect accounts" %}</a>{% endif %}
         {% if accounts %}

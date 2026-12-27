@@ -14,7 +14,7 @@
     <p class="text-14 text-ink-muted">No evidence: treat this as a hypothesis. Try it once and compare the result with the usual.</p>
     {% endif %}
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-14">
-        {% if item.why_fits %}<div class="sm:col-span-2"><dt class="meta">Why it fits{% if item.ai_drafted %} <span class="status status-neutral">AI draft</span>{% endif %}</dt><dd>{{ item.why_fits }}</dd></div>{% endif %}
+        {% if item.why_fits %}<div class="sm:col-span-2"><dt class="meta">Why it fits{% if item.ai_drafted %} <span class="tag">AI draft</span>{% endif %}</dt><dd>{{ item.why_fits }}</dd></div>{% endif %}
         {% if item.suggested_format %}<div><dt class="meta">Format to try</dt><dd>{{ item.suggested_format }}</dd></div>{% endif %}
         {% if item.suggested_hook %}<div><dt class="meta">Hook to try</dt><dd>“{{ item.suggested_hook }}”</dd></div>{% endif %}
         {% if item.expires_on %}<div><dt class="meta">May stop working by</dt><dd>{{ item.expires_on|date:"j M Y" }}</dd></div>{% endif %}

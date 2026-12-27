@@ -2,7 +2,7 @@
 {% load ds %}
 {% block title %}{{ task.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-4xl mx-auto">
+<div class="w-full max-w-4xl">
     <header class="mb-6">
         <p class="meta mb-1"><a href="{{ next }}" class="link">← {{ task.project.name }}</a> · {{ workspace.name }}</p>
         <h1 class="page-title">{% if task.is_milestone %}<span class="text-accent" aria-hidden="true">◆ </span><span class="sr-only">Milestone: </span>{% endif %}{{ task.title }}</h1>
@@ -19,8 +19,8 @@
     </div>
     {% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             {% if editable %}
             <section class="panel panel-body" aria-labelledby="status-title">
                 <h2 id="status-title" class="section-title mb-3">Status</h2>
@@ -31,7 +31,7 @@
             </section>
             {% endif %}
 
-            {% if task.description %}<section class="panel panel-body" aria-labelledby="notes-title"><h2 id="notes-title" class="section-title mb-2">Notes <span class="status status-neutral">Internal</span></h2><p class="text-14 whitespace-pre-line">{{ task.description }}</p></section>{% endif %}
+            {% if task.description %}<section class="panel panel-body" aria-labelledby="notes-title"><h2 id="notes-title" class="section-title mb-2">Notes <span class="tag">Internal</span></h2><p class="text-14 whitespace-pre-line">{{ task.description }}</p></section>{% endif %}
 
             <section class="panel panel-body" aria-labelledby="checklist-title">
                 <h2 id="checklist-title" class="section-title mb-3">Checklist</h2>
@@ -57,7 +57,7 @@
             </section>
 
             <section class="panel panel-body" aria-labelledby="comments-title">
-                <h2 id="comments-title" class="section-title mb-3">Team comments <span class="status status-neutral">Internal</span></h2>
+                <h2 id="comments-title" class="section-title mb-3">Team comments <span class="tag">Internal</span></h2>
                 <div class="space-y-4">
                     {% for comment in task.comments.all %}
                     <div class="flex gap-3"><span class="avatar" aria-hidden="true">{{ comment.author.name|default:comment.author.email|default:"?"|make_list|first|upper }}</span>
@@ -72,7 +72,7 @@
             </section>
         </div>
 
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-10 min-w-0">
             <section class="panel panel-body" aria-labelledby="links-title">
                 <h2 id="links-title" class="section-title mb-3">Files and links</h2>
                 <ul class="space-y-2">{% for link in task.links.all %}<li class="text-14"><a href="{{ link.url }}" class="link break-all" rel="noopener noreferrer" target="_blank">{{ link.label }}</a></li>{% empty %}<li class="text-14 text-ink-muted">None yet.</li>{% endfor %}</ul>

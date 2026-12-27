@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ shoot.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto" x-data="{ panel: null }">
+<div class="w-full max-w-6xl" x-data="{ panel: null }">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div class="min-w-0">
-            <p class="meta mb-1"><a href="{% url 'shoots:list' workspace_id=workspace.id %}" class="link">{{ workspace.name }} · Shoots</a></p>
+            <p class="mb-2"><a href="{% url 'shoots:list' workspace_id=workspace.id %}" class="link">Shoots</a></p>
             <h1 class="page-title">{{ shoot.title }}</h1>
             <p class="meta mt-1">{{ shoot.date|date:"l j F Y" }} · call {{ shoot.call_time|time:"H:i" }}{% if shoot.wrap_time %}, wrap {{ shoot.wrap_time|time:"H:i" }}{% endif %}{% if shoot.locations %} · {{ shoot.locations|join:", " }}{% endif %} · {{ shoot.get_status_display }}</p>
         </div>
@@ -17,14 +17,14 @@
 
     {% if conflicts %}<div class="alert-error mb-6" role="alert"><p class="font-semibold">Booking conflicts</p><ul class="mt-1 space-y-0.5 list-disc pl-5">{% for c in conflicts %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
             <section class="panel" aria-labelledby="shots-title">
                 <div class="panel-header"><h2 id="shots-title" class="section-title">Shot list</h2><span class="meta tabular-nums">{{ captured }} of {{ shots|length }} captured</span></div>
                 {% if shots %}
                 <ul class="divide-y divide-hairline">
                     {% for shot in shots %}
-                    <li class="px-5 py-3">
+                    <li class="py-3">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <p class="text-14"><span class="font-mono text-13 text-ink-muted">{{ shot.code|default:"—" }}</span> <span class="font-medium">{{ shot.description }}</span>{% if shot.is_unplanned %} <span class="status status-accent">On-set idea</span>{% endif %}</p>
@@ -55,7 +55,7 @@
             <section class="panel" aria-labelledby="cand-title">
                 <div class="panel-header"><h2 id="cand-title" class="section-title">Planned posts that need a shot</h2></div>
                 <form method="post" action="{% url 'shoots:shots_from_posts' workspace_id=workspace.id shoot_id=shoot.id %}">{% csrf_token %}
-                    <ul class="divide-y divide-hairline">{% for post in candidates %}<li class="px-5 py-2"><label class="flex items-center gap-3 text-14" for="cand-{{ post.id }}"><input id="cand-{{ post.id }}" type="checkbox" name="post_ids" value="{{ post.id }}" class="checkbox" checked> {{ post.title|default:post.caption|default:"Untitled post"|truncatechars:60 }} <span class="meta">· {{ post.proposed_publish_at|default:post.scheduled_at|date:"D j M" }}</span></label></li>{% endfor %}</ul>
+                    <ul class="divide-y divide-hairline">{% for post in candidates %}<li class="py-2"><label class="flex items-center gap-3 text-14" for="cand-{{ post.id }}"><input id="cand-{{ post.id }}" type="checkbox" name="post_ids" value="{{ post.id }}" class="checkbox" checked> {{ post.title|default:post.caption|default:"Untitled post"|truncatechars:60 }} <span class="meta">· {{ post.proposed_publish_at|default:post.scheduled_at|date:"D j M" }}</span></label></li>{% endfor %}</ul>
                     <div class="panel-body border-t border-hairline"><button type="submit" class="btn btn-primary btn-sm">Add to the shot list</button></div>
                 </form>
             </section>
@@ -81,7 +81,7 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-6 min-w-0">
+        <aside class="space-y-10 min-w-0">
             <section class="panel panel-body space-y-3" aria-labelledby="share-title">
                 <h2 id="share-title" class="section-title">Call sheet</h2>
                 {% if shoot.share_enabled %}
@@ -105,7 +105,7 @@
                 <h2 id="crew-title" class="section-title mb-2">Crew and gear</h2>
                 <p class="text-14">{% for u in shoot.crew.all %}{{ u.name|default:u.email }}{% if not forloop.last %}, {% endif %}{% empty %}No crew yet.{% endfor %}</p>
                 {% if shoot.equipment %}<p class="meta mt-2">{{ shoot.equipment|join:", " }}</p>{% endif %}
-                {% if shoot.notes %}<p class="text-14 mt-3"><span class="status status-neutral">Internal</span> {{ shoot.notes }}</p>{% endif %}
+                {% if shoot.notes %}<p class="text-14 mt-3"><span class="tag">Internal</span> {{ shoot.notes }}</p>{% endif %}
             </section>
         </aside>
     </div>

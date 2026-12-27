@@ -149,6 +149,14 @@ SECONDARY: tuple[Section, ...] = (
 )
 
 
+# How the rail groups the sections: what the day needs, the content itself, the business around it.
+RAIL_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("", ("today", "inbox")),
+    ("Content", ("calendar", "approvals", "publishing", "ideas", "research", "shoots", "media")),
+    ("Studio", ("clients", "projects", "reports", "billing", "settings")),
+)
+
+
 def _reverse(name: str | None, **kwargs) -> str | None:
     if not name:
         return None

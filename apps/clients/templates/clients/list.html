@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Clients · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
+<div class="w-full max-w-6xl">
     {% url 'clients:create' as new_url %}
     {% if can_add %}
-    {% include "ds/_page_header.html" with title="Clients" description="Every client, where they are in the pipeline, and what needs attention." action_url=new_url action_label="Add client" %}
+    {% include "ds/_page_header.html" with title="Clients" action_url=new_url action_label="Add client" %}
     {% else %}
-    {% include "ds/_page_header.html" with title="Clients" description="Every client, where they are in the pipeline, and what needs attention." %}
+    {% include "ds/_page_header.html" with title="Clients" %}
     {% endif %}
 
     <nav class="segmented mb-4" aria-label="Saved views">

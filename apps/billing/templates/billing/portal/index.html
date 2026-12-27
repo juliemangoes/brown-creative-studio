@@ -2,7 +2,7 @@
 {% block title %}{% translate "Billing" %} · {{ workspace.name }}{% endblock %}
 {% block content %}
 <div class="space-y-10">
-    <header><h1 class="display-title">{% translate "Billing" %}</h1><p class="text-ink-muted mt-1">{% translate "Proposals, contracts, invoices and receipts." %}</p></header>
+    <header><h1 class="display-title">{% translate "Billing" %}</h1></header>
 
     {% for p in proposals %}{% if p.is_open %}
     <a href="{% url 'billing_portal:proposal' proposal_id=p.id %}" class="panel panel-body flex flex-wrap items-center justify-between gap-3 card-hover-lift">
@@ -38,9 +38,9 @@
     <section class="space-y-2" aria-labelledby="docs-title">
         <h2 id="docs-title" class="section-title">{% translate "Proposals and contracts" %}</h2>
         <ul class="panel divide-y divide-hairline">
-            {% for p in proposals %}<li class="px-5 py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:proposal' proposal_id=p.id %}" class="link">{{ p.title }}</a>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}
-            {% for c in contracts %}<li class="px-5 py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:contract' contract_id=c.id %}" class="link">{{ c.title }}</a>{% include "billing/_status.html" with obj=c %}</li>{% endfor %}
-            {% if not proposals and not contracts %}<li class="px-5 py-3 text-ink-muted">{% translate "None yet." %}</li>{% endif %}
+            {% for p in proposals %}<li class="py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:proposal' proposal_id=p.id %}" class="link">{{ p.title }}</a>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}
+            {% for c in contracts %}<li class="py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:contract' contract_id=c.id %}" class="link">{{ c.title }}</a>{% include "billing/_status.html" with obj=c %}</li>{% endfor %}
+            {% if not proposals and not contracts %}<li class="py-3 text-ink-muted">{% translate "None yet." %}</li>{% endif %}
         </ul>
     </section>
 </div>

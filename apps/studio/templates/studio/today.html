@@ -2,240 +2,206 @@
 {% load ds %}
 {% block title %}Today{% if today.selected %} · {{ today.selected.name }}{% endif %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="w-full max-w-6xl mx-auto">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div class="min-w-0">
-            <p class="meta mb-1">{{ now|date:"l j F" }} · times in {{ studio_tz }}</p>
-            <h1 class="page-title">Today</h1>
-            <p class="text-14 text-ink-muted mt-1 max-w-2xl">
-                {% if today.attention_count %}{{ today.attention_count }} thing{{ today.attention_count|pluralize }} need{{ today.attention_count|pluralize:"s," }} attention{% else %}Nothing urgent{% endif %}{% if today.selected %} for {{ today.selected.name }}{% else %} across {{ today.workspaces|length }} client{{ today.workspaces|length|pluralize }}{% endif %}.
-            </p>
-        </div>
+<div class="w-full max-w-7xl">
+    <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 mb-6">
+        <h1 class="page-title">{{ now|date:"l j F" }}</h1>
+        <p class="text-14 text-ink-muted"><span class="sr-only">Today: </span>{% if today.attention_count %}<span class="text-ink font-medium">{{ today.attention_count }} thing{{ today.attention_count|pluralize }}</span> need{{ today.attention_count|pluralize:"s," }} attention{% else %}Nothing urgent{% endif %}, times in {{ studio_tz }}</p>
     </header>
 
     {% if today.workspaces|length > 1 %}
-    <div class="mb-6"><nav class="segmented" aria-label="Show Today for">
+    <nav class="segmented mb-4" aria-label="Show Today for">
         <a href="{% url 'studio:today' %}" class="segment"{% if not today.selected %} aria-current="page"{% endif %}>All clients</a>
         {% for ws in today.workspaces %}
         <a href="{% url 'studio:today_client' workspace_id=ws.id %}" class="segment"{% if today.selected.id == ws.id %} aria-current="page"{% endif %}>{{ ws.name }}</a>
         {% endfor %}
-    </nav></div>
+    </nav>
     {% endif %}
 
     {% if not today.workspaces %}
-    <div class="panel panel-body">
-        {% url 'clients:list' as clients_url %}
-        {% include "ds/_state.html" with kind="empty" title="No clients yet" body="Today fills up once you work on a client: approvals, what's going out, gaps in the calendar and accounts to reconnect." action_url=clients_url action_label="Go to clients" %}
-    </div>
+    {% url 'clients:list' as clients_url %}
+    {% include "ds/_state.html" with kind="empty" title="No clients yet" body="Add a client to see their approvals, posts and gaps here." action_url=clients_url action_label="Go to clients" %}
     {% else %}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6 min-w-0">
 
-            {# ── Approvals waiting ─────────────────────────────────────── #}
+    {# ── The week: seven days, one column each ─────────────────────── #}
+    <section class="week mb-12" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title" class="sr-only">Next 7 days, {{ today.upcoming_count }} going out</h2>
+        <ol class="week-days">
+            {% for day, items in today.week %}
+            <li class="week-day"{% if forloop.first %} data-today="true"{% endif %}>
+                <h3 class="week-date"><span class="week-weekday">{% if forloop.first %}Today{% else %}{{ day|date:"D" }}{% endif %}</span> <span class="week-number">{{ day|date:"j" }}</span></h3>
+                {% if items %}
+                <ul class="week-items">
+                    {% for item in items %}
+                    <li>
+                        <a href="{{ item.edit_url }}" class="week-post">
+                            <time class="tabular-nums" datetime="{{ item.due|date:'c' }}">{{ item.due|date:"H:i" }}</time>
+                            <span class="week-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:60 }}</span>
+                            {% if not today.selected %}<span class="meta block">{{ item.workspace.name }}</span>{% endif %}
+                            {% status "post" item.status %}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}<p class="meta">Nothing going out</p>{% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div class="lg:col-span-2 space-y-10 min-w-0">
+
+            {% if today.failed %}
+            <section class="panel" aria-labelledby="failed-title">
+                <div class="panel-header"><h2 id="failed-title" class="section-title">Failed to publish <span class="count">{{ today.failed|length }}</span></h2></div>
+                <ul class="divide-y divide-hairline">
+                    {% for item in today.failed %}
+                    <li class="work-row">
+                        <div class="min-w-0">
+                            <a href="{{ item.edit_url }}" class="work-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:80 }}</a>
+                            <p class="meta">{% if not today.selected %}{{ item.workspace.name }}, {% endif %}{{ item.platforms|join:" and " }}</p>
+                        </div>
+                        <p class="text-13 text-danger work-wide">{{ item.error|truncatechars:170 }}</p>
+                        <a href="{% url 'publishing:client' workspace_id=item.workspace.id %}#failed" class="btn btn-secondary btn-sm">Fix<span class="sr-only"> {{ item.post.title|default:"post" }}</span></a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            {% if today.manual_posts %}
+            <section class="panel" aria-labelledby="manual-title">
+                <div class="panel-header"><h2 id="manual-title" class="section-title">Post by hand <span class="count">{{ today.manual_posts|length }}</span></h2></div>
+                <ul class="divide-y divide-hairline">
+                    {% for task in today.manual_posts %}
+                    <li class="work-row">
+                        <div class="min-w-0">
+                            <a href="{% url 'publishing:task' workspace_id=task.workspace_id task_id=task.id %}" class="work-title">{{ task.platform_post.post.title|default:"Untitled post"|truncatechars:80 }}</a>
+                            <p class="meta">{% if not today.selected %}{{ task.workspace.name }}, {% endif %}{{ task.platform_post.social_account.get_platform_display }}</p>
+                        </div>
+                        <p class="text-13">{% if task.assignee %}{{ task.assignee.name|default:task.assignee.email }}{% else %}Nobody assigned{% endif %}</p>
+                        <p class="text-13 tabular-nums">{{ task.due_at|date:"D j M, H:i" }}</p>
+                        <a href="{% url 'publishing:task' workspace_id=task.workspace_id task_id=task.id %}" class="btn btn-secondary btn-sm">Post it<span class="sr-only"> {{ task.platform_post.post.title|default:"post" }}</span></a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            {% if today.publish_problems %}
+            <section class="panel" aria-labelledby="checks-title">
+                <div class="panel-header"><h2 id="checks-title" class="section-title">Won't go out as it stands <span class="count">{{ today.publish_problems|length }}</span></h2><span class="meta">Next 24 hours</span></div>
+                <ul class="divide-y divide-hairline">
+                    {% for pp, problems in today.publish_problems %}
+                    <li class="work-row">
+                        <div class="min-w-0">
+                            <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="work-title">{{ pp.post.title|default:"Untitled post"|truncatechars:80 }}</a>
+                            <p class="meta">{% if not today.selected %}{{ pp.post.workspace.name }}, {% endif %}{{ pp.social_account.get_platform_display }}</p>
+                        </div>
+                        <div class="text-13 text-danger work-wide">{% for issue in problems %}<p>{{ issue.message }}</p>{% endfor %}</div>
+                        <p class="text-13 tabular-nums">{{ pp.due|date:"D j M, H:i" }}</p>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
             <section class="panel" aria-labelledby="approvals-title">
-                <div class="panel-header">
-                    <h2 id="approvals-title" class="section-title">Approvals waiting <span class="tabular-nums text-ink-muted font-normal">{{ today.approvals|length }}</span></h2>
-                    <span class="meta">Soonest due first</span>
-                </div>
+                <div class="panel-header"><h2 id="approvals-title" class="section-title">Waiting for approval <span class="count">{{ today.approvals|length }}</span></h2></div>
                 {% if today.approvals %}
                 <ul class="divide-y divide-hairline">
                     {% for item in today.approvals %}
-                    <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 py-3">
-                        <div class="min-w-0 flex-1 basis-64">
-                            {% if not today.selected %}<p class="meta">{{ item.workspace.name }}</p>{% endif %}
-                            <a href="{{ item.edit_url }}" class="text-14 font-medium text-ink hover:underline">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:80 }}</a>
-                            <p class="meta mt-0.5">
-                                Waiting on {{ item.waiting_on|lower }}{% if item.platforms %} · {{ item.platforms|join:", " }}{% endif %}
-                                · {% if item.due %}{% if item.overdue %}<span class="text-danger font-medium">was due {{ item.due|timesince:now }} ago</span>{% else %}due {{ item.due|date:"D j M, H:i" }}{% endif %}{% else %}no date set{% endif %}
-                            </p>
+                    <li class="work-row">
+                        <div class="min-w-0">
+                            <a href="{{ item.edit_url }}" class="work-title">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:80 }}</a>
+                            <p class="meta">{% if not today.selected %}{{ item.workspace.name }}{% if item.platforms %}, {% endif %}{% endif %}{{ item.platforms|join:" and " }}</p>
                         </div>
-                        <div class="flex items-center gap-3 flex-shrink-0">
-                            {% if item.overdue %}<span class="status status-danger">Overdue</span>{% elif item.due_soon %}<span class="status status-warning">Due within 48 h</span>{% else %}{% status "post" item.status %}{% endif %}
-                            <a href="{{ item.review_url }}" class="btn btn-secondary btn-sm">Review<span class="sr-only"> {{ item.post.title|default:"post" }}</span></a>
-                        </div>
+                        <p class="text-13">{{ item.waiting_on }}</p>
+                        <p class="text-13 tabular-nums">{% if not item.due %}<span class="text-ink-muted">No date set</span>{% elif item.overdue %}<span class="text-danger font-medium">Late, was {{ item.due|date:"D j M, H:i" }}</span>{% else %}{{ item.due|date:"D j M, H:i" }}{% endif %}</p>
+                        <a href="{{ item.review_url }}" class="btn btn-secondary btn-sm">Review<span class="sr-only"> {{ item.post.title|default:"post" }}</span></a>
                     </li>
                     {% endfor %}
                 </ul>
-                {% else %}
-                <div class="panel-body">{% include "ds/_state.html" with kind="empty" title="Nothing waiting for approval" body="Posts sent for internal review or to the client show here, soonest due first." %}</div>
-                {% endif %}
+                {% else %}<p class="row text-14 text-ink-muted">Nothing waiting for approval.</p>{% endif %}
             </section>
-
-            {# ── Failed posts ──────────────────────────────────────────── #}
-            {% if today.failed %}
-            <section class="panel" aria-labelledby="failed-title">
-                <div class="panel-header"><h2 id="failed-title" class="section-title">Failed to publish <span class="tabular-nums text-ink-muted font-normal">{{ today.failed|length }}</span></h2><span class="status status-danger">Act now</span></div>
-                <ul class="divide-y divide-hairline">
-                    {% for item in today.failed %}
-                    <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 py-3">
-                        <div class="min-w-0 flex-1 basis-64">
-                            {% if not today.selected %}<p class="meta">{{ item.workspace.name }}</p>{% endif %}
-                            <a href="{{ item.edit_url }}" class="text-14 font-medium text-ink hover:underline">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:80 }}</a>
-                            <p class="meta mt-0.5">{{ item.platforms|join:", " }}{% if item.due %} · was due {{ item.due|date:"D j M, H:i" }}{% endif %}</p>
-                            {% if item.error %}<p class="text-13 text-danger mt-1">{{ item.error|truncatechars:160 }}</p>{% endif %}
-                        </div>
-                        <a href="{{ item.edit_url }}" class="btn btn-secondary btn-sm flex-shrink-0">Fix and retry<span class="sr-only"> {{ item.post.title|default:"post" }}</span></a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
-
-            {# ── Publishing: posted by hand, and problems before it goes out (Phase 6) ── #}
-            {% if today.manual_posts %}
-            <section class="panel" aria-labelledby="manual-title">
-                <div class="panel-header"><h2 id="manual-title" class="section-title">Post by hand <span class="tabular-nums text-ink-muted font-normal">{{ today.manual_posts|length }}</span></h2><span class="status status-warning">Manual action needed</span></div>
-                <ul class="divide-y divide-hairline">
-                    {% for task in today.manual_posts %}
-                    <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 py-3">
-                        <div class="min-w-0 flex-1 basis-64">
-                            {% if not today.selected %}<p class="meta">{{ task.workspace.name }}</p>{% endif %}
-                            <a href="{% url 'publishing:task' workspace_id=task.workspace_id task_id=task.id %}" class="text-14 font-medium text-ink hover:underline">{{ task.platform_post.post.title|default:"Untitled post"|truncatechars:80 }}</a>
-                            <p class="meta mt-0.5">{{ task.platform_post.social_account.get_platform_display }} · due {{ task.due_at|date:"D j M, H:i" }} · {% if task.assignee %}{{ task.assignee.name|default:task.assignee.email }}{% else %}nobody assigned{% endif %}</p>
-                        </div>
-                        <a href="{% url 'publishing:task' workspace_id=task.workspace_id task_id=task.id %}" class="btn btn-secondary btn-sm flex-shrink-0">Post it<span class="sr-only"> {{ task.platform_post.post.title|default:"post" }}</span></a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
-            {% if today.publish_problems %}
-            <section class="panel" aria-labelledby="checks-title">
-                <div class="panel-header"><h2 id="checks-title" class="section-title">Won't go out as it stands <span class="tabular-nums text-ink-muted font-normal">{{ today.publish_problems|length }}</span></h2><span class="status status-danger">Next 24 hours</span></div>
-                <ul class="divide-y divide-hairline">
-                    {% for pp, problems in today.publish_problems %}
-                    <li class="px-5 py-3">
-                        {% if not today.selected %}<p class="meta">{{ pp.post.workspace.name }}</p>{% endif %}
-                        <a href="{% url 'composer:compose_edit' workspace_id=pp.post.workspace_id post_id=pp.post_id %}" class="text-14 font-medium text-ink hover:underline">{{ pp.post.title|default:"Untitled post"|truncatechars:80 }}</a>
-                        <p class="meta mt-0.5">{{ pp.social_account.get_platform_display }} · {{ pp.due|date:"D j M, H:i" }}</p>
-                        {% for issue in problems %}<p class="text-13 text-danger mt-1">{{ issue.message }}</p>{% endfor %}
-                    </li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
 
             {% if today.reports_to_approve %}
             <section class="panel" aria-labelledby="rep-title">
-                <div class="panel-header"><h2 id="rep-title" class="section-title">Reports to approve <span class="tabular-nums text-ink-muted font-normal">{{ today.reports_to_approve|length }}</span></h2></div>
+                <div class="panel-header"><h2 id="rep-title" class="section-title">Reports to approve <span class="count">{{ today.reports_to_approve|length }}</span></h2></div>
                 <ul class="divide-y divide-hairline">{% for r in today.reports_to_approve %}
-                    <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-3"><div class="min-w-0">{% if not today.selected %}<p class="meta">{{ r.workspace.name }}</p>{% endif %}<a href="{% url 'reports:report' workspace_id=r.workspace_id report_id=r.id %}" class="text-14 font-medium text-ink hover:underline">{{ r.title }}</a></div><a href="{% url 'reports:report' workspace_id=r.workspace_id report_id=r.id %}" class="btn btn-secondary btn-sm">Review<span class="sr-only"> {{ r.title }}</span></a></li>{% endfor %}</ul>
+                    <li class="work-row"><a href="{% url 'reports:report' workspace_id=r.workspace_id report_id=r.id %}" class="work-title work-wide">{{ r.title }}</a><a href="{% url 'reports:report' workspace_id=r.workspace_id report_id=r.id %}" class="btn btn-secondary btn-sm">Review<span class="sr-only"> {{ r.title }}</span></a></li>{% endfor %}</ul>
             </section>
             {% endif %}
 
-            {# ── Overdue tasks ─────────────────────────────────────────── #}
             {% if today.overdue_tasks %}
             <section class="panel" aria-labelledby="tasks-title">
-                <div class="panel-header"><h2 id="tasks-title" class="section-title">Overdue tasks <span class="tabular-nums text-ink-muted font-normal">{{ today.overdue_tasks|length }}</span></h2><a href="{% url 'projects:all' %}?due=overdue" class="link text-13">All overdue</a></div>
+                <div class="panel-header"><h2 id="tasks-title" class="section-title">Overdue tasks <span class="count">{{ today.overdue_tasks|length }}</span></h2><a href="{% url 'projects:all' %}?due=overdue" class="link text-13">All overdue</a></div>
                 <ul class="divide-y divide-hairline">
                     {% for task in today.overdue_tasks %}
-                    <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-5 py-3">
-                        <div class="min-w-0 flex-1 basis-64">
-                            <a href="{% url 'projects:task' workspace_id=task.workspace_id task_id=task.id %}" class="text-14 font-medium text-ink hover:underline">{{ task.title }}</a>
-                            <p class="meta">{% if not today.selected %}{{ task.workspace.name }} · {% endif %}{{ task.project.name }}{% if task.assignee %} · {{ task.assignee.name|default:task.assignee.email }}{% else %} · not assigned{% endif %}</p>
+                    <li class="work-row">
+                        <div class="min-w-0">
+                            <a href="{% url 'projects:task' workspace_id=task.workspace_id task_id=task.id %}" class="work-title">{{ task.title }}</a>
+                            <p class="meta">{% if not today.selected %}{{ task.workspace.name }}, {% endif %}{{ task.project.name }}</p>
                         </div>
-                        <span class="text-13 text-danger font-medium tabular-nums">was due {{ task.due_on|date:"j M" }}</span>
+                        <p class="text-13">{% if task.assignee %}{{ task.assignee.name|default:task.assignee.email }}{% else %}<span class="text-ink-muted">Nobody assigned</span>{% endif %}</p>
+                        <p class="text-13 text-danger font-medium tabular-nums">Late, was {{ task.due_on|date:"D j M" }}</p>
                     </li>
                     {% endfor %}
                 </ul>
             </section>
             {% endif %}
-
-            {# ── Next 7 days ───────────────────────────────────────────── #}
-            <section class="panel" aria-labelledby="upcoming-title">
-                <div class="panel-header">
-                    <h2 id="upcoming-title" class="section-title">Next 7 days <span class="tabular-nums text-ink-muted font-normal">{{ today.upcoming_count }}</span></h2>
-                    {% if today.selected %}<a href="{% url 'calendar:calendar' workspace_id=today.selected.id %}" class="link text-13">Calendar</a>{% else %}<a href="{% url 'organizations:cross_workspace_calendar' %}" class="link text-13">All calendars</a>{% endif %}
-                </div>
-                {% if today.upcoming %}
-                <div class="divide-y divide-hairline">
-                    {% for day, items in today.upcoming.items %}
-                    <div class="px-5 py-3">
-                        <h3 class="text-13 font-medium text-ink-muted mb-2">{% if day == today_date %}Today{% else %}{{ day|date:"l j M" }}{% endif %}</h3>
-                        <ul class="space-y-2">
-                            {% for item in items %}
-                            <li class="flex items-center justify-between gap-4">
-                                <div class="min-w-0 flex items-baseline gap-3">
-                                    <time class="text-13 tabular-nums text-ink-muted w-11 flex-shrink-0" datetime="{{ item.due|date:'c' }}">{{ item.due|date:"H:i" }}</time>
-                                    <span class="min-w-0">
-                                        <a href="{{ item.edit_url }}" class="text-14 text-ink hover:underline truncate block">{{ item.post.title|default:item.post.caption|default:"Untitled post"|truncatechars:70 }}</a>
-                                        <span class="meta">{% if not today.selected %}{{ item.workspace.name }} · {% endif %}{{ item.platforms|join:", " }}</span>
-                                    </span>
-                                </div>
-                                {% status "post" item.status %}
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                    {% endfor %}
-                </div>
-                {% else %}
-                <div class="panel-body">{% include "ds/_state.html" with kind="empty" title="Nothing going out this week" body="Scheduled and planned posts for the next 7 days show here by day. Check the content gaps to plan more." %}</div>
-                {% endif %}
-            </section>
         </div>
 
-        <aside class="space-y-6 min-w-0">
-            {# ── Content gaps ─────────────────────────────────────────── #}
+        <aside class="space-y-10 min-w-0">
+            {% if today.gaps %}
             <section class="panel" aria-labelledby="gaps-title">
                 <div class="panel-header"><h2 id="gaps-title" class="section-title">Content gaps, next 30 days</h2></div>
-                {% if today.gaps %}
                 <ul class="divide-y divide-hairline">
                     {% for gap in today.gaps %}
-                    <li class="px-5 py-3">
-                        <div class="flex items-center justify-between gap-3">
-                            <a href="{{ gap.signal.url }}" class="text-14 font-medium text-ink hover:underline">{{ gap.workspace.name }}</a>
-                            <span class="status status-{{ gap.signal.tone }}">{% if gap.signal.tone == "danger" %}Thin{% else %}Short{% endif %}</span>
-                        </div>
-                        <p class="meta mt-0.5">{{ gap.signal.detail }}</p>
-                    </li>
-                    {% endfor %}
-                </ul>
-                {% else %}
-                <div class="panel-body text-14 text-ink-muted">Every active client has a full month planned.</div>
-                {% endif %}
-            </section>
-
-            {# ── Money ───────────────────────────────────────────────── #}
-            {% if today.overdue_invoices or today.payments_to_confirm %}
-            <section class="panel" aria-labelledby="money-title">
-                <div class="panel-header"><h2 id="money-title" class="section-title">Invoices</h2><a href="{% if today.selected %}{% url 'billing:client' workspace_id=today.selected.id %}{% else %}{% url 'billing:index' %}{% endif %}" class="link text-13">Billing</a></div>
-                <ul class="divide-y divide-hairline">
-                    {% if today.payments_to_confirm %}<li class="px-5 py-3 flex items-center justify-between gap-3"><span class="text-14">Client payment{{ today.payments_to_confirm|pluralize }} to confirm</span><span class="status status-warning">{{ today.payments_to_confirm }}</span></li>{% endif %}
-                    {% for inv in today.overdue_invoices %}
-                    <li class="px-5 py-3">
-                        <div class="flex items-center justify-between gap-3"><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="text-14 font-medium text-ink hover:underline">{{ inv.number }}</a><span class="status status-danger">{{ inv.days_overdue }} d overdue</span></div>
-                        <p class="meta mt-0.5">{% if not today.selected %}{{ inv.workspace.name }} · {% endif %}{{ inv.currency }} {{ inv.balance }} unpaid</p>
+                    <li class="py-3">
+                        <a href="{{ gap.signal.url }}" class="work-title">{{ gap.workspace.name }}</a>
+                        <p class="text-13 {% if gap.signal.tone == 'danger' %}text-danger{% else %}text-ink-muted{% endif %}">{{ gap.signal.detail }}</p>
                     </li>
                     {% endfor %}
                 </ul>
             </section>
             {% endif %}
 
-            {# ── Shoot days ──────────────────────────────────────────── #}
+            {% if today.overdue_invoices or today.payments_to_confirm %}
+            <section class="panel" aria-labelledby="money-title">
+                <div class="panel-header"><h2 id="money-title" class="section-title">Money</h2><a href="{% if today.selected %}{% url 'billing:client' workspace_id=today.selected.id %}{% else %}{% url 'billing:index' %}{% endif %}" class="link text-13">Billing</a></div>
+                <ul class="divide-y divide-hairline">
+                    {% if today.payments_to_confirm %}<li class="py-3 text-14 font-medium">{{ today.payments_to_confirm }} payment{{ today.payments_to_confirm|pluralize }} to confirm</li>{% endif %}
+                    {% for inv in today.overdue_invoices %}
+                    <li class="py-3">
+                        <div class="flex items-baseline justify-between gap-3"><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="work-title">{{ inv.number }}</a><span class="text-14 font-medium tabular-nums">{{ inv.currency }} {{ inv.balance }}</span></div>
+                        <p class="text-13 text-ink-muted">{% if not today.selected %}{{ inv.workspace.name }}, {% endif %}<span class="text-danger">{{ inv.days_overdue }} day{{ inv.days_overdue|pluralize }} late</span></p>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
             {% if today.shoots or today.needs_shoot %}
             <section class="panel" aria-labelledby="shoots-title">
                 <div class="panel-header">
-                    <h2 id="shoots-title" class="section-title">Shoot days, next 2 weeks</h2>
+                    <h2 id="shoots-title" class="section-title">Shoot days</h2>
                     <a href="{% if today.selected %}{% url 'shoots:list' workspace_id=today.selected.id %}{% else %}{% url 'shoots:all' %}{% endif %}" class="link text-13">Shoots</a>
                 </div>
                 <ul class="divide-y divide-hairline">
                     {% for row in today.shoots %}
-                    <li class="px-5 py-3">
-                        <div class="flex items-center justify-between gap-3">
-                            <a href="{{ row.url }}" class="text-14 font-medium text-ink hover:underline min-w-0 truncate">{{ row.shoot.title }}</a>
-                            {% if row.missing %}<span class="status status-warning">{{ row.missing|length }} to sort</span>{% else %}<span class="status status-success">Ready</span>{% endif %}
-                        </div>
-                        <p class="meta mt-0.5">{% if not today.selected %}{{ row.shoot.workspace.name }} · {% endif %}{% if row.shoot.date == today_date %}Today{% else %}{{ row.shoot.date|date:"D j M" }}{% endif %}, call {{ row.shoot.call_time|time:"H:i" }} · {{ row.shots }} shot{{ row.shots|pluralize }}</p>
-                        {% if row.missing %}<p class="meta mt-0.5">Missing: {{ row.missing|join:"; " }}</p>{% endif %}
+                    <li class="py-3">
+                        <a href="{{ row.url }}" class="work-title">{{ row.shoot.title }}</a>
+                        <p class="text-13 text-ink-muted">{% if not today.selected %}{{ row.shoot.workspace.name }}, {% endif %}{% if row.shoot.date == today_date %}today{% else %}{{ row.shoot.date|date:"D j M" }}{% endif %} at {{ row.shoot.call_time|time:"H:i" }}, {{ row.shots }} shot{{ row.shots|pluralize }}</p>
+                        {% if row.missing %}<ul class="mt-1 text-13 text-warning">{% for m in row.missing %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
                     </li>
                     {% endfor %}
                     {% if today.needs_shoot %}
-                    <li class="px-5 py-3">
-                        <p class="text-14 font-medium text-ink">Posts that need a shoot <span class="tabular-nums text-ink-muted font-normal">{{ today.needs_shoot|length }}</span></p>
-                        <ul class="mt-1 space-y-0.5">
+                    <li class="py-3">
+                        <p class="text-14 font-medium">Posts with no shoot yet <span class="count">{{ today.needs_shoot|length }}</span></p>
+                        <ul class="mt-1 space-y-1 text-13">
                             {% for plan in today.needs_shoot|slice:":5" %}
-                            <li class="meta"><a href="{% url 'planning:post' workspace_id=plan.workspace_id post_id=plan.post_id %}" class="link">{{ plan.post.title|default:"Untitled post"|truncatechars:50 }}</a>{% if not today.selected %} · {{ plan.workspace.name }}{% endif %} · for {{ plan.target_date|date:"j M" }}</li>
+                            <li class="flex items-baseline justify-between gap-3"><a href="{% url 'planning:post' workspace_id=plan.workspace_id post_id=plan.post_id %}" class="truncate hover:underline">{{ plan.post.title|default:"Untitled post"|truncatechars:50 }}</a><span class="text-ink-muted tabular-nums flex-shrink-0">{{ plan.target_date|date:"j M" }}</span></li>
                             {% endfor %}
                         </ul>
                     </li>
@@ -244,34 +210,27 @@
             </section>
             {% endif %}
 
-            {# ── Accounts to reconnect ───────────────────────────────── #}
+            {% if today.accounts %}
             <section class="panel" aria-labelledby="accounts-title">
                 <div class="panel-header"><h2 id="accounts-title" class="section-title">Accounts to reconnect</h2></div>
-                {% if today.accounts %}
                 <ul class="divide-y divide-hairline">
                     {% for row in today.accounts %}
-                    <li class="flex items-center justify-between gap-3 px-5 py-3">
-                        <div class="min-w-0">
-                            <a href="{{ row.url }}" class="text-14 font-medium text-ink hover:underline">{{ row.account.account_name }}</a>
-                            <p class="meta">{% if not today.selected %}{{ row.workspace.name }} · {% endif %}{{ row.account.get_platform_display }}</p>
-                        </div>
+                    <li class="flex items-start justify-between gap-3 py-3">
+                        <div class="min-w-0"><a href="{{ row.url }}" class="work-title">{{ row.account.account_name }}</a><p class="meta">{{ row.account.get_platform_display }}</p></div>
                         <span class="status status-{{ row.tone }}">{{ row.account.get_connection_status_display }}</span>
                     </li>
                     {% endfor %}
                 </ul>
-                {% else %}
-                <div class="panel-body text-14 text-ink-muted">All connected accounts are working.</div>
-                {% endif %}
             </section>
+            {% endif %}
 
-            {# ── Brand sign-offs ────────────────────────────────────── #}
             {% if today.brand_signoffs %}
             <section class="panel" aria-labelledby="brand-title">
                 <div class="panel-header"><h2 id="brand-title" class="section-title">Brand sign-offs</h2></div>
                 <ul class="divide-y divide-hairline">
                     {% for stage in today.brand_signoffs %}
-                    <li class="flex items-center justify-between gap-3 px-5 py-3">
-                        <div class="min-w-0"><a href="{% url 'brand:stages' workspace_id=stage.workspace_id %}" class="text-14 font-medium text-ink hover:underline">{{ stage.get_key_display }}</a><p class="meta">{% if not today.selected %}{{ stage.workspace.name }} · {% endif %}{% if stage.status == "awaiting_signoff" %}sent {{ stage.sent_at|timesince }} ago{% else %}changes asked for{% endif %}</p></div>
+                    <li class="flex items-start justify-between gap-3 py-3">
+                        <div class="min-w-0"><a href="{% url 'brand:stages' workspace_id=stage.workspace_id %}" class="work-title">{{ stage.get_key_display }}</a><p class="meta">{% if not today.selected %}{{ stage.workspace.name }}{% endif %}{% if stage.status == "awaiting_signoff" %}{% if not today.selected %}, {% endif %}sent {{ stage.sent_at|timesince }} ago{% endif %}</p></div>
                         {% status "brand_stage" stage.status %}
                     </li>
                     {% endfor %}
@@ -279,25 +238,19 @@
             </section>
             {% endif %}
 
-            {# ── Stalled onboarding ──────────────────────────────────── #}
+            {% if today.stalled %}
             <section class="panel" aria-labelledby="stalled-title">
                 <div class="panel-header"><h2 id="stalled-title" class="section-title">Stalled onboarding</h2></div>
-                {% if today.stalled %}
                 <ul class="divide-y divide-hairline">
                     {% for row in today.stalled %}
-                    <li class="px-5 py-3">
-                        <div class="flex items-center justify-between gap-3">
-                            <a href="{% url 'client_onboarding:run' workspace_id=row.workspace.id %}" class="text-14 font-medium text-ink hover:underline">{{ row.workspace.name }}</a>
-                            {% if row.has_run %}<span class="meta tabular-nums">{{ row.done }} of {{ row.total }} steps</span>{% endif %}
-                        </div>
-                        <p class="meta mt-0.5">{% if not row.has_run %}In Onboarding for {{ row.days }} days; not started yet{% elif row.waiting_on == "client" %}No response from the client for {{ row.quiet_days }} day{{ row.quiet_days|pluralize }}{% else %}Waiting on the studio · {{ row.days }} days in{% endif %}</p>
+                    <li class="py-3">
+                        <div class="flex items-baseline justify-between gap-3"><a href="{% url 'client_onboarding:run' workspace_id=row.workspace.id %}" class="work-title">{{ row.workspace.name }}</a>{% if row.has_run %}<span class="meta tabular-nums">{{ row.done }} of {{ row.total }}</span>{% endif %}</div>
+                        <p class="text-13 text-ink-muted">{% if not row.has_run %}In Onboarding for {{ row.days }} days; not started yet{% elif row.waiting_on == "client" %}No response from the client for {{ row.quiet_days }} day{{ row.quiet_days|pluralize }}{% else %}Waiting on the studio, {{ row.days }} days in{% endif %}</p>
                     </li>
                     {% endfor %}
                 </ul>
-                {% else %}
-                <div class="panel-body text-14 text-ink-muted">Every onboarding is moving.</div>
-                {% endif %}
             </section>
+            {% endif %}
         </aside>
     </div>
     {% endif %}
