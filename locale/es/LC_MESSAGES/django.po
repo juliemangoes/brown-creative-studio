@@ -2690,3 +2690,47 @@ msgstr "Sin definir"
 #: apps/clients/forms.py
 msgid "Choose"
 msgstr "Elija"
+
+#: apps/shoots/models.py
+msgid "A-roll"
+msgstr "Toma principal (A-roll)"
+
+#: apps/shoots/models.py
+msgid "B-roll"
+msgstr "Tomas de apoyo (B-roll)"
+
+#: apps/shoots/models.py
+msgid "Voice-over"
+msgstr "Voz en off"
+
+#: apps/shoots/models.py
+msgid "Sound"
+msgstr "Sonido"
+
+#: apps/shoots/models.py
+msgid "Wide"
+msgstr "Plano general"
+
+#: apps/shoots/models.py
+msgid "Medium"
+msgstr "Plano medio"
+
+#: apps/shoots/models.py
+msgid "Close-up"
+msgstr "Primer plano"
+
+#: apps/shoots/models.py
+msgid "Extreme close-up"
+msgstr "Plano detalle"
+
+#: apps/shoots/models.py
+msgid "Overhead"
+msgstr "Cenital"
+
+#: apps/shoots/models.py
+msgid "Point of view"
+msgstr "Punto de vista"
+
+#: apps/shoots/models.py
+msgid "What to say"
+msgstr "Lo que hay que decir"

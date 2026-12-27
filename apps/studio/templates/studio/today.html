@@ -46,21 +46,27 @@
         {% endif %}{% endwith %}
 
         {# ── Three figures ───────────────────────────────────────── #}
-        <ul class="figures figures-row sm:grid-cols-3" aria-label="This week">
+        <ul class="figures figures-row sm:grid-cols-3" aria-label="At a glance">
             <li>
-                <div class="stat-head"><span class="glyph">{% include "studio/shell/_icon.html" with name="publishing" %}</span>{% if today.published_change %}<span class="chip chip-highlight" title="Compared with the 7 days before">{{ today.published_change|stringformat:"+d" }}<span class="sr-only"> compared with the 7 days before</span></span>{% endif %}</div>
-                <p class="stat-value">{{ today.published.0 }}</p>
-                <p class="stat-label">Published<span class="max-sm:sr-only"> in the last 7 days</span></p>
+                <a href="{% if today.selected %}{% url 'publishing:client' workspace_id=today.selected.id %}{% else %}{% url 'publishing:queue' %}{% endif %}" class="figure">
+                    <span class="figure-name"><span class="glyph">{% include "studio/shell/_icon.html" with name="publishing" %}</span>Published</span>
+                    <span class="stat-value">{{ today.published.0 }}</span>
+                    <span class="stat-label"><span class="max-sm:hidden">post{{ today.published.0|pluralize }} in the </span>last 7 days{% if today.published_change %}<span class="max-sm:hidden">, {% if today.published_change > 0 %}up{% else %}down{% endif %} from {{ today.published.1 }}</span>{% endif %}</span>
+                </a>
             </li>
             <li>
-                <div class="stat-head"><span class="glyph">{% include "studio/shell/_icon.html" with name="approvals" %}</span>{% if today.late_approvals %}<span class="chip status-danger">{{ today.late_approvals }} late</span>{% endif %}</div>
-                <p class="stat-value">{{ today.approvals|length }}</p>
-                <p class="stat-label"><span class="max-sm:hidden">Waiting for approval</span><span class="sm:hidden">To approve</span></p>
+                <a href="{% if today.selected %}{{ calendar_url }}?mode=list&amp;tab=approvals{% else %}{% url 'studio:approvals' %}{% endif %}" class="figure">
+                    <span class="figure-name"><span class="glyph">{% include "studio/shell/_icon.html" with name="approvals" %}</span><span class="max-sm:hidden">Waiting for approval</span><span class="sm:hidden">To approve</span></span>
+                    <span class="stat-value">{{ today.approvals|length }}</span>
+                    <span class="stat-label">post{{ today.approvals|length|pluralize }}{% if today.late_approvals %}, <span class="text-danger">{{ today.late_approvals }} late</span>{% endif %}</span>
+                </a>
             </li>
             <li>
-                <div class="stat-head"><span class="glyph">{% include "studio/shell/_icon.html" with name="flag" %}</span></div>
-                <p class="stat-value">{{ today.overdue_tasks|length }}</p>
-                <p class="stat-label">Overdue task{{ today.overdue_tasks|length|pluralize }}</p>
+                <a href="{% url 'projects:all' %}?due=overdue" class="figure">
+                    <span class="figure-name"><span class="glyph">{% include "studio/shell/_icon.html" with name="flag" %}</span>Overdue</span>
+                    <span class="stat-value">{{ today.overdue_tasks|length }}</span>
+                    <span class="stat-label">task{{ today.overdue_tasks|length|pluralize }}<span class="max-sm:hidden"> past the due date</span></span>
+                </a>
             </li>
         </ul>
     </div>

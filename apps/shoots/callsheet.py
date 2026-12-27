@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from fpdf import FPDF
 
+from apps.shoots import shotlist
+
 INK = (43, 33, 27)
 MUTED = (110, 96, 86)
 ACCENT = (107, 79, 58)
@@ -111,10 +113,16 @@ def render_pdf(shoot, *, studio_name, contact_line="") -> bytes:
         section("Before the shoot, please")
         for item in shoot.prep_checklist:
             para(f"[{'x' if item.get('done') else ' '}] {item.get('text', '')}")
-    shots = list(shoot.shots.order_by("position", "code"))
-    if shots:
-        section(f"Shot list ({len(shots)})")
-        for shot in shots:
-            extra = " · ".join(x for x in (shot.get_priority_display(), shot.location) if x)
-            para(f"{shot.code}  {shot.description}" + (f"  ({extra})" if extra else ""))
+    shots = [s for s in shoot.shots.order_by("position", "code") if not s.later]
+    lines = [s for s in shoot.shots.order_by("position", "code") if s.script.strip()] if shoot.share_script else []
+    if lines:
+        section("What to say")
+        for shot in lines:
+            para(f"{shot.who or shot.get_kind_display()}: {shot.script}")
+            pdf.ln(1.5)
+    for group in shotlist.by_place(shots, shoot):
+        section(f"Shot list: {group['place']}" if group["place"] else "Shot list")
+        for shot in group["shots"]:
+            extra = " · ".join(str(x) for x in (shot.get_kind_display(), shot.get_priority_display()) if x)
+            para(f"{shot.code}  {shot.description}  ({extra})")
     return bytes(pdf.output())

@@ -928,6 +928,37 @@ class _Builder:
         image.save(buf, "PNG")
         return SimpleUploadedFile(name, buf.getvalue(), content_type="image/png")
 
+    def _december_shots(self, shoot, table, dawn, owner):
+        """A planned day: photos for one post; a reel with lines to camera, cutaways and a voice-over."""
+        from apps.shoots import services as shoots
+
+        kitchen, patio = shoot.locations
+        rosa = "Rosa Chi"
+        for post, fields in (
+            (dawn, {"kind": "a_roll", "description": "Rosa lights the comal and says good morning", "framing": "medium",
+                    "movement": "tripod", "orientation": "vertical", "who": rosa, "location": kitchen, "seconds": 8,
+                    "script": "Good morning. It's five o'clock, and the comal is already hot. "
+                              "This is how every day starts at Casa Maya.", "needs": "Lapel mic"}),
+            (dawn, {"kind": "b_roll", "description": "First flame under the comal", "framing": "macro",
+                    "movement": "handheld", "orientation": "vertical", "location": kitchen, "slow_motion": True,
+                    "seconds": 3}),
+            (dawn, {"kind": "b_roll", "description": "Hands pressing the first tortilla", "framing": "close",
+                    "orientation": "vertical", "location": kitchen, "seconds": 4, "needs": "Masa, tortilla press"}),
+            (dawn, {"kind": "sound", "description": "The comal, close, nobody talking", "location": kitchen}),
+            (dawn, {"kind": "b_roll", "description": "Light coming in over the patio", "framing": "wide",
+                    "movement": "push_in", "orientation": "both", "location": patio, "seconds": 4}),
+            (dawn, {"kind": "voice", "description": "Closing line over the patio", "later": True, "who": rosa}),
+            (table, {"kind": "photo", "description": "Christmas table for six", "framing": "overhead",
+                     "orientation": "both", "location": patio, "minutes": 25, "needs": "Red linen, candles, ladder"}),
+            (table, {"kind": "photo", "description": "Ponche being poured", "framing": "close",
+                     "orientation": "vertical", "location": patio, "needs": "Clay cups"}),
+            (table, {"kind": "photo", "description": "Don Pedro raising a cup", "framing": "medium", "who": "Don Pedro",
+                     "location": patio, "priority": "nice"}),
+            (None, {"kind": "photo", "description": "Menu card on the table", "framing": "close", "location": patio,
+                    "priority": "nice"}),
+        ):  # fmt: skip
+            shoots.add_shot(shoot, post=post, user=owner, **fields)
+
     def content_operations(self):
         """Run with the real review rules on (outside ``bypass``), each step at its own invented time."""
         from unittest import mock
@@ -1081,8 +1112,7 @@ class _Builder:
             created_by=owner,
         )
         december.crew.add(owner, freelancer)
-        shoots.shots_from_posts(december, [p.post for p in needs[:2]], owner)
-        shoots.add_shot(december, description="Menu card on the table", priority="nice", user=owner)
+        self._december_shots(december, needs[0].post, needs[1].post, owner)
 
         # A Luma shoot the same morning with the same camera and the owner: a booking conflict to resolve.
         luma_shoot = Shoot.objects.create(

@@ -59,6 +59,21 @@ short entries on phones (`.table-stack`), empty choices in forms say "Not set" o
 (`apps/clients/forms.py`), a chart covers only the days that have figures, percentages in goals carry
 their sign, Today is a third shorter on phones with what needs attention first (long lists show three rows), and a credit note no longer offers "Record a payment". The Plan's warnings are one row per post (`Warning.subject`).
 
+### Today's figures (`apps/studio`, fork only)
+
+- Each figure is a link with its name above the number and what it counts below it.
+
+### Shot lists (`apps/shoots`, fork only)
+
+- A shot has a type (A-roll, B-roll, voice-over, sound, photo), framing, movement, orientation, who is in
+  it, what is said, props, clip length and time to film (migration `shoots.0002`). The planning logic is
+  in `apps/shoots/shotlist.py`: starter sets for a post, what a post still misses, the day's time against
+  the booking, filming order by place, and the packing list.
+- On-set mode opens the next shot, works through the list by place, has a teleprompter, and takes clip
+  numbers, which match the camera's own files on upload. Voice-overs can be recorded later.
+- Script lines reach the call sheet only when `Shoot.share_script` is on. Notes, props and clip numbers never do.
+- `.side-panel` now sits above its backdrop: every side panel in the app was drawn under the dimming.
+
 ### New page
 
 - `/approvals/` (`studio:approvals`): everything waiting for approval across the clients a

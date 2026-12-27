@@ -2,28 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#2B211B">
     <title>On set · {{ shoot.title }}</title>
     {% include "studio/_theme_init.html" %}
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
 </head>
 <body class="bg-canvas text-ink min-h-screen">
-    <main id="onset" class="max-w-xl mx-auto px-4 py-5 space-y-4" data-csrf="{{ csrf_token }}" data-sw="{% url 'shoots:sw' %}">
-        <header>
-            <p class="meta">{{ workspace.name }}, {{ shoot.date|date:"D j M" }}, call {{ shoot.call_time|time:"H:i" }}</p>
-            <h1 class="page-title">{{ shoot.title }}</h1>
-            <div class="flex items-center justify-between gap-3 mt-1"><p class="text-14 tabular-nums" data-counter></p><p data-status role="status" aria-live="polite"></p></div>
-        </header>
-        <ol class="space-y-3" data-list></ol>
-        <form data-idea-form class="panel panel-body space-y-2">
-            <label class="label" for="idea">Capture an unplanned shot or idea</label>
-            <div class="flex gap-2"><input id="idea" class="input flex-1" maxlength="300" placeholder="Chef laughing at the pass"><button type="submit" class="btn btn-primary">Add</button></div>
+    <main id="onset" class="max-w-xl mx-auto px-4 pt-4 pb-6" data-csrf="{{ csrf_token }}" data-sw="{% url 'shoots:sw' %}">
+        <p><a href="{% url 'shoots:detail' workspace_id=workspace.id shoot_id=shoot.id %}" class="link">Back to the plan</a></p>
+        <h1 class="page-title mt-1">{{ shoot.title }}</h1>
+        <p class="meta">{{ workspace.name }}, {{ shoot.date|date:"D j M" }}, call {{ shoot.call_time|time:"H:i" }}</p>
+        <p class="text-13" data-pace></p>
+
+        <div class="set-bar space-y-2.5">
+            <div class="flex items-center justify-between gap-3 text-14"><p class="font-medium tabular-nums" data-counter></p><p class="text-13" data-status role="status" aria-live="polite"></p></div>
+            <div class="meter" aria-hidden="true"><span data-meter style="width: 0"></span></div>
+            <div class="set-tabs"><div class="segmented" role="group" aria-label="Show" data-filters></div></div>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-said></p>
+
+        <details class="panel mb-3" data-packing hidden>
+            <summary class="summary">Bring</summary>
+            <ul class="space-y-1 pb-3" data-packing-list></ul>
+        </details>
+
+        <div class="space-y-3" data-list></div>
+
+        <form data-idea-form class="panel panel-body space-y-3 mt-3">
+            <label class="label" for="idea">Something we didn't plan</label>
+            <input id="idea" class="input" maxlength="300" placeholder="Chef laughing at the pass">
+            <div class="flex gap-2"><label class="sr-only" for="idea-kind">Type</label><select id="idea-kind" class="select flex-1">{% for v, l in kinds %}<option value="{{ v }}"{% if v == "b_roll" %} selected{% endif %}>{{ l }}</option>{% endfor %}</select><button type="submit" class="btn btn-primary">Got it</button></div>
         </form>
-        <p class="meta">Works offline. <a href="{% url 'shoots:detail' workspace_id=workspace.id shoot_id=shoot.id %}" class="link">Back to the shoot</a></p>
+        <p class="meta mt-3">Works without signal. Changes are sent when it returns.</p>
     </main>
+    <dialog class="prompter" data-prompter aria-label="Lines to say">
+        <div class="prompter-text" data-prompter-text tabindex="0"><span></span></div>
+        <div class="prompter-bar"><button type="button" class="btn btn-secondary" data-size="-1" aria-label="Smaller text">A−</button><button type="button" class="btn btn-secondary" data-size="1" aria-label="Larger text">A+</button><button type="button" class="btn btn-primary" data-play>Start</button><button type="button" class="btn btn-secondary" data-speed>1×</button><button type="button" class="btn btn-secondary" data-close>Close</button></div>
+    </dialog>
     {% include "about/_public_footer.html" %}
+    {% for v, l in kinds %}<template data-kind="{{ v }}">{% include "shoots/_kind.html" with kind=v label=l n=None %}</template>{% endfor %}<template data-kind="">{% include "shoots/_kind.html" with kind="" label="" n=None %}</template>
     {{ data|json_script:"onset-data" }}
-    <script src="{% static 'shoots/onset.js' %}"></script>
+    <script src="{% static 'shoots/onset.js' %}?v=2"></script>
 </body>
 </html>

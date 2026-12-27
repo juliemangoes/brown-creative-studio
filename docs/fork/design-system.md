@@ -62,7 +62,8 @@ one with `aria-current="page"`, or `aria-pressed` on buttons); `.stat-label`/`.s
 `.ideas`, `.idea` (the research board: each recommendation drawn from its own figures),
 `.table-fit` (a short table that fits a phone instead of scrolling), `.table-stack` (rows become short
 entries on phones); `.summary` (a card that opens); `.pager` (earlier, later and the period);
-`.day-card`, `.tile-words` (a post without a picture); `.summary-cards`; `.mini-cal`, `.agenda` (the phone calendar).
+`.day-card`, `.tile-words` (a post without a picture); `.summary-cards`; `.figure` (a figure tile that is a link: its name, the number, then what it
+counts); `.shot`, `.shot-kind` (`shoots/_kind.html`), `.set-now` (the shot being filmed), `.prompter`; `.mini-cal`, `.agenda` (the phone calendar).
 
 Template partials and tags (`apps/design_system`):
 

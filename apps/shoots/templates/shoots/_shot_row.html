@@ -1,0 +1,21 @@
+{% comment %}One shot in the plan. Context: shot, workspace, can_manage, movable (filming order), show_post.{% endcomment %}
+<li class="shot" data-shot-id="{{ shot.id }}"{% if shot.status == "captured" or shot.status == "skipped" %} data-done="true"{% endif %}>
+    {% include "shoots/_kind.html" with kind=shot.kind label=shot.get_kind_display n=None %}
+    <div class="min-w-0">
+        <p class="shot-title">{{ shot.description }}</p>
+        <p class="meta"><span class="tabular-nums">{{ shot.code }}</span>, {% if shot.kind %}{{ shot.get_kind_display }}{% else %}no type yet{% endif %}{% if shot.how %}, {{ shot.how }}{% endif %}{% if shot.who %}, {{ shot.who }}{% endif %}{% if not movable %}{% if shot.later %}, recorded later{% elif shot.place %}, {{ shot.place }}{% endif %}{% endif %}</p>
+        {% if show_post and shot.post %}<p class="meta">For {{ shot.post.title|default:"a post"|truncatechars:50 }}</p>{% endif %}
+        {% if shot.script %}<p class="shot-script">{{ shot.script|truncatechars:160 }}</p>{% elif shot.kind == "voice" %}<p class="text-13 text-warning">Not written yet</p>{% endif %}
+        {% if shot.needs %}<p class="meta">Needs: {{ shot.needs }}</p>{% endif %}
+        {% if shot.notes %}<p class="meta">{{ shot.notes }}</p>{% endif %}
+    </div>
+    <div class="shot-end">
+        {% if shot.is_unplanned %}<span class="status">On-set idea</span>{% endif %}
+        {% if shot.status == "captured" %}<span class="status status-success">{{ shot.get_status_display }}{% if shot.clip %} {{ shot.clip }}{% endif %}</span>{% elif shot.status == "retake" %}<span class="status status-warning">{{ shot.get_status_display }}</span>{% elif shot.status == "skipped" %}<span class="status status-neutral">{{ shot.get_status_display }}</span>{% elif shot.priority == "nice" %}<span class="status status-neutral">Nice to have</span>{% endif %}
+        {% if movable %}<span class="meta tabular-nums">{{ shot.about }}</span>{% endif %}
+        {% if can_manage %}
+        {% if movable and not shot.later %}<span class="shot-move"><button type="button" class="btn-icon btn-icon-sm" data-move="-1" aria-label="Move {{ shot.code }} up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="btn-icon btn-icon-sm" data-move="1" aria-label="Move {{ shot.code }} down"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>{% endif %}
+        <button type="button" class="btn-icon btn-icon-sm" @click="panel = 'shot'; ShotList.edit('{{ shot.id }}')" aria-label="Edit {{ shot.code }}, {{ shot.description }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></button>
+        {% endif %}
+    </div>
+</li>

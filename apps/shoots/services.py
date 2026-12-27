@@ -6,10 +6,11 @@ import re
 from datetime import datetime, timedelta
 
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Max, Q
 from django.utils import timezone
 
 from apps.audit.services import record
+from apps.shoots import shotlist
 from apps.shoots.models import Shoot, Shot
 
 DEFAULT_LENGTH = timedelta(hours=4)
@@ -92,6 +93,23 @@ def next_code(shoot) -> str:
     return f"S{(max(numbers) + 1) if numbers else 1:02d}"
 
 
+def _on_the_list(shot, user) -> None:
+    """A post that gets a shot is waiting to be filmed, and its history says so."""
+    from apps.planning.models import ContentPlan
+    from apps.planning.services import plan_for, set_stage
+
+    shoot, plan = shot.shoot, plan_for(shot.post)
+    if plan.stage in (ContentPlan.Stage.IDEA, ContentPlan.Stage.PLANNED):
+        set_stage(plan, ContentPlan.Stage.SHOT_NEEDED, user, note=f"added to {shoot.title}")
+    record(
+        "shoot.shot_added",
+        f"Shot {shot.code} added to {shoot.title} on {shoot.date:%d %b}",
+        workspace=shoot.workspace,
+        actor=user,
+        target=shot.post,
+    )
+
+
 @transaction.atomic
 def add_shot(
     shoot,
@@ -104,7 +122,9 @@ def add_shot(
     unplanned=False,
     shot_id=None,
     user=None,
+    **details,
 ):
+    """One shot at the end of the list. ``details`` are the other fields of ``Shot`` (type, framing, script…)."""
     shot = Shot(
         shoot=shoot,
         workspace=shoot.workspace,
@@ -115,25 +135,14 @@ def add_shot(
         location=location[:160],
         priority=priority,
         is_unplanned=unplanned,
-        position=shoot.shots.count(),
+        position=(shoot.shots.aggregate(last=Max("position"))["last"] or 0) + 1,
+        **details,
     )
     if shot_id:
         shot.id = shot_id
     shot.save()
     if post is not None:
-        from apps.planning.models import ContentPlan
-        from apps.planning.services import plan_for, set_stage
-
-        plan = plan_for(post)
-        if plan.stage in (ContentPlan.Stage.IDEA, ContentPlan.Stage.PLANNED):
-            set_stage(plan, ContentPlan.Stage.SHOT_NEEDED, user, note=f"added to {shoot.title}")
-        record(
-            "shoot.shot_added",
-            f"Shot {shot.code} added to {shoot.title} on {shoot.date:%d %b}",
-            workspace=shoot.workspace,
-            actor=user,
-            target=post,
-        )
+        _on_the_list(shot, user)
     return shot
 
 
@@ -168,16 +177,48 @@ def candidate_posts(shoot, days=45):
     )
 
 
-def shots_from_posts(shoot, posts, user=None) -> list[Shot]:
+@transaction.atomic
+def shots_from_posts(shoot, posts, user=None, starters=None) -> list[Shot]:
+    """Shots for each post, from the starter set chosen for it (``{post id: key}``; one shot when none is)."""
     made = []
     for post in posts:
         try:
             plan = post.content_plan
         except Exception:  # noqa: BLE001
             plan = None
-        description = (plan.hook if plan and plan.hook else "") or post.title or post.caption[:120] or "Shot"
-        made.append(add_shot(shoot, description=description, post=post, format=plan.format if plan else "", user=user))
+        hook = (plan.hook if plan and plan.hook else "") or post.title or post.caption[:120] or "Shot"
+        format = plan.format if plan else ""
+        for fields in shotlist.starter_shots(
+            (starters or {}).get(str(post.pk), "one"), hook=hook, script=plan.script if plan else "", format=format
+        ):
+            made.append(add_shot(shoot, post=post, format=format, user=user, **fields))
     return made
+
+
+@transaction.atomic
+def save_shot(shot, user=None) -> None:
+    """Save an edited shot; a post it is newly tied to is told, like a new shot."""
+    before = Shot.objects.filter(pk=shot.pk).values_list("post_id", flat=True).first()
+    shot.save()
+    if shot.post_id and shot.post_id != before:
+        _on_the_list(shot, user)
+
+
+@transaction.atomic
+def set_order(shoot, order: list[dict]) -> int:
+    """Put the shots in the order given (``[{"id", "place"}]``); a place moves the shot there. Unknown ids are ignored."""
+    shots = {str(s.id): s for s in shoot.shots.all()}
+    listed = [(shots.pop(str(o.get("id"))), o.get("place")) for o in order if str(o.get("id")) in shots]
+    for position, (shot, place) in enumerate([*listed, *((s, None) for s in shots.values())], start=1):
+        shot.position = position
+        if isinstance(place, str) and place.strip() != shotlist.place_of(shot, shoot) and not shot.later:
+            shot.location = place.strip()[:160]
+        shot.save(update_fields=["position", "location", "updated_at"])
+    return len(listed)
+
+
+def tidy(shoot) -> None:
+    set_order(shoot, [{"id": s.id} for s in shotlist.tidy_order(shoot, list(shoot.shots.all()))])
 
 
 def mark_shot(shot, status, user=None, *, at=None) -> None:
@@ -224,6 +265,10 @@ def apply_ops(shoot, user, ops) -> dict:
             shot.notes = str(op.get("text", ""))[:4000]
             shot.save(update_fields=["notes", "updated_at"])
             applied += 1
+        elif kind == "clip" and shot:
+            shot.clip = str(op.get("text", ""))[:120].strip()
+            shot.save(update_fields=["clip", "updated_at"])
+            applied += 1
         elif kind == "idea" and op.get("id") and op.get("text"):
             import uuid
 
@@ -233,7 +278,14 @@ def apply_ops(shoot, user, ops) -> dict:
                 skipped += 1
                 continue
             if new_id.hex not in {uuid.UUID(k).hex for k in shots}:
-                created = add_shot(shoot, description=str(op["text"]), unplanned=True, shot_id=new_id, user=user)
+                created = add_shot(
+                    shoot,
+                    description=str(op["text"]),
+                    kind=str(op.get("kind")) if op.get("kind") in Shot.Kind.values else "",
+                    unplanned=True,
+                    shot_id=new_id,
+                    user=user,
+                )
                 shots[str(created.id)] = created
                 if op.get("status"):
                     mark_shot(created, str(op["status"]), user, at=at)
@@ -255,6 +307,17 @@ def match_code(filename: str, shots) -> Shot | None:
     return next((s for s in shots if (m := re.match(r"S(\d+)", s.code or "")) and int(m.group(1)) == number), None)
 
 
+def match_clip(filename: str, shots) -> Shot | None:
+    """A shot whose clip number, noted on set, is in the camera's own file name (C0012 → C0012.MP4)."""
+    for shot in shots:
+        for clip in re.split(r"[,;\s]+", shot.clip or ""):
+            if len(clip) >= 4 and re.search(
+                rf"(?<![A-Za-z0-9]){re.escape(clip)}(?![A-Za-z0-9])", filename.rsplit(".", 1)[0], re.IGNORECASE
+            ):
+                return shot
+    return None
+
+
 def attach_to_shot(shot, asset, user=None) -> None:
     """Captured material for a shot: kept on the shot and attached to its post if the post has no media yet."""
     from apps.composer.models import PostMedia
@@ -274,7 +337,7 @@ def attach_to_shot(shot, asset, user=None) -> None:
 
 
 def upload_and_match(shoot, user, uploads) -> tuple[list, list, list[str]]:
-    """Store uploads in the client's media library (scanned first) and match them to shots by code."""
+    """Store uploads in the client's media library (scanned first) and match them to shots by code or clip number."""
     from django.core.exceptions import ValidationError
 
     from apps.media_library.services import create_asset
@@ -310,7 +373,7 @@ def upload_and_match(shoot, user, uploads) -> tuple[list, list, list[str]]:
         AssetRights.objects.get_or_create(
             media_asset=asset, defaults={"source": AssetRights.Source.STUDIO, "shoot": shoot, "updated_by": user}
         )
-        shot = match_code(upload.name, shots)
+        shot = match_code(upload.name, shots) or match_clip(upload.name, shots)
         if shot:
             attach_to_shot(shot, asset, user)
             matched.append((asset, shot))
@@ -347,9 +410,8 @@ def create_followups(shoot, user) -> list:
         shoot.save(update_fields=["project", "updated_at"])
     tasks = []
     for shot in missing:
-        title = f"{'Retake' if shot.status == Shot.Status.RETAKE else 'Missing shot'} {shot.code}: {shot.description}"[
-            :200
-        ]
+        what = "Retake" if shot.status == Shot.Status.RETAKE else "Record" if shot.later else "Missing shot"
+        title = f"{what} {shot.code}: {shot.description}"[:200]
         if project.tasks.filter(title=title).exists():
             continue
         tasks.append(
@@ -434,6 +496,12 @@ def readiness(shoot) -> list[str]:
         unlinked = sum(1 for s in shots if s.priority == Shot.Priority.MUST and not s.post_id and not s.is_unplanned)
         if unlinked:
             missing.append(f"{unlinked} must-have shot{'s' if unlinked != 1 else ''} not tied to a post")
+        unwritten = sum(1 for s in shots if s.kind == Shot.Kind.VOICE and not s.script.strip())
+        if unwritten:
+            missing.append(f"{unwritten} voice-over{'s' if unwritten != 1 else ''} not written")
+        over = shotlist.time_plan(shoot, shots)["over"]
+        if over:
+            missing.append(f"Shot list runs {shotlist.duration(over)} over")
     if not shoot.crew.exists():
         missing.append("No crew")
     if not [loc for loc in shoot.locations if str(loc).strip()]:

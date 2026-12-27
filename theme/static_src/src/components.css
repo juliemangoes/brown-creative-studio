@@ -387,7 +387,7 @@
     flex-direction: column;
     background: var(--surface);
     box-shadow: var(--shadow-dialog);
-    z-index: 50;
+    z-index: 61; /* above its own .dialog-backdrop */
   }
   .side-panel-header {
     display: flex;
@@ -586,14 +586,21 @@
     .figures > :last-child:nth-child(odd) > .stat-value { position: absolute; right: 1.125rem; top: 50%; translate: 0 -50%; font-size: 2.5rem; }
     .figures > :last-child:nth-child(odd) > .stat-head { display: none; }
   }
-  /* Three small figures on one line of a phone: the number with its note, then two words. */
+  /* A figure that says what it counts: its name, the number, then a few words. The whole tile is the link. */
+  .figures > :has(> .figure) { padding: 0; }
+  .figure { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.125rem; border-radius: inherit; transition: background-color var(--dur-fast) ease; }
+  .figure:hover { background: var(--raise); }
+  .figure:hover .glyph { background: var(--surface); }
+  .figure-name { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.5rem; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 500; color: var(--text-primary); }
+  /* Three small ones on one line of a phone. */
   @media (max-width: 639px) {
     .figures-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-    .figures-row > *, .figures-row > :last-child:nth-child(odd) { position: relative; grid-column: auto; display: block; min-height: 0; padding: 0.75rem 0.875rem; }
-    .figures-row .stat-value, .figures-row > :last-child:nth-child(odd) > .stat-value { position: static; translate: none; font-size: 1.75rem; line-height: 2rem; }
-    .figures-row .stat-head { position: absolute; top: 0.875rem; right: 0.625rem; min-height: 0; margin: 0; }
-    .figures-row .stat-head .glyph { display: none; }
-    .figures-row .stat-head .chip { padding: 0.0625rem 0.4375rem; font-size: 0.75rem; }
+    .figures-row > *, .figures-row > :last-child:nth-child(odd) { grid-column: auto; display: block; min-height: 0; padding: 0; }
+    .figures-row .figure { padding: 0.75rem 0.75rem 0.625rem; }
+    .figures-row .figure-name { margin-bottom: 0.125rem; font-size: 0.8125rem; line-height: 1.125rem; white-space: nowrap; }
+    .figures-row .glyph { display: none; }
+    .figures-row .stat-value { font-size: 1.75rem; line-height: 2rem; }
+    .figures-row .stat-label { font-size: 0.75rem; line-height: 1rem; }
   }
   /* Today: what is next, what needs attention, then the week. Beside each other on a wide screen. */
   @media (min-width: 1280px) {
@@ -710,6 +717,73 @@
     .slot { grid-template-columns: 5.25rem 3px minmax(0, 1fr) auto; }
     .slot-end { grid-column: 4; justify-content: flex-end; }
   }
+
+  /* ── Shot list ───────────────────────────────────────────────── */
+  /* The type of a shot: A and B as letters, the rest as small drawings. The word is always beside it. */
+  .shot-kind { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 2rem; height: 2rem; padding-inline: 0.375rem; flex-shrink: 0; border-radius: 9999px; background: var(--raise, var(--sunken)); color: var(--text-primary); font-size: 0.875rem; font-weight: 600; line-height: 1; }
+  .shot-kind svg { width: 1.0625rem; height: 1.0625rem; }
+  .shot-kind[data-kind="a_roll"] { background: var(--accent); color: var(--on-accent); }
+  .shot-kind[data-kind="b_roll"] { background: var(--info-soft); color: var(--info); }
+  .shot-kind[data-kind="voice"] { background: var(--highlight); color: var(--on-highlight); }
+  .shot-kind[data-kind=""] { box-shadow: inset 0 0 0 1px var(--control-border); background: none; }
+  .shot-kind-n { font-weight: 500; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .shot-kinds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
+  .shot-kinds .shot-kind { height: 1.75rem; padding-inline: 0.5rem; }
+  .shots { margin-top: -0.375rem; }
+  .shot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.25rem 0.875rem; align-items: start; padding: 0.75rem 0; background: var(--surface); }
+  .shot + .shot { border-top: 1px solid var(--hairline); }
+  .shot[data-done] .shot-title { color: var(--text-secondary); }
+  .shot-title { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 500; overflow-wrap: anywhere; }
+  .shot-script { margin-block: 0.375rem; padding-left: 0.75rem; border-left: 2px solid var(--chart); font-size: 0.875rem; line-height: 1.375rem; white-space: pre-line; }
+  .shot-end { display: flex; align-items: center; gap: 0.5rem; }
+  .shot-move { display: inline-flex; }
+  .shot-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.375rem 0 0.25rem; border-top: 1px solid var(--hairline); }
+  .script-text { margin-top: 0.875rem; font-size: 1.25rem; line-height: 1.875rem; letter-spacing: -0.01em; white-space: pre-line; max-width: 46rem; }
+  [data-order] .shots { min-height: 1.5rem; }
+  @media (pointer: fine) { [data-place] > .shot { cursor: grab; } }
+  .shot.sortable-ghost { opacity: 0.35; }
+  @media (max-width: 639px) {
+    .shot { gap: 0.25rem 0.75rem; }
+    .shot-end { flex-direction: column; align-items: flex-end; gap: 0.375rem; }
+    /* In filming order a row also has its time and the Move buttons: they get a line of their own. */
+    [data-order] .shot-end { grid-column: 2 / -1; flex-direction: row; align-items: center; }
+    [data-order] .shot-end > .shot-move { margin-left: auto; }
+    .shot-head { flex-wrap: wrap; gap: 0.625rem; }
+    .shot-kinds { width: 100%; justify-content: flex-start; }
+  }
+  .starter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem; padding: 0.625rem 0; }
+  @media (max-width: 639px) { .starter-row { grid-template-columns: minmax(0, 1fr); } .starter-row .select { margin-left: 1.75rem; width: calc(100% - 1.75rem); } }
+
+  /* Choosing the type, and only the fields that type needs. */
+  .kind-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; }
+  .kind-option { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 0.625rem 0.125rem 0.5rem; border-radius: var(--radius-control); background: var(--sunken); font-size: 0.75rem; line-height: 1rem; text-align: center; cursor: pointer; --raise: var(--surface); }
+  .kind-option:has(:checked) { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 500; }
+  .kind-option:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kind-option input { position: absolute; opacity: 0; pointer-events: none; }
+  .shot-form:not(:has([value="voice"]:checked, [value="sound"]:checked)) .for-audio { display: none !important; }
+  .shot-form:has([value="voice"]:checked, [value="sound"]:checked) .for-camera { display: none !important; }
+  .shot-form:has([value="photo"]:checked, [value="sound"]:checked) .for-words { display: none !important; }
+  .shot-form:has([value="photo"]:checked) .for-video { display: none !important; }
+
+  /* On set: one thing at a time, large enough for a thumb. */
+  .set-now { box-shadow: inset 0 0 0 2px var(--accent); }
+  .set-now .shot-title { font-size: 1.375rem; line-height: 1.75rem; letter-spacing: -0.015em; }
+  .set-row { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.625rem 0; text-align: left; }
+  .set-row .shot-title, .set-row .meta { display: block; }
+  .set-list > li + li:not(.set-now, .set-now + li) .set-row { border-top: 1px solid var(--hairline); }
+  .set-list > .set-now { margin: 0.375rem -0.5rem; padding: 0.875rem 1rem 1rem; border-radius: 1rem; background: var(--surface); }
+  .set-actions { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.5rem; }
+  .set-actions .btn { min-height: 3.25rem; justify-content: center; }
+  .set-bar { position: sticky; top: 0; z-index: 10; margin-inline: -1rem; padding: 0.75rem 1rem; background: var(--canvas); }
+  .set-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .prompter { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--canvas); color: var(--text-primary); }
+  .prompter::backdrop { background: var(--canvas); }
+  .prompter[open] { display: flex; flex-direction: column; }
+  .prompter-text { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-inline: 1.5rem; font-size: var(--prompter, 2.5rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.02em; white-space: pre-line; }
+  .prompter-text::before { content: ""; display: block; height: 34vh; }
+  .prompter-text::after { content: ""; display: block; height: 60vh; }
+  .prompter-text > span { display: block; max-width: 60rem; margin-inline: auto; }
+  .prompter-bar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); }
 
   /* A short row in a narrow card: glyph or avatar, words, one chip. */
   .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.625rem 0; }
