@@ -1,5 +1,6 @@
 """Today: real items, sorted and linked, and never another client's data."""
 
+import re
 from datetime import timedelta
 from decimal import Decimal
 
@@ -308,3 +309,16 @@ def test_client_users_cannot_open_the_approvals_page(client, studio):
     client.force_login(studio["restaurant_client"])
     response = client.get(reverse("studio:approvals"))
     assert response.status_code == 302 and response["Location"] == reverse("client_portal:dashboard")
+
+
+def test_today_puts_what_needs_attention_before_the_week(client, studio):
+    """On a phone the page is one column, so the order of the markup is the order people see."""
+    ws = studio["restaurant"]
+    account = make_account(ws)
+    now = timezone.now()
+    make_post(ws, account, title="Broken", status="failed", when=now - timedelta(hours=2))
+    make_post(ws, account, title="Soon", status="scheduled", when=now + timedelta(hours=5))
+    client.force_login(studio["owner"])
+    html = client.get(reverse("studio:today")).content.decode()
+    assert html.index('id="next-title"') < html.index('id="fix-title"') < html.index('id="upcoming-title"')
+    assert re.search(r"Up next, in \d+\s+hours?<", html)

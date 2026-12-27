@@ -586,6 +586,21 @@
     .figures > :last-child:nth-child(odd) > .stat-value { position: absolute; right: 1.125rem; top: 50%; translate: 0 -50%; font-size: 2.5rem; }
     .figures > :last-child:nth-child(odd) > .stat-head { display: none; }
   }
+  /* Three small figures on one line of a phone: the number with its note, then two words. */
+  @media (max-width: 639px) {
+    .figures-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .figures-row > *, .figures-row > :last-child:nth-child(odd) { position: relative; grid-column: auto; display: block; min-height: 0; padding: 0.75rem 0.875rem; }
+    .figures-row .stat-value, .figures-row > :last-child:nth-child(odd) > .stat-value { position: static; translate: none; font-size: 1.75rem; line-height: 2rem; }
+    .figures-row .stat-head { position: absolute; top: 0.875rem; right: 0.625rem; min-height: 0; margin: 0; }
+    .figures-row .stat-head .glyph { display: none; }
+    .figures-row .stat-head .chip { padding: 0.0625rem 0.4375rem; font-size: 0.75rem; }
+  }
+  /* Today: what is next, what needs attention, then the week. Beside each other on a wide screen. */
+  @media (min-width: 1280px) {
+    .today-grid { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .today-grid > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+    .today-grid > :nth-child(3) { grid-column: 1; }
+  }
   .panel .figures > * { background: var(--sunken); border-radius: 1rem; }
   .stat-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2rem; margin-bottom: 0.625rem; }
 
@@ -599,6 +614,7 @@
 
   /* Columns: a cap, a fading body and the number above each. --v is 0 to 100. */
   .bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; height: 13rem; }
+  @media (max-width: 639px) { .bars { height: 8rem; } .bars .bar-value { margin-bottom: 0.25rem; padding: 0.0625rem 0.5rem; } }
   .bar { --bar: var(--chart); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; text-align: center; }
   .bar[data-now="true"] { --bar: var(--chart-now); }
   .bar-value { margin-bottom: 0.5rem; padding: 0.1875rem 0.625rem; border-radius: 9999px; background: var(--sunken); font-size: 0.8125rem; line-height: 1.125rem; white-space: nowrap; }
@@ -623,6 +639,8 @@
   .work-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   .work-row > * { grid-column: 1; }
   .work-row > .btn { grid-column: 2; grid-row: 1; }
+  .work-facts { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+  @media (min-width: 768px) { .work-facts { display: contents; } }
   @media (min-width: 768px) {
     .work-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 0.95fr) 4.75rem; gap: 0 1.25rem; }
     .work-row > * { grid-column: auto; }
@@ -672,7 +690,22 @@
   .slot[data-next="true"], a.slot[data-next="true"]:hover { background: var(--highlight); color: var(--on-highlight); }
   .slot[data-next="true"] .meta { color: var(--on-highlight); }
   .slot[data-next="true"] .slot-bar { background: var(--on-highlight); }
-  .slot[data-next="true"] .status { background: var(--surface); color: var(--text-primary); }
+  @media (min-width: 640px) { .slot[data-next="true"] .status { background: var(--surface); color: var(--text-primary); } }
+  .slot-words { min-width: 0; }
+  /* On a phone a post takes two lines: its title, then the client and the status in words. */
+  @media (max-width: 639px) {
+    .slot:has(> .slot-words) { grid-template-columns: 4.25rem 3px minmax(0, 1fr) auto; gap: 0 0.625rem; padding: 0.5rem 0.75rem; }
+    .slot:has(> .slot-words) > :is(:first-child, .slot-bar) { grid-row: 1 / span 2; }
+    .slot-words { display: contents; }
+    .slot-words > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-words > .slot-title { grid-column: 3 / -1; }
+    .slot-words > .meta { grid-column: 3; }
+    .slot-words + .slot-end { grid-column: 4; }
+    .slot-words + .slot-end .status { padding: 0; background: none; }
+    .slot:has(> .slot-words)[data-next="true"] { background: var(--sunken); color: inherit; }
+    .slot:has(> .slot-words)[data-next="true"] .meta { color: var(--text-secondary); }
+    .slot:has(> .slot-words)[data-next="true"] .slot-bar { background: var(--highlight); }
+  }
   @media (min-width: 640px) {
     .slot { grid-template-columns: 5.25rem 3px minmax(0, 1fr) auto; }
     .slot-end { grid-column: 4; justify-content: flex-end; }
@@ -681,6 +714,12 @@
   /* A short row in a narrow card: glyph or avatar, words, one chip. */
   .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.625rem 0; }
   .item:not(:has(> .glyph:first-child, > .avatar:first-child, > .client-mark:first-child)) { grid-template-columns: minmax(0, 1fr) auto; }
+  /* A long list shows its first three rows on a phone until it is opened. */
+  .items-more { display: none; }
+  @media (max-width: 639px) {
+    .items-short:not([data-all="true"]) > :nth-child(n + 4) { display: none; }
+    .items-short:has(> :nth-child(4)) + .items-more { display: block; padding-block: 0.25rem 0.5rem; }
+  }
   .item + .item, .items > li + li { border-top: 1px solid var(--hairline); }
 }
 

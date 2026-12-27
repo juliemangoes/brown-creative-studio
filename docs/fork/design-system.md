@@ -115,6 +115,9 @@ built from the same registry.
 - Lists in tables use `.table-stack`: the first cell is the entry's title, `data-cell="end"` sits
   opposite it, `data-cell="action"` goes last, `data-cell="skip"` is left out, and `data-label`
   names a bare number or date. Check at 320 px.
+- Today stays short: `.figures-row` (three small figures on one line), `.slot-words` (a post in two
+  lines), `.items-short` with `.items-more` (three rows, then Show all). What needs attention comes
+  before the week, in the markup too, so the reading order matches.
 - Tabs that don't fit scroll: `static/js/tabs.js` brings the current one into view and fades the edge.
 - Filters fold behind one round button (`ds/_filter_toggle.html`), with a dot when one is set.
 - The calendar is a small month or week of dots over a day-by-day list

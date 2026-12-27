@@ -11,6 +11,7 @@ from django.http import FileResponse, Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import content_disposition_header
+from django.utils.timesince import timeuntil
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.members.models import WorkspaceMembership
@@ -34,12 +35,15 @@ def today(request, workspace_id=None):
             raise PermissionDenied
         selected = request.workspace
     data = build_today(request.user, request.org, selected)
+    now = timezone.now()
     return render(
         request,
         "studio/today.html",
         {
             "today": data,
-            "now": timezone.now(),
+            "now": now,
+            # One unit is enough on the card: "in 7 hours".
+            "next_in": timeuntil(data.next_post.due, now, depth=1) if data.next_post else "",
             "greeting": _greeting(timezone.localtime().hour),
             "first_name": (request.user.name or "").split(" ")[0],
             "today_date": timezone.localdate(),

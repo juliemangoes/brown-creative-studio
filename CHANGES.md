@@ -57,7 +57,7 @@ recommendation from its own figures (`apps/research/board.py`; the new `Research
 Page titles are bold. Final pass: titles sit at one height on every page (`.page-head`), tables become
 short entries on phones (`.table-stack`), empty choices in forms say "Not set" or "Choose"
 (`apps/clients/forms.py`), a chart covers only the days that have figures, percentages in goals carry
-their sign, and a credit note no longer offers "Record a payment". The Plan's warnings are one row per post (`Warning.subject`).
+their sign, Today is a third shorter on phones with what needs attention first (long lists show three rows), and a credit note no longer offers "Record a payment". The Plan's warnings are one row per post (`Warning.subject`).
 
 ### New page
 
