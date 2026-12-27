@@ -1,4 +1,4 @@
-{# Studio: a quiet, always-present Source code link along the bottom edge of every page. #}
-<footer class="app-footer">
+{# Studio: a quiet, always-present Source code link along the bottom edge of every page. On phones the navigation bar is there and the link is in its menu. #}
+<footer class="app-footer max-sm:hidden">
     <a href="{% url 'about:source' %}" class="hover:text-ink" title="Source code{% if SOURCE.short_commit %}, version {{ SOURCE.short_commit }}{% endif %}" data-source-code-link>Source code{% if SOURCE.short_commit %} <span class="tabular-nums">{{ SOURCE.short_commit }}</span>{% endif %}</a>
 </footer>

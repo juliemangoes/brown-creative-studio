@@ -5,7 +5,7 @@ live reference is the style guide at **`/design-system/`** (studio staff only),
 which renders every component in the current theme.
 
 **Direction (since December 2026): brown, soft and direct.** A tan page with white,
-20 px cards; large light titles and figures in Hanken Grotesk (no serif anywhere, the owner's choice); espresso pill buttons and a
+20 px cards; bold page titles and large light figures in Hanken Grotesk (no serif anywhere, the owner's choice); espresso pill buttons and a
 section pill across the top instead of a side rail. The palette is brown throughout.
 Orange is the one accent and is spent on purpose: the next thing to do, today, counts.
 Status keeps its own green, amber and red, because those colours carry meaning.
@@ -59,6 +59,7 @@ fills a full-height page); `.page-head`/`.page-actions`, `.cards`, `.stack` (12 
 one with `aria-current="page"`, or `aria-pressed` on buttons); `.stat-label`/`.stat-value`;
 `.page-title`, `.client-name`, `.section-title`,
 `.meta`, `.kbd`; `.lead-figures`, `.strip` (small figures in one card), `.stat-hero`, `.select-pill`;
+`.ideas`, `.idea` (the research board: each recommendation drawn from its own figures),
 `.table-fit` (a short table that fits a phone instead of scrolling); `.mini-cal`, `.agenda` (the phone calendar).
 
 Template partials and tags (`apps/design_system`):
@@ -95,8 +96,16 @@ built from the same registry.
 
 ## Phones
 
-- The top bar holds the menu, the client and **+**, nothing else. Search, notifications and the
-  account are in the drawer; an orange dot on the menu means there are unread notifications.
+- The top bar holds the client and **+**, nothing else. The sections used every day are in a frosted
+  bar floating at the bottom (`.bottom-bar`; `BOTTOM` in `apps/studio/navigation.py`, and in
+  `apps/studio/portal.py` for the portal), and its **Menu** opens the rest, with search,
+  notifications and the account. An orange dot means something is unread.
+- The Source code link (AGPL) is in that menu on phones, with Terms and Privacy in the portal; the
+  footer shows from 640 px. Never remove one without the other being visible.
+- Pages scroll under the bar and end above it. A page that is one full-height card puts `.under-bar`
+  on what scrolls inside it. Anything fixed to the bottom needs `.above-bar`. The composer has no
+  bar: it is full screen, with its own actions along the bottom (`block bottom_bar`).
+- The glass turns solid when the browser cannot blur or the person asks for less transparency.
 - Filters fold behind one round button (`ds/_filter_toggle.html`), with a dot when one is set.
 - The calendar is a small month or week of dots over a day-by-day list
   (`apps/planning/agenda.py`, `planning/_phone_calendar.html`), one row per post.

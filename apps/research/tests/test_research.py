@@ -15,7 +15,7 @@ from django.utils import timezone
 from apps.analytics.models import PostInsightsSnapshot
 from apps.audit.models import AuditEvent
 from apps.composer.models import Idea, PlatformPost
-from apps.research import ai, services, sources
+from apps.research import ai, board, services, sources
 from apps.research.models import ResearchBrief, ResearchItem, SwipeItem
 from apps.studio.tests.helpers import make_account, make_post, make_studio
 
@@ -324,3 +324,50 @@ def test_clients_never_reach_research(studio, client):
         403,
         404,
     )
+
+
+# ── The board ────────────────────────────────────────────────────────────────
+
+
+def test_the_board_draws_the_same_figures_the_text_states(studio, client):
+    _history(studio)
+    ws = studio["restaurant"]
+    _swipe(ws)
+    _swipe(ws, title="Market walk", hook="Come with us at 6am")
+    brief = services.generate_brief(ws, studio["editor"])
+    tiles = board.build(list(brief.items.all()), timezone.localdate())
+    lifts = [t for t in tiles if t["kind"] == "lift"]
+    assert tiles[0]["lead"] and sum(t["lead"] for t in tiles) == 1
+    assert tiles[0]["d"]["pct"] == max(t["d"]["pct"] for t in lifts)
+    for t in lifts:
+        d = t["d"]
+        assert f"{d['value']:,} engagement per post over {d['posts']} posts" in t["item"].observed
+        assert t["item"].sample_size == d["posts"] + d["base_posts"]
+        assert abs(t["base_height"] - 100 * d["base"] / d["value"]) <= 1 or t["base_height"] == 4
+    client.force_login(studio["owner"])
+    html = client.get(reverse("research:index", args=[ws.id])).content.decode()
+    assert f"+{tiles[0]['d']['pct']}%" in html
+    for t in tiles:
+        assert html.count(f'id="item-{t["item"].id}"') == 1
+
+
+def test_an_older_brief_without_figures_shows_its_text(studio, client):
+    ws = studio["restaurant"]
+    brief = ResearchBrief.objects.create(workspace=ws, week_start=services.week_start())
+    item = ResearchItem.objects.create(brief=brief, workspace=ws, group="niche", title="Try X", observed="Seen twice.")
+    assert board.tile(item, timezone.localdate())["kind"] == ""
+    client.force_login(studio["owner"])
+    html = client.get(reverse("research:index", args=[ws.id])).content.decode()
+    assert "Seen twice." in html and "Hypothesis" in html
+
+
+def test_a_trend_counts_down_and_never_below_zero(studio):
+    today = timezone.localdate()
+    brief = ResearchBrief.objects.create(workspace=studio["restaurant"], week_start=services.week_start())
+    item = ResearchItem(brief=brief, workspace=studio["restaurant"], group="emerging", title="T", observed="o",
+                        expires_on=today + timedelta(days=4),
+                        display={"kind": "trend", "seen": (today - timedelta(days=4)).isoformat()})  # fmt: skip
+    t = board.tile(item, today)
+    assert t["days_left"] == 4 and t["ticks"] == [True] * 4 + [False] * 4
+    late = board.tile(item, today + timedelta(days=9))
+    assert late["days_left"] == 0 and not any(late["ticks"])

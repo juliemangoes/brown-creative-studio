@@ -2,7 +2,7 @@
 
 from django.urls import NoReverseMatch, reverse
 
-from apps.studio.navigation import DRAWER_GROUPS, PRIMARY, SECONDARY, TOP, active_key, is_installed, section_url
+from apps.studio.navigation import BOTTOM, DRAWER_GROUPS, PRIMARY, SECONDARY, TOP, active_key, is_installed, section_url
 
 
 def _is_client_scope(request) -> bool:
@@ -57,6 +57,8 @@ def shell(request):
     ]
 
     more = [row for row in primary + secondary if row["key"] not in TOP and row["key"] != "inbox"]
+
+    bottom = [by_key[key] for key in BOTTOM if key in by_key and by_key[key]["url"]][:4]
 
     # Client switcher: the same section for another client where that makes sense.
     current_section = next((s for s in PRIMARY + SECONDARY if s.key == current), None)
@@ -118,6 +120,8 @@ def shell(request):
 
     return {
         "shell_top": [by_key[key] for key in TOP if key in by_key],
+        "shell_bottom": bottom,
+        "shell_bottom_other": bool(current) and not any(row["active"] for row in bottom),
         "shell_more": more,
         "shell_more_active": next((row["label"] for row in more if row["active"]), ""),
         "shell_inbox": by_key.get("inbox"),
@@ -139,11 +143,20 @@ def portal(request):
 
     current = getattr(getattr(request, "resolver_match", None), "namespace", "")
     sections = [
-        {"label": s.label, "url": s.url, "active": current == s.key, "top": s.key in studio_portal.TOP}
+        {
+            "key": s.key,
+            "label": s.label,
+            "url": s.url,
+            "active": current == s.key,
+            "top": s.key in studio_portal.TOP,
+            "count": s.count,
+            "icon": studio_portal.BOTTOM.get(s.key, ""),
+        }
         for s in studio_portal.sections(request)
     ]
     return {
         "portal_sections": sections,
+        "portal_bottom": [s for s in sections if s["icon"]],
         "portal_top": [s for s in sections if s["top"]],
         "portal_more": [s for s in sections if not s["top"]],
         "portal_notices": studio_portal.notices(request),

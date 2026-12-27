@@ -316,7 +316,7 @@ ticked (see the `sel` Alpine store).{% endcomment %}
     {# Floating action bar #}
     <div x-cloak x-show="$store.sel.count > 0"
          x-effect="document.body.classList.toggle('has-selection', $store.sel.count > 0)"
-         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1 bg-ink text-canvas rounded-full shadow-dialog pl-4 pr-2 py-2">
+         class="above-bar fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1 bg-ink text-canvas rounded-full shadow-dialog pl-4 pr-2 py-2">
         <span class="text-14 font-medium whitespace-nowrap" x-text="$store.sel.count + ' selected'"></span>
         <span class="w-px h-5 bg-surface/20 mx-1.5"></span>
         <button @click="ask('draft')" :disabled="busy" class="px-3 py-1.5 text-12 font-semibold rounded-full hover:bg-surface/10 transition-colors disabled:opacity-50">Draft</button>

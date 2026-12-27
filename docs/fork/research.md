@@ -6,7 +6,7 @@ app enforces this: a recommendation saved without evidence is always a hypothesi
 
 ## Where things are
 
-**Research** in the left rail (needs `view_research`): for one client, the **Weekly brief**, the
+**Research** under More, or in the menu on phones (needs `view_research`): for one client, the **Weekly brief**, the
 **Swipe file** and the **Research profile**; for all clients, this week's brief for each.
 
 ## The research profile
@@ -29,6 +29,11 @@ top ads but has no trends data API: the brief and swipe file link to it, and the
 with its date.
 
 ## The weekly brief
+
+The brief is a board (`apps/research/board.py`): a lift is two bars, a niche pattern is a ring, a hook is
+a quote and a trend counts down to when it may stop working. The strongest lift for the client leads. The
+figures are stored with the recommendation (`ResearchItem.display`), so a drawing always matches the text;
+briefs made before December 2026 have none and show their text.
 
 Prepared every Monday (`RESEARCH_BRIEF_WEEKDAY`, studio time) for clients in Onboarding or Active, by
 the background worker's general lane; or now, with **Prepare a new brief**. Three groups:

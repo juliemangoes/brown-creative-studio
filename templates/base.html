@@ -3,7 +3,7 @@
 <html lang="en" style="{% block html_style %}{% endblock %}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
     {% include "studio/_theme_init.html" %}
     <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="any">
@@ -230,17 +230,17 @@
         });
     </script>
     {% if user.is_authenticated %}
-    {# Brown Creative Studio (CHANGES.md): sections across the top, in a drawer on smaller screens. #}
+    {# Brown Creative Studio (CHANGES.md): sections across the top; in a drawer on smaller screens, with a bar along the bottom on phones. #}
     <div class="flex flex-col h-screen h-dvh overflow-hidden bg-canvas" x-data="{ mobileMenuOpen: false }"
          @keydown.escape.window="mobileMenuOpen = false">
 
         <div x-show="mobileMenuOpen" x-cloak x-transition.opacity.duration.160ms @click="mobileMenuOpen = false"
              class="fixed inset-0 bg-scrim/30 z-40 xl:hidden"></div>
 
-        <aside id="studio-drawer" class="drawer fixed inset-y-0 left-0 z-50 w-80 max-w-[88vw] flex flex-col xl:hidden" aria-label="Studio navigation"
+        <aside id="studio-drawer" class="drawer fixed inset-y-0 left-0 z-50 w-80 max-w-[88vw] max-sm:top-auto max-sm:w-full max-sm:max-w-none flex flex-col xl:hidden" aria-label="Studio navigation"
                x-show="mobileMenuOpen" x-cloak x-effect="mobileMenuOpen && $nextTick(() => $el.querySelector('button').focus())"
-               x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
-               x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
+               x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full max-sm:translate-x-0 max-sm:translate-y-full" x-transition:enter-end="translate-x-0 max-sm:translate-y-0"
+               x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0 max-sm:translate-y-0" x-transition:leave-end="-translate-x-full max-sm:translate-x-0 max-sm:translate-y-full"
                @click="if ($event.target.closest('a')) { mobileMenuOpen = false }">
             {% include "studio/shell/_drawer.html" %}
         </aside>
@@ -484,6 +484,7 @@
             </div>
         </main>
         {% include "about/_sidebar_source_link.html" %}
+        {% block bottom_bar %}{% include "studio/shell/_bottom_bar.html" %}{% endblock %}
     </div>
 
     {% include "studio/shell/_command_menu.html" %}

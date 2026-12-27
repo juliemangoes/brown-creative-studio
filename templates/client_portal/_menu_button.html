@@ -1,13 +1,18 @@
-{% load i18n %}{# Phones and tablets: every section of the portal, and the language. #}
-<div class="relative xl:hidden" x-data="{ open: false }" @keydown.escape="open = false; $refs.menu.focus()">
-    <button type="button" x-ref="menu" class="btn-icon" @click="open = !open" :aria-expanded="open" aria-controls="portal-menu" aria-label="{% translate 'Menu' %}">
+{% load i18n %}{# Phones and tablets: every section of the portal, the language, and on phones the legal and source links. Phones open it from the bar along the bottom (_bottom_bar.html). #}
+<div class="relative xl:hidden">
+    <button type="button" class="btn-icon max-sm:hidden" @click.stop="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-expanded="false" aria-controls="portal-menu" aria-label="{% translate 'Menu' %}">
         {% include "studio/shell/_icon.html" with name="menu" %}
     </button>
-    <nav id="portal-menu" x-show="open" x-cloak x-transition.opacity.duration.120ms @click.outside="open = false" class="menu absolute left-0 top-full mt-2 w-64 z-50" aria-label="{% translate 'Portal' %}">
+    <nav id="portal-menu" x-show="menuOpen" x-cloak x-transition.opacity.duration.120ms @click.outside="menuOpen = false" class="menu portal-menu z-50" aria-label="{% translate 'Portal' %}">
         {% include "client_portal/_nav.html" with where="menu" %}
         <div class="sm:hidden border-t border-hairline mt-2 pt-2">
             {% include "studio/_language_choice.html" with class="p-2" %}
             <a href="{% url 'accounts:logout' %}" class="sidebar-nav-item">{% translate "Log out" %}</a>
+            <p class="meta flex flex-wrap gap-x-4 px-3.5 pt-1">
+                <a href="{% url 'about:source' %}" class="link py-1" data-source-code-link>{% translate "Source code" %}</a>
+                <a href="{% if TERMS_URL %}{{ TERMS_URL }}{% else %}{% url 'about:terms' %}{% endif %}" class="link py-1">{% translate "Terms" %}</a>
+                <a href="{% if PRIVACY_URL %}{{ PRIVACY_URL }}{% else %}{% url 'about:privacy' %}{% endif %}" class="link py-1">{% translate "Privacy" %}</a>
+            </p>
         </div>
     </nav>
 </div>

@@ -1,0 +1,9 @@
+{% load i18n %}{# Phones: the portal's everyday sections along the bottom, and Menu for the rest. #}
+{% with here=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+<nav class="bottom-bar sm:hidden" aria-label="{% translate 'Main' %}">
+    <a href="{% url 'client_portal:dashboard' %}" class="bottom-item"{% if ns == 'client_portal' and here == 'dashboard' %} aria-current="page"{% endif %}><span class="bottom-icon">{% include "studio/shell/_icon.html" with name="home" %}</span>{% translate "Home" %}</a>
+    <a href="{% url 'client_portal:approval_queue' %}" class="bottom-item"{% if ns == 'client_portal' and here == 'approval_queue' %} aria-current="page"{% endif %}><span class="bottom-icon">{% include "studio/shell/_icon.html" with name="approvals" %}</span>{% translate "Approvals" %}</a>
+    {% for section in portal_bottom %}<a href="{{ section.url }}" class="bottom-item"{% if section.active %} aria-current="page"{% endif %}><span class="bottom-icon">{% include "studio/shell/_icon.html" with name=section.icon %}{% if section.count %}<span class="notice-dot" aria-hidden="true"></span>{% endif %}</span>{% if section.icon == "inbox" %}{% translate "Messages" %}{% if section.count %}<span class="sr-only"> ({{ section.count }})</span>{% endif %}{% else %}{{ section.label }}{% endif %}</a>{% endfor %}
+    <button type="button" class="bottom-item" @click.stop="menuOpen = !menuOpen; menuOpen && $nextTick(() => document.querySelector('#portal-menu a').focus())" :aria-expanded="menuOpen" aria-expanded="false" aria-controls="portal-menu"><span class="bottom-icon">{% include "studio/shell/_icon.html" with name="menu" %}</span>{% translate "Menu" %}</button>
+</nav>
+{% endwith %}

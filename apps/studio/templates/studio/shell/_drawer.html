@@ -8,7 +8,7 @@
     <button type="button" class="sidebar-nav-item w-full" @click="mobileMenuOpen = false; $nextTick(() => $dispatch('studio:command-open'))">{% include "studio/shell/_icon.html" with name="search" %}<span>Search</span></button>
     <a href="{% url 'notifications:list' %}" class="sidebar-nav-item">{% include "studio/shell/_icon.html" with name="bell" %}<span>Notifications</span>{% if unread_notification_count %}<span class="sidebar-badge">{{ unread_notification_count }}<span class="sr-only"> unread</span></span>{% endif %}</a>
 </div>
-<nav class="flex-1 overflow-y-auto px-3 pb-4" aria-label="All sections">
+<nav class="flex-1 min-h-0 overflow-y-auto px-3 pb-4" aria-label="All sections">
     {% for group in shell_groups %}
     {% if group.label %}<p class="sidebar-section-label" id="drawer-{{ group.label|lower }}">{{ group.label }}</p>{% endif %}
     <ul{% if group.label %} aria-labelledby="drawer-{{ group.label|lower }}"{% endif %}>{% for item in group.items %}
@@ -29,3 +29,4 @@
         <a href="{% url 'accounts:logout' %}" class="sidebar-nav-item">Log out</a>
     </div>
 </div>
+<p class="sm:hidden px-6 pb-3 meta"><a href="{% url 'about:source' %}" class="link inline-block py-1" data-source-code-link>Source code{% if SOURCE.short_commit %} <span class="tabular-nums">{{ SOURCE.short_commit }}</span>{% endif %}</a></p>

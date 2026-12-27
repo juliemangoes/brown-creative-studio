@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from django.conf import settings
 from django.core.exceptions import PermissionDenied
@@ -27,11 +27,16 @@ _UPCOMING: list[Callable] = []
 TOP = {"planning_portal", "reports_portal", "conversations_portal", "billing_portal"}
 
 
+# On phones these join Home, Approvals and Menu in the bar along the bottom, with their icon.
+BOTTOM = {"planning_portal": "calendar", "conversations_portal": "inbox"}
+
+
 @dataclass
 class PortalSection:
     key: str
     label: str
     url: str
+    count: int = field(default=0, kw_only=True)  # unread, shown as a dot in the bar on phones
     order: int = 50
 
 

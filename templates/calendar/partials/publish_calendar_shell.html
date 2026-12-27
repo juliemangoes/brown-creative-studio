@@ -97,7 +97,7 @@ Toolbar: nav arrows + period + Today + view dropdown | right: filter dropdowns.
     </div>
 
     <!-- Calendar content area (swapped by HTMX) -->
-    <div id="calendar-content" class="card-fill overflow-y-auto">
+    <div id="calendar-content" class="card-fill overflow-y-auto under-bar">
         {% if view_type == 'month' %}
             {% include "calendar/partials/month_grid.html" %}
         {% elif view_type == 'week' %}

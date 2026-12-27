@@ -3,7 +3,7 @@
 {% get_current_language as LANG %}<html lang="{{ LANG }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}{{ workspace.name }} · {{ SITE_NAME }}{% endblock %}</title>
     {% include "studio/_theme_init.html" %}
     <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="any">
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="portal min-h-screen flex flex-col bg-canvas text-ink">
+<body class="portal min-h-screen flex flex-col bg-canvas text-ink" x-data="{ menuOpen: false }" @keydown.escape="menuOpen = false">
     {% csrf_token %}
     <script nonce="{{ request.csp_nonce }}">
         document.body.addEventListener('htmx:configRequest', function(event) {
@@ -44,7 +44,8 @@
         <div class="min-w-0">{% block content %}{% endblock %}</div>
     </main>
 
-    {% include "about/_public_footer.html" %}
+    <div class="max-sm:hidden">{% include "about/_public_footer.html" %}</div>{# On phones these links are in the menu. #}
+    {% include "client_portal/_bottom_bar.html" %}
 
     {# Toast host — outside the htmx-refreshed list so an action's refresh keeps the toast #}
     {% include "approvals/partials/_toasts.html" %}

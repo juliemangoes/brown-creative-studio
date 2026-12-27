@@ -8,14 +8,8 @@
         <p class="text-14">Week of {{ brief.week_start|date:"j F" }}</p>
         {% if judged %}<p class="meta">{{ above }} of {{ judged }} past ideas beat the usual</p>{% endif %}
     </div>
-    <div class="space-y-6">
-        {% for value, label, items in groups %}
-        <section aria-labelledby="g-{{ value }}">
-            <h2 id="g-{{ value }}" class="section-title mb-3">{{ label }}</h2>
-            <ul class="grid grid-cols-1 lg:grid-cols-2 gap-3">{% for item in items %}{% include "research/_item.html" %}{% endfor %}</ul>
-        </section>
-        {% empty %}<p class="panel panel-body text-14 text-ink-muted">Nothing to recommend this week.</p>{% endfor %}
-    </div>
+    {% if tiles %}<ul class="ideas">{% for t in tiles %}{% include "research/_tile.html" with item=t.item d=t.d %}{% endfor %}</ul>
+    {% else %}<p class="panel panel-body text-14 text-ink-muted">Nothing to recommend this week.</p>{% endif %}
     <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-3">
         <details><summary class="meta cursor-pointer w-fit">Sources</summary>
             <ul class="meta mt-2 space-y-1 max-w-prose">{% for s in brief.sources_used %}<li>{{ s }}</li>{% endfor %}{% for n in brief.notes %}<li>{{ n }}</li>{% endfor %}

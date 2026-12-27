@@ -1,10 +1,9 @@
-{# The studio's top bar. Phones show only the menu, the client and New; the rest is in the drawer. Wider: client switcher, the sections in a pill, search, inbox, notifications and the account menu. #}
+{# The studio's top bar. Phones show only the client and New; the rest is in the bar along the bottom and its menu. Wider: client switcher, the sections in a pill, search, inbox, notifications and the account menu. #}
 <header class="topbar">
     <div class="topbar-start">
-        <button type="button" class="btn-icon relative xl:hidden" @click="mobileMenuOpen = !mobileMenuOpen"
-                :aria-expanded="mobileMenuOpen" aria-controls="studio-drawer" aria-label="Open navigation{% if unread_notification_count %}, {{ unread_notification_count }} unread notification{{ unread_notification_count|pluralize }}{% endif %}">
+        <button type="button" class="btn-icon max-sm:hidden xl:hidden" @click="mobileMenuOpen = !mobileMenuOpen"
+                :aria-expanded="mobileMenuOpen" aria-controls="studio-drawer" aria-label="Open navigation">
             {% include "studio/shell/_icon.html" with name="menu" %}
-            {% if unread_notification_count %}<span class="notice-dot sm:hidden" aria-hidden="true"></span>{% endif %}
         </button>
         <a href="{{ shell_all_clients_url|default:'/' }}" class="logo-mark" aria-label="{{ SITE_NAME }}: all clients">{{ SITE_NAME|make_list|first }}</a>
         {% include "studio/shell/_client_switcher.html" %}

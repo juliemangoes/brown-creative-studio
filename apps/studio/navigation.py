@@ -164,6 +164,9 @@ SECONDARY: tuple[Section, ...] = (
 # The pill across the top, in order. Everything else is under "More", except the inbox, which has its own button.
 TOP: tuple[str, ...] = ("today", "calendar", "approvals", "clients", "projects", "reports", "billing")
 
+# The bar along the bottom on phones, before "Menu": the first four of these the person can open.
+BOTTOM: tuple[str, ...] = ("today", "calendar", "approvals", "clients", "projects", "reports")
+
 # How the drawer on smaller screens groups the sections: the day, the content, the business around it.
 DRAWER_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("", ("today", "inbox")),

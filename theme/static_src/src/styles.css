@@ -89,6 +89,9 @@
   --sky-mid: #E9CFB5;
   --sky-low: #F8F0E7;
   --sky-dusk: #F6B27A;
+  --glass: #FBF6F0;            /* the frosted bar on phones, seen through */
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-filter: blur(20px) saturate(1.8);
   --scrim: #140B06;            /* behind dialogs and over media (use with /opacity) */
   --on-scrim: #FFFFFF;         /* text and icons over media */
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2367513F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
@@ -132,6 +135,9 @@
     --sky-mid: #5A351B;
     --sky-low: #2C1D13;
     --sky-dusk: #7A4117;
+    --glass: #3A281C;
+    --glass-edge: rgb(255 236 214 / 0.16);
+    --glass-filter: blur(20px) saturate(1.6) brightness(0.6);
     --scrim: #000000;
     --on-scrim: #FFFFFF;
     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23BFAB9A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
@@ -171,6 +177,9 @@
   --sky-mid: #5A351B;
   --sky-low: #2C1D13;
   --sky-dusk: #7A4117;
+  --glass: #3A281C;
+  --glass-edge: rgb(255 236 214 / 0.16);
+  --glass-filter: blur(20px) saturate(1.6) brightness(0.6);
   --scrim: #000000;
   --on-scrim: #FFFFFF;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23BFAB9A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
@@ -365,6 +374,7 @@
   }
   /* Headings without a weight class read as headings. */
   h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-weight: 700; }
   /* Tailwind 4 defaults borders to currentColor; quiet hairlines instead. */
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     border-color: var(--hairline);
@@ -403,7 +413,7 @@
 /* ═══════════════════════════════════════════════════════════════
    THE SHELL
    Desktop: one bar across the top with the sections in a white pill.
-   Smaller screens: the same sections in a drawer.
+   Smaller screens: the same sections in a drawer. Phones: a bar along the bottom.
    ═══════════════════════════════════════════════════════════════ */
 .topbar {
   display: grid;
@@ -472,13 +482,52 @@
   justify-content: center;
   flex-shrink: 0;
 }
-/* Phones: menu, client and New on the bare page. Everything else is in the drawer. */
+/* Phones: the client and New on the bare page; the sections and Menu in a bar along the bottom. */
+:root { --bottom-bar: 0px; }
 .notice-dot { position: absolute; top: 0.4375rem; right: 0.4375rem; width: 0.5625rem; height: 0.5625rem; border-radius: 9999px; background: var(--highlight); box-shadow: 0 0 0 2px var(--canvas); }
+.bottom-icon .notice-dot { top: -0.125rem; right: -0.25rem; box-shadow: none; }
+/* A frosted capsule floating over the page: what scrolls under it shows through, blurred. */
+.bottom-bar {
+  position: fixed;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  height: 4rem;
+  padding: 0.3125rem;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--glass) 68%, transparent), color-mix(in srgb, var(--glass) 56%, transparent));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px color-mix(in srgb, var(--glass-edge) 45%, transparent), 0 12px 32px -8px rgb(43 27 17 / 0.32), 0 2px 6px rgb(43 27 17 / 0.08);
+}
+.bottom-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1875rem; border-radius: 9999px; font-size: 0.6875rem; line-height: 0.875rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; color: var(--text-primary); text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease; }
+.bottom-item:active { transform: scale(0.95); }
+.bottom-icon { position: relative; display: flex; }
+.bottom-icon svg { width: 1.375rem; height: 1.375rem; }
+.bottom-item:is([aria-current="page"], [data-here]) { background: var(--accent); color: var(--on-accent); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bottom-bar { background: var(--glass); } }
+@media (prefers-reduced-transparency: reduce) { .bottom-bar { background: var(--glass); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (min-width: 640px) { .bottom-bar { display: none; } }
+.portal-menu { position: absolute; left: 0; top: 100%; margin-top: 0.5rem; width: 16rem; }
 @media (max-width: 639px) {
+  :root { --bottom-bar: calc(4.75rem + env(safe-area-inset-bottom)); }
+  /* Pages scroll under the bar and end above it. */
+  .app-main:has(~ .bottom-bar), body.portal { padding-bottom: calc(var(--bottom-bar) + 0.75rem); }
+  /* A page that is one full-height card scrolls inside it, so the card runs under the bar instead. */
+  .app-main:has(~ .bottom-bar):has(.under-bar) { padding-bottom: 0; }
+  .under-bar { padding-bottom: calc(var(--bottom-bar) + 1rem); }
+  body:not(:has(.bottom-bar)) { --bottom-bar: 0px; }
   .topbar { padding-top: 0.625rem; padding-bottom: 0.25rem; }
   .topbar > .topbar-start > .logo-mark, .topbar .topbar-wide { display: none; }
-  .topbar .topbar-start { gap: 0.25rem; margin-left: -0.625rem; }
-  .topbar .topbar-start .btn-icon, .topbar .topbar-start > div > button[aria-haspopup="listbox"] { background: transparent; }
+  .topbar .topbar-start { margin-left: -0.25rem; }
+  .topbar .topbar-start > div > button[aria-haspopup="listbox"] { background: transparent; }
+  .above-bar { bottom: calc(var(--bottom-bar) + 0.75rem); }
+  .drawer { max-height: 88dvh; border-radius: var(--radius-panel) var(--radius-panel) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .drawer nav > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portal-menu { position: fixed; left: 0.75rem; right: 0.75rem; top: auto; bottom: calc(var(--bottom-bar) + 0.5rem); width: auto; max-height: calc(100dvh - var(--bottom-bar) - 1.5rem); overflow-y: auto; }
+  .portal-menu > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 [data-theme="dark"] .logo-mark { background: var(--highlight); color: var(--on-highlight); }
 @media (prefers-color-scheme: dark) {
@@ -489,7 +538,8 @@
 .app-footer { flex-shrink: 0; padding: 0.25rem var(--gutter) 0.375rem; text-align: right; font-size: 0.75rem; line-height: 1rem; color: var(--text-secondary); }
 
 /* The drawer, and the settings list beside a settings page. */
-.drawer { background: var(--surface); color: var(--text-primary); border-radius: 0 var(--radius-panel) var(--radius-panel) 0; }
+.drawer { background: var(--surface); color: var(--text-primary); }
+@media (min-width: 640px) { .drawer { border-radius: 0 var(--radius-panel) var(--radius-panel) 0; } }
 .sidebar-nav-item {
   display: flex;
   align-items: center;

@@ -32,6 +32,8 @@ unchanged except where listed.
 | `templates/inbox/partials/_filter_bar.html`, `templates/media_library/library_index.html` | Filters fold behind one button on phones. | Calmer phone screens. |
 | `templates/analytics/*`, `templates/accounts/*`, `templates/api_keys/*`, `templates/notifications/*`, `templates/workspaces/*`, `templates/organizations/*`, `templates/social_accounts/*`, `templates/inbox/*`, `templates/members/*`, `templates/composer/*`, `templates/client_portal/*` | Explanatory paragraphs removed or cut to one line. Consequences, privacy and legal lines and platform disclosures stay. | The owner asked for far less text. |
 | `templates/approvals/partials/comment_list.html` | A `{# #}` comment over several lines was printed on the page; it is now `{% comment %}`. | Bug. |
+| `templates/base.html`, `templates/client_portal/portal_base.html`, `templates/client_portal/_menu_button.html` | On phones a bar along the bottom (`studio/shell/_bottom_bar.html`, `client_portal/_bottom_bar.html`) replaces the footer; the Source code link moves into its menu. `viewport-fit=cover` for the safe area. | The owner asked for a bottom navigation bar. |
+| `templates/composer/compose.html`, `templates/calendar/calendar.html`, `templates/calendar/partials/{publish_approvals,publish_calendar_shell,publish_list_shell}.html`, `templates/media_library/library_index.html`, `templates/approvals/partials/_toasts.html` | Floating buttons and messages sit above the bar, full-height pages scroll under it, and the composer has no bar. | The same. |
 | `static/favicon/site.webmanifest` | Colours follow the palette. | Matches the app. |
 
 Fork files changed: `components.css` (rewritten), the shell partials (`_rail_*` deleted;
@@ -44,8 +46,10 @@ can be focused from the keyboard. New Spanish portal strings are translated.
 `static/fonts/geist/` is deleted and `static/fonts/hanken-grotesk/` (OFL) added. The phone calendar is
 `apps/planning/agenda.py` and `planning/_phone_calendar.html`. Results: one leading figure with its chart,
 what is missing named once, definitions under "About these figures"; the report's platform tables fit a
-phone (their numbers were cut off). Research: one card per recommendation with its evidence folded, and
-shorter sentences in new briefs. The Plan's warnings are one row per post (`Warning.subject`).
+phone (their numbers were cut off). Research: a board that draws each
+recommendation from its own figures (`apps/research/board.py`; the new `ResearchItem.display`, migration
+`research.0002`), with the evidence on the other side of the card, and shorter sentences in new briefs.
+Page titles are bold. The Plan's warnings are one row per post (`Warning.subject`).
 
 ### New page
 

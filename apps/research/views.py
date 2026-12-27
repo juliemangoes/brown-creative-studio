@@ -20,7 +20,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from apps.audit.services import record
 from apps.clients.forms import _style
 from apps.members.decorators import require_permission
-from apps.research import services, sources
+from apps.research import board, services, sources
 from apps.research.models import ResearchBrief, ResearchItem, ResearchProfile, SwipeItem
 from apps.studio.decorators import in_local_time, in_studio_time, studio_staff_required
 from apps.studio.permissions import workspace_permission
@@ -58,12 +58,11 @@ def all_clients(request):
 
 def _brief_context(request, brief):
     items = list(brief.items.select_related("idea", "post")) if brief else []
-    groups = [(value, label, [i for i in items if i.group == value]) for value, label in ResearchItem.Group.choices]
     track = services.track_record(request.workspace)
     record = track[:-1]  # the last row counts hypotheses again, so the total leaves it out
     return {
         "brief": brief,
-        "groups": [g for g in groups if g[2]],
+        "tiles": board.build(items, timezone.localdate()),
         "previous": ResearchBrief.objects.filter(workspace=request.workspace).exclude(pk=getattr(brief, "pk", None))[
             :8
         ],

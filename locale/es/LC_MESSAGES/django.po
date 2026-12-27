@@ -2670,3 +2670,15 @@ msgstr "Conceptos"
 
 msgid "Sources"
 msgstr "Fuentes"
+
+msgid "Source code"
+msgstr "Código fuente"
+
+msgid "Terms"
+msgstr "Términos"
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "Main"
+msgstr "Principal"
