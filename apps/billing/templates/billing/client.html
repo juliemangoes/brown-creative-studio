@@ -5,9 +5,7 @@
     {% include "clients/_header.html" %}
 
     {% if pending %}
-    <div class="alert-info mb-6" role="status"><p class="font-semibold">Payments to confirm</p>
-        <ul class="mt-1 space-y-0.5">{% for p in pending %}<li>{{ p.currency }} {{ p.amount|floatformat:"2g" }} for <a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=p.invoice_id %}" class="link">{{ p.invoice.number }}</a>, uploaded {{ p.created_at|timesince }} ago</li>{% endfor %}</ul>
-    </div>
+    <div class="mb-6">{% include "billing/_pending.html" %}</div>
     {% endif %}
 
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -16,18 +14,18 @@
     </div>
     <section class="panel mb-3 overflow-x-auto" aria-label="Invoices">
         {% if invoices %}
-        <table class="table min-w-[640px]">
+        <table class="table table-stack">
             <thead><tr><th>Number</th><th>For</th><th>Issued</th><th>Due</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th></tr></thead>
             <tbody>
             {% for inv in invoices %}
             <tr>
                 <td><a href="{% url 'billing:invoice' workspace_id=workspace.id invoice_id=inv.id %}" class="link">{{ inv.number|default:"Draft" }}</a>{% if inv.is_credit_note %} <span class="meta">credit note</span>{% endif %}</td>
                 <td>{{ inv.title|default:inv.get_purpose_display }}</td>
-                <td class="tabular-nums">{{ inv.issue_date|date:"j M Y"|default:"—" }}</td>
-                <td class="tabular-nums">{% if inv.is_credit_note %}—{% else %}{{ inv.due_date|date:"j M Y"|default:"—" }}{% endif %}</td>
+                <td class="tabular-nums" data-cell="skip">{{ inv.issue_date|date:"j M Y"|default:"—" }}</td>
+                <td class="tabular-nums" {% if inv.due_date and not inv.is_credit_note %}data-label="Due"{% else %}data-cell="skip"{% endif %}>{% if inv.is_credit_note %}—{% else %}{{ inv.due_date|date:"j M Y"|default:"—" }}{% endif %}</td>
                 <td class="num">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td>
-                <td class="num">{% if inv.is_credit_note %}—{% else %}{{ inv.balance|floatformat:"2g" }}{% endif %}</td>
-                <td>{% include "billing/_status.html" with obj=inv %}</td>
+                <td class="num" {% if inv.balance and not inv.is_credit_note %}data-label="Owed"{% else %}data-cell="skip"{% endif %}>{% if inv.is_credit_note %}—{% else %}{{ inv.balance|floatformat:"2g" }}{% endif %}</td>
+                <td data-cell="end">{% include "billing/_status.html" with obj=inv %}</td>
             </tr>
             {% endfor %}
             </tbody>
@@ -51,7 +49,7 @@
         </section>
         <section class="panel" aria-labelledby="contracts-title">
             <div class="panel-header"><h2 id="contracts-title" class="section-title">Contracts</h2>
-                {% if can_manage %}<form method="post" action="{% url 'billing:contract_new' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm">New contract</button></form>{% endif %}</div>
+                {% if can_manage %}<form method="post" action="{% url 'billing:contract_new' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-secondary btn-sm">New contract</button></form>{% endif %}</div>
             <ul class="divide-y divide-hairline">
                 {% for c in contracts %}
                 <li class="py-3 flex items-center justify-between gap-3">

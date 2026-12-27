@@ -11,7 +11,7 @@
                 {% for c in campaigns %}
                 <li class="py-3 flex items-center justify-between gap-3">
                     <div><p class="text-14 font-medium"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background: {{ c.color }};" aria-hidden="true"></span>{{ c.name }}</p><p class="meta">{{ c.starts_on|date:"j M" }} – {{ c.ends_on|date:"j M Y" }}{% if c.objective %}, {{ c.objective|truncatechars:60 }}{% endif %}</p></div>
-                    {% if can_plan %}<a href="{% url 'planning:campaign' workspace_id=workspace.id campaign_id=c.id %}" class="btn btn-quiet btn-sm">Edit<span class="sr-only"> {{ c.name }}</span></a>{% endif %}
+                    {% if can_plan %}<a href="{% url 'planning:campaign' workspace_id=workspace.id campaign_id=c.id %}" class="btn btn-secondary btn-sm">Edit<span class="sr-only"> {{ c.name }}</span></a>{% endif %}
                 </li>
                 {% empty %}<li class="py-3 text-14 text-ink-muted">No campaigns yet.</li>
                 {% endfor %}

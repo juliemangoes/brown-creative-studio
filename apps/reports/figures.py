@@ -571,6 +571,11 @@ class GoalProgress:
         return str(catalog.PLATFORM_LABELS.get(self.goal.platform, self.goal.platform.title()))
 
     @property
+    def unit(self) -> str:
+        metric = catalog.METRICS.get(self.goal.metric)
+        return "%" if metric and metric.kind == "percent" else ""
+
+    @property
     def label(self) -> str:
         return {"met": "Met", "on_track": "On track", "behind": "Behind", "no_data": "No data yet"}[self.status]
 

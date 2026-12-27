@@ -29,7 +29,7 @@
         <div class="panel-header"><h2 id="files-title" class="section-title">All files</h2></div>
         {% if other_assets or logos %}
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Files">
-            <table class="table">
+            <table class="table table-stack">
                 <thead><tr><th scope="col">File</th><th scope="col">Type</th><th scope="col">From</th><th scope="col">Malware scan</th><th scope="col">Client sees it</th>{% if can_manage_brand %}<th scope="col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                 <tbody>
                     {% for logo in logos %}{% for asset in logo.files %}{% include "brand/_file_row.html" %}{% endfor %}{% endfor %}

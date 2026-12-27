@@ -2,7 +2,7 @@
 {% block title %}{{ invoice }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full" x-data="{ panel: null }">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <header class="page-head">
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ invoice.get_kind_display }} {{ invoice.number|default:"(draft)" }}</h1>
@@ -13,7 +13,7 @@
             {% if can_manage %}
             {% if invoice.status == "draft" %}
             <form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}">{% csrf_token %}<input type="hidden" name="action" value="send"><button type="submit" class="btn btn-primary">Send to the client</button></form>
-            {% elif invoice.is_open %}
+            {% elif invoice.is_open and not invoice.is_credit_note %}
             <button type="button" class="btn btn-primary" @click="panel = 'payment'">Record a payment</button>
             {% endif %}
             {% endif %}

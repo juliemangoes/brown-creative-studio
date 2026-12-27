@@ -15,10 +15,11 @@
     color: var(--text-primary);
     text-wrap: balance;
   }
-  .page-title { font-size: 2rem; line-height: 2.25rem; letter-spacing: -0.035em; }
+  /* On phones the title is as tall as the button beside it, so it starts at one height on every page. */
+  .page-title { padding-block: 0.125rem; font-size: 2rem; line-height: 2.25rem; letter-spacing: -0.035em; }
   .display-title { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.025em; }
   @media (min-width: 640px) {
-    .page-title { font-size: 2.75rem; line-height: 3rem; }
+    .page-title { padding-block: 0; font-size: 2.75rem; line-height: 3rem; }
     .display-title { font-size: 3.25rem; line-height: 3.625rem; }
   }
   .client-name { font-weight: 400; font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.015em; color: var(--text-primary); }
@@ -162,6 +163,10 @@
     padding: 0 0 0.625rem;
   }
   .panel-body { padding: 0.25rem 0 0.625rem; }
+  /* Rows bring their own space: a card that is only rows, or rows under a heading, doesn't add it twice. */
+  ul.panel, .panel.divide-y { padding-block: 0.375rem; }
+  .panel-header + ul { margin-top: -0.375rem; }
+  .panel > .table:first-child { margin-top: -0.375rem; }
   @media (min-width: 640px) { .panel { padding: 1.25rem 1.375rem 0.875rem; } }
   .panel.panel-body { padding: 1.125rem; }
   @media (min-width: 640px) { .panel.panel-body { padding: 1.25rem 1.375rem; } }
@@ -176,7 +181,7 @@
   a.row { transition: background-color var(--dur-fast) ease; }
   a.row:hover { background: var(--sunken); box-shadow: -0.5rem 0 0 var(--sunken), 0.5rem 0 0 var(--sunken); }
   /* A piece of the client's work: a picture with its caption. */
-  @media (max-width: 639px) { .overflow-x-auto > .table:not(.table-fit) { min-width: 40rem; } }
+  @media (max-width: 639px) { .overflow-x-auto > .table:not(.table-fit, .table-stack) { min-width: 40rem; } }
   .table-fit :is(th, td) { white-space: normal; }
   @media (max-width: 639px) { .table-fit :is(thead, tbody) :is(th, td):not(:first-child) { padding-inline: 0.75rem 0; } .table-fit :is(thead, tbody) th:first-child { padding-right: 0; } }
   /* Keeps visually hidden table headings inside the box that scrolls. */
@@ -200,7 +205,25 @@
   .sky .meta { color: var(--text-primary); }
 
   /* The top of a page: a large light title, one line under it, actions on the right. */
-  .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.125rem; }
+  .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }
+  /* A titled part of a page stands clear of the card above it, close to its own content. */
+  header + section:not(.panel, .sky, .stack):has(> .section-title:first-child) { padding-top: 0.5rem; }
+  :is(.panel, .figures, .cards, .grid, .stack, ul, section) + section:not(.panel, .sky):is(:has(> .section-title:first-child), :has(> div:first-child .section-title)) { padding-top: 1rem; }
+  /* One day on the client's calendar: the date on the left, its posts beside it. */
+  .day-card { --raise: var(--sunken); display: grid; gap: 0 1.5rem; padding: 0.875rem 1.125rem 0.375rem; background: var(--surface); border-radius: var(--radius-panel); }
+  .day-card-date { display: flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 500; }
+  .day-card-date .meta { font-weight: 400; }
+  .day-card-num { min-width: 2.25rem; font-size: 1.75rem; line-height: 2.25rem; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .day-card-date[data-today="true"] .day-card-num { height: 2.25rem; border-radius: 9999px; background: var(--highlight); color: var(--on-highlight); font-size: 1.125rem; font-weight: 500; text-align: center; }
+  @media (min-width: 640px) { .day-card { grid-template-columns: 11rem minmax(0, 1fr); padding: 0.5rem 1.375rem; } .day-card-date { align-self: start; padding-top: 0.75rem; } }
+  /* A post without a picture: its words, set large. */
+  .tile-words { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1; padding: 1.125rem; border-radius: var(--radius-control); background: var(--sunken); font-size: 1.25rem; line-height: 1.625rem; font-weight: 380; letter-spacing: -0.015em; color: var(--text-primary); overflow: hidden; }
+  @media (max-width: 639px) { .tile-words { aspect-ratio: 16 / 10; } }
+  .tile-words > span { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Earlier and later around a period. */
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .pager-label { min-width: 0; text-align: center; }
+  @media (min-width: 640px) { .pager { justify-content: flex-start; } .pager-label { order: 1; margin-left: 0.25rem; } }
   .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
   .meta-lead { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--text-secondary); }
 
@@ -247,6 +270,10 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
+  /* More tabs than fit: the edge fades where there is more (static/js/tabs.js sets data-more). */
+  :is(.tabs, .segmented)[data-more] { --fade-start: 0; --fade-end: 0; mask-image: linear-gradient(to right, transparent, #000 calc(var(--fade-start) * 2rem), #000 calc(100% - var(--fade-end) * 2rem), transparent); }
+  :is(.tabs, .segmented):is([data-more="start"], [data-more="both"]) { --fade-start: 1; }
+  :is(.tabs, .segmented):is([data-more="end"], [data-more="both"]) { --fade-end: 1; }
   .tab, .segment, .publish-tab, .create-tab, .view-btn, .inbox-tab, .ml-filter-pill {
     display: inline-flex;
     align-items: center;
@@ -287,6 +314,24 @@
   .table tbody tr:hover { background: var(--sunken); }
   .table tbody tr[aria-selected="true"] { background: var(--accent-soft); }
   .table .num { text-align: right; }
+  /* Phones: each row becomes a short entry. The first cell is its title, data-cell="end" sits
+     opposite it, the rest follow in quiet text (data-label names a bare number or date). */
+  @media (max-width: 639px) {
+    .table-stack, .table-stack tbody { display: block; }
+    .panel > .table-stack { margin-block: -0.5rem -0.25rem; }
+    .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table-stack tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.875rem; padding-block: 0.8125rem; border-bottom: 1px solid var(--hairline); }
+    .table-stack tbody tr:last-child { border-bottom: 0; }
+    .table-stack tbody tr:hover { background: none; }
+    .table-stack tbody tr::before { content: ""; order: 1; flex-basis: 100%; }
+    .table-stack tbody td { order: 2; min-width: 0; padding: 0; border: 0; text-align: left; font-size: 0.8125rem; line-height: 1.25rem; color: var(--text-secondary); }
+    .table-stack tbody td:first-child { order: 0; flex: 1 1 0; min-width: 55%; font-size: 0.9375rem; line-height: 1.375rem; color: var(--text-primary); }
+    .table-stack tbody td[data-cell="end"] { order: 0; margin-left: auto; }
+    .table-stack tbody td[data-cell="action"] { order: 3; margin-left: auto; }
+    .table-stack tbody td:is(:empty, [data-cell="skip"]) { display: none; }
+    .table-stack tbody td[data-label]::before { content: attr(data-label) " "; }
+    .table-stack tbody td .link { font-size: inherit; }
+  }
 
   /* ── Menus and dialogs float above everything ───────────────── */
   .menu {
@@ -513,18 +558,34 @@
   .stat-label { font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-secondary); }
   .stat-value { font-size: 2.5rem; line-height: 2.75rem; font-weight: 300; letter-spacing: -0.04em; color: var(--text-primary); }
   .stat-hero { font-size: 3.25rem; line-height: 3.5rem; }
+  /* Small words beside a large figure or title keep their own spacing. */
+  :is(.stat-value, .section-title, .page-title, .strip-value) :is(.meta, .tag, .count, .text-13, .text-14, .text-16) { letter-spacing: 0; }
   .figure-change { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
   .lead-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .lead-figures > :only-child, .lead-figures > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* A report's opening words: up to three cards side by side. */
+  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; }
+  .summary-cards:empty { display: none; }
+  .panel .summary-cards { grid-template-columns: minmax(0, 1fr); }
   /* Smaller figures side by side in one card. */
   .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.5rem; padding-block: 1.125rem; }
+  @media (max-width: 639px) { .strip:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
   .strip-value { margin-top: 0.125rem; font-size: 1.375rem; line-height: 1.75rem; font-weight: 380; letter-spacing: -0.02em; }
   .select-pill { width: auto; border-radius: 9999px; border-color: transparent; background-color: var(--raise, var(--surface)); padding-left: 1rem; }
   .stat-unit { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-left: 0.25rem; }
+  /* A long number gets smaller before it leaves its card. */
+  :is(.figures, .lead-figures) > * { container-type: inline-size; }
+  :is(.figures, .lead-figures) .stat-value { font-size: clamp(1.5rem, 26cqi, 2.5rem); }
   /* Figures side by side: one white tile each. */
   .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.75rem; }
   .figures > * { --raise: var(--sunken); min-width: 0; padding: 1rem 1.125rem; background: var(--surface); border-radius: var(--radius-panel); }
-  @media (max-width: 639px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figures > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 639px) {
+    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* A figure alone on its line reads across: the words on the left, the number on the right. */
+    .figures > :last-child:nth-child(odd) { position: relative; grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; min-height: 4.5rem; padding-right: 45%; }
+    .figures > :last-child:nth-child(odd) > .stat-value { position: absolute; right: 1.125rem; top: 50%; translate: 0 -50%; font-size: 2.5rem; }
+    .figures > :last-child:nth-child(odd) > .stat-head { display: none; }
+  }
   .panel .figures > * { background: var(--sunken); border-radius: 1rem; }
   .stat-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2rem; margin-bottom: 0.625rem; }
 
@@ -594,7 +655,7 @@
   .slot {
     --raise: var(--surface);
     display: grid;
-    grid-template-columns: 4.25rem 3px minmax(0, 1fr);
+    grid-template-columns: 5rem 3px minmax(0, 1fr);
     align-items: center;
     gap: 0.25rem 0.875rem;
     padding: 0.625rem 0.75rem;
@@ -604,6 +665,7 @@
   }
   a.slot:hover { background: var(--hairline); }
   .slot-bar { align-self: stretch; margin-block: 0.125rem; border-radius: 9999px; background: var(--tone, var(--chart)); }
+  .slot > :first-child { white-space: nowrap; }
   .slot-title { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
   .item > :is(.status, .chip) { justify-self: end; }
   .slot-end { grid-column: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
@@ -612,7 +674,7 @@
   .slot[data-next="true"] .slot-bar { background: var(--on-highlight); }
   .slot[data-next="true"] .status { background: var(--surface); color: var(--text-primary); }
   @media (min-width: 640px) {
-    .slot { grid-template-columns: 4.75rem 3px minmax(0, 1fr) auto; }
+    .slot { grid-template-columns: 5.25rem 3px minmax(0, 1fr) auto; }
     .slot-end { grid-column: 4; justify-content: flex-end; }
   }
 
@@ -709,9 +771,10 @@
   .signal i:first-of-type, .signal:is([data-level="medium"], [data-level="high"]) i:nth-of-type(2), .signal[data-level="high"] i { opacity: 1; }
 
   /* "About these figures", "Sources": quiet words with a small arrow that turns. */
-  summary.meta { display: flex; align-items: center; gap: 0.375rem; min-height: 1.5rem; list-style: none; }
-  summary.meta::-webkit-details-marker { display: none; }
-  summary.meta::after { content: ""; width: 0.875rem; height: 0.875rem; background: var(--chevron) center / contain no-repeat; transition: transform var(--dur-fast) ease; }
-  details[open] > summary.meta::after { transform: rotate(180deg); }
+  :is(summary.meta, .summary) { display: flex; align-items: center; gap: 0.375rem; min-height: 1.5rem; list-style: none; cursor: pointer; }
+  .summary { justify-content: space-between; font-size: 0.9375rem; line-height: 1.375rem; font-weight: 500; }
+  :is(summary.meta, .summary)::-webkit-details-marker { display: none; }
+  :is(summary.meta, .summary)::after { content: ""; width: 0.875rem; height: 0.875rem; background: var(--chevron) center / contain no-repeat; transition: transform var(--dur-fast) ease; }
+  details[open] > :is(summary.meta, .summary)::after { transform: rotate(180deg); }
   summary.meta:hover { color: var(--text-primary); }
 }

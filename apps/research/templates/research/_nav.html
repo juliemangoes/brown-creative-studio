@@ -1,4 +1,4 @@
-<header class="flex flex-wrap items-end justify-between gap-4 mb-4">
+<header class="page-head">
     <h1 class="page-title min-w-0">{{ title }}</h1>
     {% if nav == "brief" and brief and can_manage %}<form method="post" action="{% url 'research:generate' workspace_id=workspace.id %}">{% csrf_token %}<button type="submit" class="btn btn-secondary">New brief</button></form>{% endif %}
 </header>

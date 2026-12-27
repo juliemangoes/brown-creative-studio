@@ -19,7 +19,7 @@ from django.utils import timezone
 from apps.analytics.models import AccountInsightsSnapshot, PostInsightsSnapshot
 from apps.audit.models import AuditEvent
 from apps.members.models import WorkspaceMembership
-from apps.reports import ai, catalog, figures, services
+from apps.reports import ai, catalog, figures, presentation, services
 from apps.reports.models import ClientGoal, ImportedMetric, Report
 from apps.studio.permissions import ensure_client_roles
 from apps.studio.tests.helpers import make_account, make_post, make_studio
@@ -211,6 +211,24 @@ def test_goal_progress_against_the_pace_of_the_month(studio):
     assert figures.goal_progress(behind, today=date(2026, 10, 15)).status == "behind"
     none = ClientGoal.objects.create(workspace=ws, name="Saves FB", metric="saves", platform="facebook", target=10)
     assert figures.goal_progress(none, today=date(2026, 10, 15)).status == "no_data"
+
+
+def test_a_goal_for_a_rate_reads_as_a_percentage(studio):
+    ws = studio["restaurant"]
+    rate = ClientGoal(workspace=ws, name="Rate", metric="engagement_rate", platform="all", target=Decimal("4"))
+    views = ClientGoal(workspace=ws, name="Views", metric="views", platform="all", target=Decimal("4"))
+    assert [figures.goal_progress(g, today=date(2026, 10, 15)).unit for g in (rate, views)] == ["%", ""]
+
+
+def test_a_chart_covers_only_the_days_with_figures():
+    """No empty strip at the edge, and the dates under the line are the days it really shows."""
+    chart = presentation.chart(
+        [("2026-10-01", None), ("2026-10-02", 5), ("2026-10-03", None), ("2026-10-04", 7), ("2026-10-05", 9),
+         ("2026-10-06", None)]
+    )  # fmt: skip
+    assert "2" in chart["first"] and "5" in chart["last"] and "6" not in chart["last"].split()[0]
+    assert chart["segments"][-1].split()[-1].startswith(f"{chart['width']}.0,")
+    assert presentation.chart([("2026-10-01", None), ("2026-10-02", None)]) == {}
 
 
 def test_goals_show_in_client_health(studio):

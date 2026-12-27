@@ -3,8 +3,10 @@
 import functools
 
 from django.shortcuts import redirect
+from django.utils import timezone
 
 from apps.members.models import WorkspaceMembership
+from apps.studio.decorators import zone
 from apps.workspaces.models import Workspace
 
 
@@ -12,7 +14,8 @@ def portal_auth_required(view_func):
     """Decorator that enforces portal session authentication.
 
     Checks that the user is authenticated, has an active portal session,
-    and resolves the portal workspace onto the request.
+    and resolves the portal workspace onto the request. The view runs in the
+    client's time zone.
     """
 
     @functools.wraps(view_func)
@@ -48,6 +51,8 @@ def portal_auth_required(view_func):
         request.portal_workspace = workspace
         request.portal_membership = membership
 
-        return view_func(request, *args, **kwargs)
+        # Django runs in UTC: without this, every time on the portal would read as UTC.
+        with timezone.override(zone(workspace.effective_timezone)):
+            return view_func(request, *args, **kwargs)
 
     return _wrapped

@@ -4,7 +4,7 @@
 <div class="w-full">
     {% include "ds/_page_header.html" with title="Research" %}
     <ul class="space-y-3">{% for row in rows %}
-        <li class="panel panel-body flex flex-wrap items-center justify-between gap-3">
+        <li class="panel panel-body flex items-center justify-between gap-3">
             <div class="min-w-0"><a href="{% url 'research:index' workspace_id=row.workspace.id %}" class="text-16 font-medium link">{{ row.workspace.name }}</a>
                 <p class="meta">{% if row.brief %}Brief for the week of {{ row.brief.week_start|date:"j M" }}{% if row.brief.week_start < this_week %} (older){% endif %}, {{ row.new }} new recommendation{{ row.new|pluralize }}{% else %}No brief yet{% endif %}</p></div>
             <a href="{% url 'research:index' workspace_id=row.workspace.id %}" class="btn btn-secondary btn-sm">Open<span class="sr-only"> {{ row.workspace.name }}</span></a>

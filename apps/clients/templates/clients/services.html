@@ -12,13 +12,13 @@
             </div>
             {% if services %}
             <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Services">
-                <table class="table">
+                <table class="table table-stack">
                     <thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Dates</th><th scope="col">Notes</th></tr></thead>
                     <tbody>
                         {% for service in services %}
                         <tr>
                             <td class="font-medium">{{ service.get_kind_display }}</td>
-                            <td><span class="status {% if service.status == 'active' %}status-success{% elif service.status == 'paused' %}status-warning{% elif service.status == 'proposed' %}status-info{% else %}status-neutral{% endif %}">{{ service.get_status_display }}</span></td>
+                            <td data-cell="end"><span class="status {% if service.status == 'active' %}status-success{% elif service.status == 'paused' %}status-warning{% elif service.status == 'proposed' %}status-info{% else %}status-neutral{% endif %}">{{ service.get_status_display }}</span></td>
                             <td class="text-14 tabular-nums">{% if service.started_on %}{{ service.started_on|date:"j M Y" }}{% else %}<span class="text-ink-muted">Not started</span>{% endif %}{% if service.ended_on %} – {{ service.ended_on|date:"j M Y" }}{% endif %}</td>
                             <td class="text-14 text-ink-muted">{{ service.notes|truncatechars:80 }}</td>
                         </tr>
@@ -32,7 +32,7 @@
         </section>
 
         <section class="panel panel-body" aria-labelledby="retainer-title">
-            <div class="flex items-center justify-between mb-3"><h2 id="retainer-title" class="section-title">Retainer</h2>{% if can_edit %}<button type="button" class="btn btn-quiet btn-sm" @click="panel = 'retainer'">{% if retainer %}Edit{% else %}Set up{% endif %}</button>{% endif %}</div>
+            <div class="flex items-center justify-between mb-3"><h2 id="retainer-title" class="section-title">Retainer</h2>{% if can_edit %}<button type="button" class="btn btn-secondary btn-sm" @click="panel = 'retainer'">{% if retainer %}Edit{% else %}Set up{% endif %}</button>{% endif %}</div>
             {% if retainer %}
             <p class="text-14 font-medium">{{ retainer.name }}</p>
             <p class="stat-value mt-1">{{ retainer.currency }} {{ retainer.monthly_fee|floatformat:"2g" }} <span class="text-14 font-normal text-ink-muted">a month</span></p>

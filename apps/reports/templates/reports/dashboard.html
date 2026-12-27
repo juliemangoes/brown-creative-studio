@@ -46,7 +46,7 @@
             <div class="panel-header flex items-center justify-between"><h2 id="goal-title" class="section-title">Goals this month</h2>{% if can_manage %}<a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="link text-13">Manage</a>{% endif %}</div>
             <ul class="divide-y divide-hairline">{% for g in goals %}
                 <li class="py-3"><div class="flex items-center justify-between gap-2"><span class="text-14 font-medium">{{ g.goal.name }}</span><span class="status status-{{ g.tone }}">{{ g.label }}</span></div>
-                    <p class="meta tabular-nums">{% if g.actual is not None %}{{ g.actual|floatformat:"-1g" }}{% else %}–{% endif %} of {{ g.target|floatformat:"-1g" }}{% if g.pct is not None %} ({{ g.pct|floatformat:0 }}%){% endif %}</p>
+                    <p class="meta tabular-nums">{% if g.actual is not None %}{{ g.actual|floatformat:"-1g" }}{{ g.unit }}{% else %}–{% endif %} of {{ g.target|floatformat:"-1g" }}{{ g.unit }}{% if g.pct is not None %} ({{ g.pct|floatformat:0 }}%){% endif %}</p>
                     <div class="meter mt-2" aria-hidden="true"{% if g.status == "met" %} data-tone="success"{% elif g.status == "behind" %} data-tone="warning"{% endif %}><span style="width: {% if g.pct %}{% if g.pct > 100 %}100{% else %}{{ g.pct|floatformat:0 }}{% endif %}{% else %}0{% endif %}%"></span></div></li>
                 {% empty %}<li class="py-3 text-14 text-ink-muted">No goals yet.{% if can_manage %} <a href="{% url 'reports:goals' workspace_id=workspace.id %}" class="link">Set one</a>.{% endif %}</li>{% endfor %}</ul>
         </section>

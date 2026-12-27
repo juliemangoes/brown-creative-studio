@@ -1,6 +1,7 @@
 """Portal sections added in Phase 5: Messages, Calendar, Shoots and "Coming up" on the home page."""
 
-from datetime import time, timedelta
+from datetime import datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 import pytest
 from django.core import mail
@@ -134,6 +135,20 @@ def test_portal_calendar_shows_approved_and_scheduled_only(client, studio):
     body = client.get(reverse("planning_portal:calendar")).content.decode()
     assert "Marimba night" in body
     assert "Secret draft" not in body and "Studio still reviewing" not in body and "Luma post" not in body
+
+
+def test_portal_times_are_the_clients_own(client, studio):
+    """Django runs in UTC; a 17:00 post in Belize must not read 23:00, nor land on the next day."""
+    ws = studio["restaurant"]
+    ws.timezone = "America/Belize"
+    ws.save()
+    monday = timezone.localdate() + timedelta(days=7 - timezone.localdate().weekday())
+    evening = datetime.combine(monday, time(20, 30), ZoneInfo("America/Belize"))  # 02:30 UTC on Tuesday
+    make_post(ws, make_account(ws), status="scheduled", when=evening, title="Marimba night")
+    _portal(client, studio["restaurant_client"], ws)
+    body = client.get(reverse("planning_portal:calendar") + f"?from={monday}").content.decode()
+    assert "20:30" in body and "02:30" not in body
+    assert f'id="d-{monday:%Y%m%d}"' in body
 
 
 def test_portal_shoots_hide_internal_notes_and_let_clients_tick_prep(client, studio):

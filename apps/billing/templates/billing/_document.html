@@ -6,7 +6,7 @@
             <p class="meta whitespace-pre-line">{{ studio.address }}</p>
             {% if studio.tax_id %}<p class="meta">{% translate "Tax ID" %} {{ studio.tax_id }}</p>{% endif %}
         </div>
-        <div class="text-right">
+        <div class="sm:text-right">
             <h2 id="doc-title" class="text-24 font-semibold tracking-tight">{% if invoice.status == "draft" %}{% translate "Draft" %} {% endif %}{{ invoice.get_kind_display }} {{ invoice.number }}</h2>
             {% if invoice.issue_date %}<p class="meta">{% blocktranslate with date=invoice.issue_date|date:"j M Y" %}Issued {{ date }}{% endblocktranslate %}</p>{% endif %}
             {% if invoice.due_date and not invoice.is_credit_note %}<p class="meta">{% blocktranslate with date=invoice.due_date|date:"j M Y" %}Due {{ date }}{% endblocktranslate %}</p>{% endif %}
@@ -20,16 +20,16 @@
         {% if invoice.bill_to_tax_id %}<p class="meta">{% translate "Tax ID" %} {{ invoice.bill_to_tax_id }}</p>{% endif %}
     </div>
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="{% translate 'Items' %}">
-        <table class="table min-w-[520px]">
+        <table class="table table-stack">
             <thead><tr><th>{% translate "Description" %}</th><th class="num">{% translate "Qty" %}</th><th class="num">{% translate "Price" %}</th><th class="num">{% translate "Amount" %}</th>{% if editable %}<th><span class="sr-only">{% translate "Remove" %}</span></th>{% endif %}</tr></thead>
             <tbody>
             {% for line in lines %}
             <tr>
                 <td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}{% if line.tax_rate %} <span class="meta">{{ line.tax_name|default:_("Tax") }} {{ line.tax_rate|floatformat:"-3" }}%</span>{% endif %}</td>
-                <td class="num">{{ line.quantity|floatformat:"-2" }}</td>
-                <td class="num">{{ line.unit_price|floatformat:"2g" }}</td>
-                <td class="num">{{ line.net }}</td>
-                {% if editable %}<td class="text-right"><form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-quiet btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}
+                <td class="num" data-label="{% translate 'Qty' %}">{{ line.quantity|floatformat:"-2" }}</td>
+                <td class="num" data-label="{% translate 'Price' %}">{{ line.unit_price|floatformat:"2g" }}</td>
+                <td class="num" data-cell="end">{{ line.net }}</td>
+                {% if editable %}<td class="text-right" data-cell="action"><form method="post" action="{% url 'billing:invoice_action' workspace_id=workspace.id invoice_id=invoice.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-secondary btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}
             </tr>
             {% empty %}<tr><td colspan="5" class="text-ink-muted">{% translate "No lines yet." %}</td></tr>
             {% endfor %}

@@ -2,7 +2,7 @@
 {% block title %}Billing · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <header class="page-head">
         <div><h1 class="page-title">Billing</h1><p class="text-ink-muted mt-1">In {{ base_currency }}.</p></div>
         <div class="flex gap-2"><a href="{% url 'billing:catalog' %}" class="btn btn-secondary">Catalog</a><a href="{% url 'billing:settings' %}" class="btn btn-secondary">Settings</a></div>
     </header>
@@ -15,10 +15,7 @@
     </section>
 
     {% if pending %}
-    <section class="panel mb-3" aria-labelledby="pending-title">
-        <div class="panel-header"><h2 id="pending-title" class="section-title">Payments to confirm</h2></div>
-        <ul class="divide-y divide-hairline">{% for p in pending %}<li class="py-3 flex items-center justify-between gap-3"><div><a href="{% url 'billing:invoice' workspace_id=p.workspace_id invoice_id=p.invoice_id %}" class="link font-medium">{{ p.invoice.number }}</a><p class="meta">{{ p.workspace.name }}, {{ p.currency }} {{ p.amount|floatformat:"2g" }}, uploaded {{ p.created_at|timesince }} ago</p></div>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}</ul>
-    </section>
+    <div class="mb-3">{% include "billing/_pending.html" with show_client=True %}</div>
     {% endif %}
 
     <section class="mb-3" aria-labelledby="inv-title">
@@ -28,9 +25,9 @@
         </div>
         <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Invoices">
             {% if invoices %}
-            <table class="table min-w-[680px]">
+            <table class="table table-stack">
                 <thead><tr><th>Number</th><th>Client</th><th>Due</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th></tr></thead>
-                <tbody>{% for inv in invoices %}<tr><td><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="link">{{ inv.number|default:"Draft" }}</a></td><td>{{ inv.workspace.name }}</td><td class="tabular-nums">{{ inv.due_date|date:"j M Y"|default:"—" }}{% if inv.days_overdue %} <span class="text-danger text-13">({{ inv.days_overdue }} d late)</span>{% endif %}</td><td class="num">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td><td class="num">{{ inv.balance|floatformat:"2g" }}</td><td>{% include "billing/_status.html" with obj=inv %}</td></tr>{% endfor %}</tbody>
+                <tbody>{% for inv in invoices %}<tr><td><a href="{% url 'billing:invoice' workspace_id=inv.workspace_id invoice_id=inv.id %}" class="link">{{ inv.number|default:"Draft" }}</a></td><td>{{ inv.workspace.name }}</td><td class="tabular-nums" {% if inv.due_date %}data-label="Due"{% else %}data-cell="skip"{% endif %}>{{ inv.due_date|date:"j M Y"|default:"—" }}{% if inv.days_overdue %} <span class="text-danger text-13">({{ inv.days_overdue }} d late)</span>{% endif %}</td><td class="num">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td><td class="num" {% if inv.balance %}data-label="Owed"{% else %}data-cell="skip"{% endif %}>{{ inv.balance|floatformat:"2g" }}</td><td data-cell="end">{% include "billing/_status.html" with obj=inv %}</td></tr>{% endfor %}</tbody>
             </table>
             {% else %}<div class="panel-body">{% include "ds/_state.html" with kind="empty" title="Nothing here" body="Create invoices from a client's Billing tab." %}</div>{% endif %}
         </div>

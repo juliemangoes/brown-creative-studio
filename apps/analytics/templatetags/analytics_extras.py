@@ -8,10 +8,23 @@ Three jobs:
 
 from __future__ import annotations
 
+from datetime import date
+
 from django import template
+from django.utils import timezone
 from django.utils.safestring import mark_safe
 
 register = template.Library()
+
+
+@register.filter
+def short_date(value) -> str:
+    """ "2026-12-18" as "18 Dec", with the year when it isn't this one. Anything else is left alone."""
+    try:
+        day = date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return str(value or "")
+    return f"{day.day} {day:%b}" + ("" if day.year == timezone.localdate().year else f" {day.year}")
 
 
 @register.filter

@@ -3,7 +3,7 @@
 {% block title %}{{ project.name }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full" x-data="{ panel: null }">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <header class="page-head">
         <div class="min-w-0">
             <p class="mb-2"><a href="{% url 'projects:list' workspace_id=workspace.id %}" class="link">Projects</a></p>
             <h1 class="page-title">{{ project.name }}</h1>
@@ -44,8 +44,8 @@
 
     <section aria-labelledby="tasks-title">
         <h2 id="tasks-title" class="sr-only">Tasks</h2>
-        <details class="panel panel-body mb-4"{% if params.status or params.assignee or params.due or params.milestones %} open{% endif %}>
-            <summary class="text-14 font-medium cursor-pointer">Filter tasks</summary>
+        <details class="panel panel-body mb-3"{% if params.status or params.assignee or params.due or params.milestones %} open{% endif %}>
+            <summary class="summary">Filter tasks</summary>
             <div class="mt-3">{% include "projects/_filters.html" %}</div>
         </details>
         {% include "projects/_task_views.html" %}

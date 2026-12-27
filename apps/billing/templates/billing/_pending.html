@@ -1,0 +1,10 @@
+{# Transfers clients say they made, for the studio to check. Context: pending; optional show_client. #}
+<section class="panel" aria-labelledby="pending-title">
+    <div class="panel-header"><h2 id="pending-title" class="section-title">Payments to confirm</h2></div>
+    <ul class="divide-y divide-hairline">{% for p in pending %}
+        <li class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0"><p class="text-14 font-medium">{{ p.currency }} {{ p.amount|floatformat:"2g" }}</p><p class="meta">{% if show_client %}{{ p.workspace.name }}, {% endif %}{{ p.invoice.number }}, uploaded {{ p.created_at|timesince }} ago</p></div>
+            <a href="{% url 'billing:invoice' workspace_id=p.workspace_id invoice_id=p.invoice_id %}" class="btn btn-highlight btn-sm">Review<span class="sr-only"> the payment for {{ p.invoice.number }}</span></a>
+        </li>{% endfor %}
+    </ul>
+</section>

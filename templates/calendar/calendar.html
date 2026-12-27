@@ -4,7 +4,7 @@
 {% block title %}Calendar · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 
 {% block page_header %}
-<div class="gutter flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="gutter pt-2 flex flex-wrap items-end justify-between gap-3 mb-4">
     <h1 class="page-title">{% if request.GET.tab == "approvals" %}Approvals{% else %}Calendar{% endif %}</h1>
 
     <div class="flex items-center gap-3">
@@ -45,7 +45,7 @@
         background: var(--surface);
     }
     @media (min-width: 768px) {
-        .cal-day { min-height: 130px; padding: 8px; }
+        .cal-day { min-height: 104px; padding: 8px; }
     }
     .cal-day:hover { background: var(--sunken); }
     .cal-day.past, .cal-day.other-month { background: color-mix(in srgb, var(--sunken) 60%, var(--surface)); }
@@ -57,11 +57,11 @@
     .post-chip {
         --tone: var(--control-border);
         display: flex; align-items: center; gap: 6px;
-        padding: 3px 4px 3px 0; border-radius: var(--radius-control);
+        padding: 3px 4px; border-radius: var(--radius-control);
         font-size: 0.8125rem; font-weight: 400; line-height: 1.125rem;
         color: var(--text-primary);
         cursor: pointer; text-decoration: none;
-        max-width: 100%; overflow: hidden;
+        max-width: 100%;
         transition: background-color 120ms ease;
     }
     .post-chip::before { content: ""; width: 3px; align-self: stretch; min-height: 1.125rem; border-radius: 9999px; background: var(--tone); flex-shrink: 0; }

@@ -66,7 +66,7 @@
 
         {# ── The next seven days ─────────────────────────────────── #}
         <section class="panel" aria-labelledby="upcoming-title">
-            <div class="panel-header"><h2 id="upcoming-title" class="section-title">Going out in the next 7 days</h2><span class="chip">{{ today.upcoming_count }} post{{ today.upcoming_count|pluralize }}</span></div>
+            <div class="panel-header"><h2 id="upcoming-title" class="section-title">Next 7 days</h2><span class="chip">{{ today.upcoming_count }} post{{ today.upcoming_count|pluralize }}</span></div>
             <ol class="bars">
                 {% for day, items in today.week %}
                 <li class="bar"{% if forloop.first %} data-now="true"{% endif %}{% if not items %} data-empty="true"{% endif %}>

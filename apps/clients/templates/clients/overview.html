@@ -11,10 +11,10 @@
                 <div class="panel-header"><h2 id="health-title" class="section-title">Health</h2></div>
                 <ul class="divide-y divide-hairline">
                     {% for signal in health.signals %}
-                    <li class="grid grid-cols-1 sm:grid-cols-[9rem_minmax(0,1fr)_auto] gap-x-6 gap-y-0.5 py-3 text-14">
+                    <li class="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[9rem_minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-3 text-14">
                         <p><span class="status status-{{ signal.tone }}">{{ signal.label }}<span class="sr-only">: {% if signal.tone == "danger" %}act now{% elif signal.tone == "warning" %}soon{% elif signal.tone == "neutral" %}not tracked{% else %}fine{% endif %}</span></span></p>
-                        <p class="text-ink-muted">{{ signal.detail }}</p>
-                        {% if signal.url %}<a href="{{ signal.url }}" class="link text-13 justify-self-start">Open<span class="sr-only"> {{ signal.label|lower }}</span></a>{% endif %}
+                        <p class="text-ink-muted max-sm:row-start-2 max-sm:col-span-2">{{ signal.detail }}</p>
+                        {% if signal.url %}<a href="{{ signal.url }}" class="link text-13 justify-self-end">Open<span class="sr-only"> {{ signal.label|lower }}</span></a>{% endif %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -95,7 +95,7 @@
             </section>
 
             <section class="panel panel-body" aria-labelledby="details-title">
-                <div class="flex items-center justify-between mb-3"><h2 id="details-title" class="section-title">Details</h2>{% if can_edit %}<button type="button" class="btn btn-quiet btn-sm" @click="editing = true">Edit</button>{% endif %}</div>
+                <div class="flex items-center justify-between mb-3"><h2 id="details-title" class="section-title">Details</h2>{% if can_edit %}<button type="button" class="btn btn-secondary btn-sm" @click="editing = true">Edit</button>{% endif %}</div>
                 <dl class="space-y-2 text-14">
                     {% if profile.legal_name %}<div><dt class="text-13 text-ink-muted">Legal name</dt><dd>{{ profile.legal_name }}</dd></div>{% endif %}
                     {% if profile.website %}<div><dt class="text-13 text-ink-muted">Website</dt><dd><a href="{{ profile.website }}" class="link" rel="noopener">{{ profile.website }}</a></dd></div>{% endif %}

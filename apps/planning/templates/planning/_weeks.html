@@ -1,8 +1,8 @@
 {# Week rows. Context: weeks, show_client, today, prev, next, base #}
-<div class="flex items-center justify-between mb-3">
-    <a href="?from={{ prev }}{% if selected %}&amp;client={{ selected }}{% endif %}" class="btn btn-quiet btn-sm">← Earlier</a>
-    <span class="meta">13 weeks from {{ weeks.0.start|date:"j M" }}</span>
-    <a href="?from={{ next }}{% if selected %}&amp;client={{ selected }}{% endif %}" class="btn btn-quiet btn-sm">Later →</a>
+<div class="pager">
+    <a href="?from={{ prev }}{% if selected %}&amp;client={{ selected }}{% endif %}" class="btn-icon" aria-label="Earlier"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
+    <span class="pager-label meta">13 weeks from {{ weeks.0.start|date:"j M" }}</span>
+    <a href="?from={{ next }}{% if selected %}&amp;client={{ selected }}{% endif %}" class="btn-icon" aria-label="Later"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
 </div>
 <ol>
     {% for wk in weeks %}

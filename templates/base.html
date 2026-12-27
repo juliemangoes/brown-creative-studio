@@ -549,6 +549,7 @@
         });
     </script>
     <script src="{% static 'js/studio-shell.js' %}"></script>
+    <script src="{% static 'js/tabs.js' %}"></script>
     <script src="{% static 'js/alpine.min.js' %}" defer></script>
     <script src="{% static 'js/vendor/flatpickr-4.6.13.min.js' %}"></script>
     <script src="{% static 'js/vendor/chart-4.4.6.umd.min.js' %}"></script>
@@ -572,7 +573,9 @@
             var data, labels;
             try {
                 data = JSON.parse(canvas.dataset.series || '[]');
-                labels = JSON.parse(canvas.dataset.labels || '[]');
+                labels = JSON.parse(canvas.dataset.labels || '[]').map(function (d) {
+                    return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+                });
             } catch (e) { return; }
             // Brown Creative Studio: colours come from the theme tokens, read at
             // draw time, so the chart follows light and dark themes.

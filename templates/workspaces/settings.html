@@ -34,7 +34,7 @@
         <input type="hidden" name="upload_icon" value="1">
         <input type="hidden" name="delete_icon" :value="(!preview && hasExisting) ? '1' : '0'">
 
-        <div class="flex items-center justify-between mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
             <div class="flex items-center gap-4">
                 <!-- Logo preview or default placeholder -->
                 <template x-if="preview">
@@ -80,7 +80,7 @@
 
     <!-- Archive / Restore Workspace section -->
     <div x-data="{ showArchiveModal: false }">
-        <div class="flex items-start justify-between gap-4 mb-10">
+        <div class="flex max-sm:flex-col items-start justify-between gap-4 mb-10">
             <div>
                 <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary);">
                     {% if workspace.is_archived %}Restore this workspace{% else %}Archive this workspace{% endif %}
@@ -159,7 +159,7 @@
 
     <!-- Delete Workspace section -->
     <div x-data="{ showDeleteModal: false }">
-        <div class="flex items-start justify-between gap-4">
+        <div class="flex max-sm:flex-col items-start justify-between gap-4">
             <div>
                 <h3 class="text-16 font-semibold mb-1" style="color: var(--text-primary);">Delete this workspace</h3>
                 <p class="text-14" style="color: var(--text-secondary); max-width: 480px;">

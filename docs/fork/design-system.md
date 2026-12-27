@@ -60,7 +60,9 @@ one with `aria-current="page"`, or `aria-pressed` on buttons); `.stat-label`/`.s
 `.page-title`, `.client-name`, `.section-title`,
 `.meta`, `.kbd`; `.lead-figures`, `.strip` (small figures in one card), `.stat-hero`, `.select-pill`;
 `.ideas`, `.idea` (the research board: each recommendation drawn from its own figures),
-`.table-fit` (a short table that fits a phone instead of scrolling); `.mini-cal`, `.agenda` (the phone calendar).
+`.table-fit` (a short table that fits a phone instead of scrolling), `.table-stack` (rows become short
+entries on phones); `.summary` (a card that opens); `.pager` (earlier, later and the period);
+`.day-card`, `.tile-words` (a post without a picture); `.summary-cards`; `.mini-cal`, `.agenda` (the phone calendar).
 
 Template partials and tags (`apps/design_system`):
 
@@ -83,6 +85,10 @@ Template partials and tags (`apps/design_system`):
   also on inputs).
 - Views of the same thing (Plan / Campaigns / Key dates, Week / Month) use `.segmented`;
   sections of an object (a client's Overview, Contacts…) use `.tabs`.
+- Every page starts with `<header class="page-head">` around the `.page-title`, then tabs, so titles
+  never move between pages.
+- A titled part of a page is a `<section>` that starts with its `.section-title`: the space above it
+  is set in `components.css`, not in the template.
 - Links keep an underline; it is drawn softly and darkens on hover.
 
 ## Shell
@@ -106,6 +112,10 @@ built from the same registry.
   on what scrolls inside it. Anything fixed to the bottom needs `.above-bar`. The composer has no
   bar: it is full screen, with its own actions along the bottom (`block bottom_bar`).
 - The glass turns solid when the browser cannot blur or the person asks for less transparency.
+- Lists in tables use `.table-stack`: the first cell is the entry's title, `data-cell="end"` sits
+  opposite it, `data-cell="action"` goes last, `data-cell="skip"` is left out, and `data-label`
+  names a bare number or date. Check at 320 px.
+- Tabs that don't fit scroll: `static/js/tabs.js` brings the current one into view and fades the edge.
 - Filters fold behind one round button (`ds/_filter_toggle.html`), with a dot when one is set.
 - The calendar is a small month or week of dots over a day-by-day list
   (`apps/planning/agenda.py`, `planning/_phone_calendar.html`), one row per post.

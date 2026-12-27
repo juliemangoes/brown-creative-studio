@@ -9,8 +9,8 @@
     {% if proposal.introduction %}<p class="whitespace-pre-line text-16">{{ proposal.introduction }}</p>{% endif %}
     <section class="panel overflow-x-auto" aria-labelledby="what-title">
         <div class="panel-header"><h2 id="what-title" class="section-title">{% translate "What's included" %}</h2></div>
-        <table class="table min-w-[460px]"><thead><tr><th>{% translate "Service" %}</th><th class="num">{% translate "Amount" %}</th><th>{% translate "Billed" %}</th></tr></thead>
-        <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.quantity != 1 %} <span class="meta">× {{ line.quantity|floatformat:"-2" }}</span>{% endif %}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num">{{ proposal.currency }} {{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}{% translate "Monthly" %}{% else %}{% translate "Once" %}{% endif %}</td></tr>{% endfor %}</tbody></table>
+        <table class="table table-stack"><thead><tr><th>{% translate "Service" %}</th><th class="num">{% translate "Amount" %}</th><th>{% translate "Billed" %}</th></tr></thead>
+        <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.quantity != 1 %} <span class="meta">× {{ line.quantity|floatformat:"-2" }}</span>{% endif %}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num" data-cell="end">{{ proposal.currency }} {{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}{% translate "Monthly" %}{% else %}{% translate "Once" %}{% endif %}</td></tr>{% endfor %}</tbody></table>
         <dl class="panel-body space-y-1 tabular-nums">
             <div class="flex justify-between"><dt>{% translate "One-off total" %}</dt><dd class="font-semibold">{{ proposal.currency }} {{ proposal.one_off_total|floatformat:"2g" }}</dd></div>
             {% if proposal.monthly_total %}<div class="flex justify-between"><dt>{% translate "Each month" %}</dt><dd class="font-semibold">{{ proposal.currency }} {{ proposal.monthly_total|floatformat:"2g" }}</dd></div>{% endif %}

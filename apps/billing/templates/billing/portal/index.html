@@ -17,9 +17,9 @@
         <h2 id="open-title" class="section-title">{% translate "To pay" %}</h2>
         {% if open_invoices %}<div class="panel divide-y divide-hairline">{% endif %}
         {% for inv in open_invoices %}
-        <a href="{% url 'billing_portal:invoice' invoice_id=inv.id %}" class="row flex flex-wrap items-center justify-between gap-3">
-            <div><p class="font-medium">{{ inv.title|default:inv.get_purpose_display }}</p><p class="meta">{{ inv.number }}{% if inv.due_date %}, {% endif %}{% if inv.due_date %}{% blocktranslate with date=inv.due_date|date:"j M Y" %}Due {{ date }}{% endblocktranslate %}{% endif %}</p></div>
-            <div class="text-right ml-auto"><p class="text-24 font-light">{{ inv.currency }} {{ inv.balance|floatformat:"2g" }}</p>{% include "billing/_status.html" with obj=inv %}</div>
+        <a href="{% url 'billing_portal:invoice' invoice_id=inv.id %}" class="row flex items-center justify-between gap-3">
+            <div class="min-w-0"><p class="font-medium">{{ inv.title|default:inv.get_purpose_display }}</p><p class="meta">{{ inv.number }}{% if inv.due_date %}, {% endif %}{% if inv.due_date %}{% blocktranslate with date=inv.due_date|date:"j M Y" %}Due {{ date }}{% endblocktranslate %}{% endif %}</p></div>
+            <div class="text-right shrink-0"><p class="text-20 sm:text-24 font-light">{{ inv.currency }} {{ inv.balance|floatformat:"2g" }}</p>{% include "billing/_status.html" with obj=inv %}</div>
         </a>
         {% empty %}<p class="text-ink-muted">{% translate "Nothing to pay right now." %}</p>{% endfor %}
         {% if open_invoices %}</div>{% endif %}
@@ -28,16 +28,16 @@
     {% if paid_invoices or receipts %}
     <section aria-labelledby="paid-title" class="space-y-3">
         <h2 id="paid-title" class="section-title">{% translate "Paid" %}</h2>
-        <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="{% translate 'Paid' %}"><table class="table min-w-[480px]"><thead><tr><th>{% translate "Invoice" %}</th><th>{% translate "Paid on" %}</th><th class="num">{% translate "Amount" %}</th><th><span class="sr-only">{% translate "Download" %}</span></th></tr></thead>
-            <tbody>{% for inv in paid_invoices %}<tr><td><a href="{% url 'billing_portal:invoice' invoice_id=inv.id %}" class="link">{{ inv.number }}</a></td><td class="tabular-nums">{{ inv.paid_at|date:"j M Y" }}</td><td class="num">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td><td class="text-right"><a href="{% url 'billing_portal:invoice_pdf' invoice_id=inv.id %}" class="link text-14">PDF</a></td></tr>{% endfor %}</tbody></table></div>
-        {% if receipts %}<details class="panel panel-body"><summary class="cursor-pointer font-medium">{% translate "Receipts" %} ({{ receipts|length }})</summary>
+        <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="{% translate 'Paid' %}"><table class="table table-stack"><thead><tr><th>{% translate "Invoice" %}</th><th>{% translate "Paid on" %}</th><th class="num">{% translate "Amount" %}</th><th><span class="sr-only">{% translate "Download" %}</span></th></tr></thead>
+            <tbody>{% for inv in paid_invoices %}<tr><td><a href="{% url 'billing_portal:invoice' invoice_id=inv.id %}" class="link">{{ inv.number }}</a></td><td class="tabular-nums">{{ inv.paid_at|date:"j M Y" }}</td><td class="num" data-cell="end">{{ inv.currency }} {{ inv.total|floatformat:"2g" }}</td><td class="text-right" data-cell="action"><a href="{% url 'billing_portal:invoice_pdf' invoice_id=inv.id %}" class="link text-14">PDF</a></td></tr>{% endfor %}</tbody></table></div>
+        {% if receipts %}<details class="panel panel-body"><summary class="summary">{% translate "Receipts" %} ({{ receipts|length }})</summary>
             <ul class="mt-3 space-y-1">{% for r in receipts %}<li class="flex flex-wrap justify-between gap-2"><span>{{ r.received_on|date:"j M Y" }}, {{ r.get_method_display }}, {{ r.invoice.number }}</span><span class="tabular-nums">{{ r.currency }} {{ r.amount|floatformat:"2g" }}</span></li>{% endfor %}</ul></details>{% endif %}
     </section>
     {% endif %}
 
-    {% if credit_notes %}<section class="space-y-2"><h2 class="section-title">{% translate "Credit notes" %}</h2><ul>{% for cn in credit_notes %}<li><a href="{% url 'billing_portal:invoice' invoice_id=cn.id %}" class="link">{{ cn.number }}</a>, {{ cn.currency }} {{ cn.total|floatformat:"2g" }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if credit_notes %}<section class="space-y-3" aria-labelledby="cn-title"><h2 id="cn-title" class="section-title">{% translate "Credit notes" %}</h2><ul class="panel divide-y divide-hairline">{% for cn in credit_notes %}<li class="py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:invoice' invoice_id=cn.id %}" class="link">{{ cn.number }}</a><span class="tabular-nums">{{ cn.currency }} {{ cn.total|floatformat:"2g" }}</span></li>{% endfor %}</ul></section>{% endif %}
 
-    <section class="space-y-2" aria-labelledby="docs-title">
+    <section class="space-y-3" aria-labelledby="docs-title">
         <h2 id="docs-title" class="section-title">{% translate "Proposals and contracts" %}</h2>
         <ul class="panel divide-y divide-hairline">
             {% for p in proposals %}<li class="py-3 flex items-center justify-between gap-3"><a href="{% url 'billing_portal:proposal' proposal_id=p.id %}" class="link">{{ p.title }}</a>{% include "billing/_status.html" with obj=p %}</li>{% endfor %}

@@ -2,7 +2,7 @@
 {% block title %}Service catalog · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="mb-6"><p class="meta mb-1"><a href="{% url 'billing:settings' %}" class="link">Billing settings</a></p><h1 class="page-title">Service catalog</h1></header>
+    <header class="mb-4"><p class="meta mb-1"><a href="{% url 'billing:settings' %}" class="link">Billing settings</a></p><h1 class="page-title">Service catalog</h1></header>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <section class="lg:col-span-2 panel overflow-x-auto" aria-label="Services">
             {% if items %}<table class="table min-w-[520px]"><thead><tr><th>Service</th><th class="num">Price</th><th>Unit</th><th>Status</th></tr></thead>

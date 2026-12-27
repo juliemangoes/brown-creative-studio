@@ -1,7 +1,7 @@
 {% if timeline_rows %}
-<div class="flex items-center justify-between mb-2">
-    <a href="{{ base_url }}?{{ current_query }}&amp;from={{ timeline_prev }}" class="btn btn-quiet btn-sm">← Earlier</a>
-    <a href="{{ base_url }}?{{ current_query }}&amp;from={{ timeline_next }}" class="btn btn-quiet btn-sm">Later →</a>
+<div class="pager">
+    <a href="{{ base_url }}?{{ current_query }}&amp;from={{ timeline_prev }}" class="btn-icon" aria-label="Earlier"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
+    <a href="{{ base_url }}?{{ current_query }}&amp;from={{ timeline_next }}" class="btn-icon" aria-label="Later"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
 </div>
 <div class="panel timeline">
     <div class="timeline-grid" style="--days: {{ timeline_days }};">

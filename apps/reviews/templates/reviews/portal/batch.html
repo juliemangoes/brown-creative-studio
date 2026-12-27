@@ -15,9 +15,9 @@
         <a href="?period=all" class="segment"{% if period == 'all' %} aria-current="page"{% endif %}>{% translate "Everything waiting" %}</a></span>
         {% if start %}
         <span class="ml-auto flex items-center gap-2">
-            <a href="?period={{ period }}&amp;start={{ prev|date:'Y-m-d' }}" class="btn btn-quiet btn-sm" aria-label="{% translate 'Previous' %}">←</a>
+            <a href="?period={{ period }}&amp;start={{ prev|date:'Y-m-d' }}" class="btn-icon" aria-label="{% translate 'Previous' %}"><span class="rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
             <span class="tabular-nums">{% if period == "month" %}{{ start|date:"F Y" }}{% else %}{{ start|date:"j M" }} – {{ end|date:"j M" }}{% endif %}</span>
-            <a href="?period={{ period }}&amp;start={{ next|date:'Y-m-d' }}" class="btn btn-quiet btn-sm" aria-label="{% translate 'Next' %}">→</a>
+            <a href="?period={{ period }}&amp;start={{ next|date:'Y-m-d' }}" class="btn-icon" aria-label="{% translate 'Next' %}"><span class="-rotate-90 inline-flex">{% include "studio/shell/_icon.html" with name="chevron" %}</span></a>
         </span>
         {% endif %}
     </nav>

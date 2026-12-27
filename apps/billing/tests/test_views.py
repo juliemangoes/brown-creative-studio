@@ -46,6 +46,21 @@ def _sent_invoice(studio, ws=None, amount="1000.00"):
 # ── Studio ───────────────────────────────────────────────────────────────────
 
 
+def test_only_an_invoice_offers_to_record_a_payment(client, studio):
+    invoice = _sent_invoice(studio)
+    note = services.create_credit_note(invoice, studio["owner"], amount=Decimal("100"), reason="One reel less")
+    note = services.send_invoice(note, studio["owner"], notify=False) if note.status == "draft" else note
+    client.force_login(studio["owner"])
+    pages = [
+        client.get(
+            reverse("billing:invoice", kwargs={"workspace_id": i.workspace_id, "invoice_id": i.id})
+        ).content.decode()
+        for i in (invoice, note)
+    ]
+    button = "@click=\"panel = 'payment'\""
+    assert button in pages[0] and button not in pages[1]
+
+
 def test_owner_creates_and_sends_an_invoice(client, studio):
     ws = studio["restaurant"]
     client.force_login(studio["owner"])

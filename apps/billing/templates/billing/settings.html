@@ -2,7 +2,7 @@
 {% block title %}Billing settings · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="mb-6"><p class="meta mb-1"><a href="{% url 'billing:index' %}" class="link">Billing</a></p><h1 class="page-title">Billing settings</h1></header>
+    <header class="mb-4"><p class="meta mb-1"><a href="{% url 'billing:index' %}" class="link">Billing</a></p><h1 class="page-title">Billing settings</h1></header>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <form method="post" class="lg:col-span-2 panel panel-body space-y-4">{% csrf_token %}
             {% for field in form %}<div class="field"><label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}{% for e in field.errors %}<p class="field-error">{{ e }}</p>{% endfor %}</div>{% endfor %}

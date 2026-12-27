@@ -3,7 +3,7 @@
 {% block title %}History · {{ post.title|default:"Post" }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="mb-6">
+    <header class="mb-4">
         <p class="mb-2"><a href="{% url 'calendar:calendar' workspace_id=workspace.id %}" class="link">Calendar</a></p>
         <h1 class="page-title">{{ post.title|default:post.caption|default:"Untitled post"|truncatechars:70 }}</h1>
         <div class="flex flex-wrap gap-2 mt-3">

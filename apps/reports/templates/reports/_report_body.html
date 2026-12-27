@@ -2,12 +2,12 @@
 {# One report as the client reads it (studio preview, portal, share link). Never shows internal notes. #}
 <article class="space-y-3">
     <header>
-        {% if not hide_title %}<h1 class="page-title">{{ report.title }}</h1>{% endif %}
+        {% if not hide_title %}<div class="page-head sm:flex-nowrap mb-0"><h1 class="page-title">{{ report.title }}</h1>{% if pdf_url %}<a href="{{ pdf_url }}" class="btn btn-secondary shrink-0">{% translate "Download PDF" %}</a>{% endif %}</div>{% endif %}
         <p class="text-ink-muted{% if not hide_title %} mt-3{% endif %}">{{ period_label }}, {% blocktranslate with previous=previous_label %}compared with {{ previous }}{% endblocktranslate %}. {% blocktranslate count n=published_count %}{{ n }} post published{% plural %}{{ n }} posts published{% endblocktranslate %}.</p>
     </header>
-    {% for heading, text in summary %}{% if text %}
-    <section class="panel panel-body"><h2 class="section-title mb-2">{{ heading }}</h2><p class="text-16 leading-relaxed whitespace-pre-line max-w-prose">{{ text }}</p></section>
-    {% endif %}{% endfor %}
+    <div class="summary-cards">{% for heading, text in summary %}{% if text %}
+        <section class="panel panel-body"><h2 class="section-title mb-2">{{ heading }}</h2><p class="text-16 leading-relaxed whitespace-pre-line max-w-prose">{{ text }}</p></section>
+    {% endif %}{% endfor %}</div>
     <section aria-labelledby="fig-title" class="pt-3">
         <h2 id="fig-title" class="section-title mb-3">{% translate "The period in figures" %}</h2>
         <div class="figures">{% for f in headline %}{% if f.available %}{% include "reports/_figure.html" %}{% endif %}{% endfor %}</div>
@@ -47,7 +47,7 @@
         <h2 id="top-title" class="section-title mb-3">{% blocktranslate with metric=rank_label|lower %}Top posts by {{ metric }}{% endblocktranslate %}</h2>
         <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">{% for p in top_posts %}
             <li class="tile">
-                {% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="" class="w-full aspect-square object-cover bg-sunken" loading="lazy">{% else %}<div class="aspect-square bg-sunken p-4 text-13 text-ink-muted overflow-hidden">{{ p.caption|truncatechars:180 }}</div>{% endif %}
+                {% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="" class="w-full aspect-square object-cover bg-sunken" loading="lazy">{% else %}<div class="tile-words">{% include "social_accounts/partials/_platform_icon.html" with platform=p.platform size="5" %}<span>{{ p.caption|truncatechars:180 }}</span></div>{% endif %}
                 <div class="pt-3 space-y-1 flex-1">
                     <p class="meta">{{ p.platform_label }}, {{ p.published }}</p>
                     <p class="text-14 font-medium">{{ p.title }}</p>

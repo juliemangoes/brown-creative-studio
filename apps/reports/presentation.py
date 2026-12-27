@@ -147,7 +147,14 @@ def arrange(figs: list[dict]) -> dict:
 
 
 def chart(series: list) -> dict:
-    """An SVG polyline for a daily series (gaps break the line)."""
+    """An SVG polyline for a daily series (gaps break the line).
+
+    Days without figures at either end are left out, so the line fills the card and
+    the dates under it are the first and last day that have one.
+    """
+    reported = [i for i, (_d, v) in enumerate(series) if v is not None]
+    if reported:
+        series = series[reported[0] : reported[-1] + 1]
     values = [v for _d, v in series if v is not None]
     if len(values) < 2:
         return {}

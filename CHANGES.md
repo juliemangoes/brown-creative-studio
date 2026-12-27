@@ -35,6 +35,11 @@ unchanged except where listed.
 | `templates/base.html`, `templates/client_portal/portal_base.html`, `templates/client_portal/_menu_button.html` | On phones a bar along the bottom (`studio/shell/_bottom_bar.html`, `client_portal/_bottom_bar.html`) replaces the footer; the Source code link moves into its menu. `viewport-fit=cover` for the safe area. | The owner asked for a bottom navigation bar. |
 | `templates/composer/compose.html`, `templates/calendar/calendar.html`, `templates/calendar/partials/{publish_approvals,publish_calendar_shell,publish_list_shell}.html`, `templates/media_library/library_index.html`, `templates/approvals/partials/_toasts.html` | Floating buttons and messages sit above the bar, full-height pages scroll under it, and the composer has no bar. | The same. |
 | `static/favicon/site.webmanifest` | Colours follow the palette. | Matches the app. |
+| `apps/client_portal/decorators.py` | `portal_auth_required` runs the view in the client's time zone. | Bug: the portal calendar and other times read in UTC, so a 17:00 post showed as 23:00. |
+| `templates/base.html`, `templates/client_portal/portal_base.html` | Load `static/js/tabs.js` (the current tab scrolls into view, hidden ones fade); the accounts chart labels days as "18 Dec". | Final interface pass. |
+| `apps/analytics/templatetags/analytics_extras.py`, `templates/analytics/_post_table.html` | `short_date` filter for the post dates. | Dates read "2026-12-18". |
+| `templates/calendar/calendar.html`, `templates/calendar/partials/{month_grid,publish_calendar_shell}.html` | The month fills its card; the status mark on a post is straight. | Final interface pass. |
+| `templates/inbox/feed.html`, `templates/media_library/_asset_card.html`, `templates/workspaces/settings.html`, `templates/approvals/partials/_approval_row.html` | Rows that wrapped badly on phones, and rows that did not line up. | The same. |
 
 Fork files changed: `components.css` (rewritten), the shell partials (`_rail_*` deleted;
 `_topbar.html`, `_nav_item.html`, `_drawer.html`, `_account_menu.html` added), every fork
@@ -49,7 +54,10 @@ what is missing named once, definitions under "About these figures"; the report'
 phone (their numbers were cut off). Research: a board that draws each
 recommendation from its own figures (`apps/research/board.py`; the new `ResearchItem.display`, migration
 `research.0002`), with the evidence on the other side of the card, and shorter sentences in new briefs.
-Page titles are bold. The Plan's warnings are one row per post (`Warning.subject`).
+Page titles are bold. Final pass: titles sit at one height on every page (`.page-head`), tables become
+short entries on phones (`.table-stack`), empty choices in forms say "Not set" or "Choose"
+(`apps/clients/forms.py`), a chart covers only the days that have figures, percentages in goals carry
+their sign, and a credit note no longer offers "Record a payment". The Plan's warnings are one row per post (`Warning.subject`).
 
 ### New page
 

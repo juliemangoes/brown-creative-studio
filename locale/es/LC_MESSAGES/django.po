@@ -2682,3 +2682,11 @@ msgstr "Privacidad"
 
 msgid "Main"
 msgstr "Principal"
+
+#: apps/clients/forms.py
+msgid "Not set"
+msgstr "Sin definir"
+
+#: apps/clients/forms.py
+msgid "Choose"
+msgstr "Elija"

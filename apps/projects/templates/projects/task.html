@@ -3,7 +3,7 @@
 {% block title %}{{ task.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full max-w-4xl">
-    <header class="mb-6">
+    <header class="mb-4">
         <p class="meta mb-1"><a href="{{ next }}" class="link">← {{ task.project.name }}</a>, {{ workspace.name }}</p>
         <h1 class="page-title">{% if task.is_milestone %}<span class="text-accent" aria-hidden="true">◆ </span><span class="sr-only">Milestone: </span>{% endif %}{{ task.title }}</h1>
         <div class="flex flex-wrap items-center gap-2 mt-2">

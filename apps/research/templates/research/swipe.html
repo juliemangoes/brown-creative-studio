@@ -10,7 +10,7 @@
                 <nav class="segmented" aria-label="Kind"><a href="?" class="segment"{% if not kind %} aria-current="page"{% endif %}>All</a>{% for value, label in kinds %}<a href="?kind={{ value }}" class="segment"{% if kind == value %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
             </div>
             <ul class="space-y-3">{% for s in items %}
-                <li class="panel panel-body flex flex-wrap items-start justify-between gap-3">
+                <li class="panel panel-body flex items-start justify-between gap-3">
                     <div class="min-w-0 space-y-1">
                         <p class="meta">{{ s.get_kind_display }}, {{ s.account|default:s.source_name|default:s.get_whose_display }}, {{ s.observed_on|date:"j M" }}</p>
                         <p class="text-15 font-medium">{% if s.url %}<a href="{{ s.url }}" class="link" target="_blank" rel="noopener noreferrer">{{ s.title }}<span class="sr-only"> (opens in a new tab)</span></a>{% else %}{{ s.title }}{% endif %}</p>
@@ -18,7 +18,7 @@
                         <p class="text-13 text-ink-muted">{% if s.format %}{{ s.format|title }}{% endif %}{% if s.metric_note %}, {{ s.metric_note }}{% endif %}{% if s.expires_on %}, likely over by {{ s.expires_on|date:"j M" }}{% endif %}</p>
                         {% if s.notes %}<p class="text-14">{{ s.notes }}</p>{% endif %}
                     </div>
-                    {% if can_manage %}<form method="post" action="{% url 'research:swipe_delete' workspace_id=workspace.id item_id=s.id %}">{% csrf_token %}<button type="submit" class="btn btn-quiet btn-sm">Remove<span class="sr-only"> {{ s.title }}</span></button></form>{% endif %}
+                    {% if can_manage %}<form method="post" action="{% url 'research:swipe_delete' workspace_id=workspace.id item_id=s.id %}">{% csrf_token %}<button type="submit" class="btn-icon" aria-label="Remove {{ s.title }}">{% include "studio/shell/_icon.html" with name="close" %}</button></form>{% endif %}
                 </li>{% empty %}<li class="text-14 text-ink-muted">Nothing saved yet.</li>{% endfor %}</ul>
         </section>
         {% if can_manage %}

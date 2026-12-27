@@ -19,7 +19,7 @@
 
     {% if rows %}
     <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="Clients">
-        <table class="table">
+        <table class="table table-stack">
             <caption class="sr-only">{{ view_label }}</caption>
             <thead>
                 <tr>
@@ -43,13 +43,13 @@
                             </span>
                         </a>
                     </td>
-                    <td><span class="status status-{{ row.stage_tone }}">{{ row.profile.get_stage_display }}</span></td>
-                    <td class="text-13 text-ink-muted">{% for s in row.services %}{{ s.get_kind_display }}{% if not forloop.last %}, {% endif %}{% empty %}None yet{% endfor %}</td>
+                    <td data-cell="end"><span class="status status-{{ row.stage_tone }}">{{ row.profile.get_stage_display }}</span></td>
+                    <td class="text-13 text-ink-muted" data-cell="skip">{% for s in row.services %}{{ s.get_kind_display }}{% if not forloop.last %}, {% endif %}{% empty %}None yet{% endfor %}</td>
                     <td>
                         <span class="status status-{{ row.health.tone }}">{{ row.health.label }}</span>
                     </td>
-                    <td class="num">{{ row.planned }}{% if row.retainer.posts_per_month %} <span class="text-ink-muted">of {{ row.retainer.posts_per_month }}</span>{% endif %}</td>
-                    <td class="num whitespace-nowrap">{% if row.retainer %}{{ row.retainer.currency }} {{ row.retainer.monthly_fee|floatformat:"2g" }}{% else %}<span class="text-ink-muted">None</span>{% endif %}</td>
+                    <td class="num" data-label="Planned">{{ row.planned }}{% if row.retainer.posts_per_month %} <span class="text-ink-muted">of {{ row.retainer.posts_per_month }}</span>{% endif %}</td>
+                    <td class="num whitespace-nowrap" data-label="Retainer">{% if row.retainer %}{{ row.retainer.currency }} {{ row.retainer.monthly_fee|floatformat:"2g" }}{% else %}<span class="text-ink-muted">None</span>{% endif %}</td>
                 </tr>
                 {% endfor %}
             </tbody>

@@ -3,13 +3,13 @@
 {% block title %}Publishing{% if workspace %} · {{ workspace.name }}{% endif %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <header class="page-head">
         <div class="min-w-0">
             <h1 class="page-title">Publishing</h1>
         </div>
     </header>
 
-    <nav class="segmented mb-6" aria-label="Queue sections">
+    <nav class="segmented mb-4" aria-label="Queue sections">
         {% for key, label, rows in groups %}<a href="#{{ key }}" class="segment">{{ label }} <span class="tabular-nums text-ink-muted">{{ rows|length }}</span></a>{% endfor %}
         <a href="#checks" class="segment">Before it goes out <span class="tabular-nums text-ink-muted">{{ checks|length }}</span></a>
     </nav>

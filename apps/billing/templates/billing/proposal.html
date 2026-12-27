@@ -2,7 +2,7 @@
 {% block title %}{{ proposal.title }} · {{ workspace.name }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="w-full">
-    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <header class="page-head">
         <div>
             <p class="mb-2"><a href="{% url 'billing:client' workspace_id=workspace.id %}" class="link">Billing</a></p>
             <h1 class="page-title">{{ proposal.title }}</h1>
@@ -19,10 +19,10 @@
         <div class="lg:col-span-2 space-y-3 min-w-0">
             <section class="panel" aria-labelledby="lines-title">
                 <div class="panel-header"><h2 id="lines-title" class="section-title">Services</h2><span class="meta tabular-nums">{{ proposal.currency }} {{ proposal.one_off_total|floatformat:"2g" }} one-off{% if proposal.monthly_total %}, {{ proposal.monthly_total|floatformat:"2g" }} a month{% endif %}</span></div>
-                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Proposal items"><table class="table min-w-[520px]">
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Proposal items"><table class="table table-stack">
                     <thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th><th>Billed</th>{% if editable %}<th><span class="sr-only">Remove</span></th>{% endif %}</tr></thead>
-                    <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num">{{ line.quantity|floatformat:"-2" }}</td><td class="num">{{ line.unit_price|floatformat:"2g" }}</td><td class="num">{{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}Monthly{% else %}Once{% endif %}</td>
-                    {% if editable %}<td class="text-right"><form method="post" action="{% url 'billing:proposal_action' workspace_id=workspace.id proposal_id=proposal.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-quiet btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}</tr>
+                    <tbody>{% for line in lines %}<tr><td>{{ line.description }}{% if line.discount_percent %} <span class="meta">(−{{ line.discount_percent|floatformat:"-2" }}%)</span>{% endif %}</td><td class="num" data-label="Qty">{{ line.quantity|floatformat:"-2" }}</td><td class="num" data-label="Price">{{ line.unit_price|floatformat:"2g" }}</td><td class="num" data-cell="end">{{ line.total|floatformat:"2g" }}</td><td>{% if line.recurring %}Monthly{% else %}Once{% endif %}</td>
+                    {% if editable %}<td class="text-right" data-cell="action"><form method="post" action="{% url 'billing:proposal_action' workspace_id=workspace.id proposal_id=proposal.id %}">{% csrf_token %}<input type="hidden" name="action" value="remove_line"><input type="hidden" name="line" value="{{ line.id }}"><button type="submit" class="btn btn-secondary btn-sm" aria-label="Remove {{ line.description }}">Remove</button></form></td>{% endif %}</tr>
                     {% empty %}<tr><td colspan="6" class="text-ink-muted">No services yet.</td></tr>{% endfor %}</tbody>
                 </table></div>
                 {% with pk=proposal.package %}{% if pk.posts or pk.reels or pk.stories or pk.shoot_days %}<p class="panel-body pb-0 text-14">Each month includes {{ pk.posts }} post{{ pk.posts|pluralize }}{% if pk.reels %}, {{ pk.reels }} reel{{ pk.reels|pluralize }}{% endif %}{% if pk.stories %}, {{ pk.stories }} stor{{ pk.stories|pluralize:"y,ies" }}{% endif %}{% if pk.shoot_days %}, {{ pk.shoot_days }} shoot day{{ pk.shoot_days|pluralize }}{% endif %}. This becomes the client's retainer scope when accepted.</p>{% endif %}{% endwith %}

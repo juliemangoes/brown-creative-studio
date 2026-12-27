@@ -11,7 +11,7 @@
         </div>
         {% if rows %}
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Contacts">
-            <table class="table">
+            <table class="table table-stack">
                 <thead><tr><th scope="col">Name</th><th scope="col">Email and phone</th><th scope="col">Role</th><th scope="col">Portal</th>{% if can_edit %}<th scope="col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                 <tbody>
                     {% for contact, form in rows %}
@@ -25,8 +25,8 @@
                                 {% if contact.is_billing %}<span class="status status-neutral">Receives invoices</span>{% endif %}
                             </div>
                         </td>
-                        <td class="text-14">{% if contact.user_id %}<span class="status status-success">Has access</span>{% else %}<span class="text-ink-muted">Not invited</span>{% endif %}</td>
-                        {% if can_edit %}<td class="text-right"><button type="button" class="btn btn-quiet btn-sm" @click="panel = '{{ contact.pk }}'">Edit<span class="sr-only"> {{ contact.name }}</span></button></td>{% endif %}
+                        <td class="text-14" data-cell="end">{% if contact.user_id %}<span class="status status-success">Has access</span>{% else %}<span class="text-ink-muted">Not invited</span>{% endif %}</td>
+                        {% if can_edit %}<td class="text-right" data-cell="action"><button type="button" class="btn btn-secondary btn-sm" @click="panel = '{{ contact.pk }}'">Edit<span class="sr-only"> {{ contact.name }}</span></button></td>{% endif %}
                     </tr>
                     {% endfor %}
                 </tbody>

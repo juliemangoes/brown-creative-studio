@@ -104,9 +104,9 @@
 
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-2 gutter pt-2 pb-4 flex-shrink-0">
-        <div class="flex items-center gap-3 sm:gap-4">
+        <div class="flex items-center gap-3 sm:gap-4 max-sm:contents">
             <h1 class="page-title">Inbox</h1>
-            <div class="segmented">
+            <div class="segmented max-sm:order-last max-sm:w-full max-sm:[&>a]:flex-1 max-sm:[&>a]:justify-center">
                 <a href="{% url 'inbox:feed' workspace_id=workspace.id %}"
                    class="inbox-tab {% if current_view == 'all' %}active{% endif %}"
                    hx-get="{% url 'inbox:feed' workspace_id=workspace.id %}?view=all"
